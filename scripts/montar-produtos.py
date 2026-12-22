@@ -1,15 +1,15 @@
 """Monta src/data/produtos.json a partir do levantamento bruto do Mercado Livre e dos links de afiliado (mesma ordem).
-Formato do bruto: id~tipo~marca~modelo~diametro~potencia~pas~velocidades~controle~eficiencia~oscilacao~agua~nota~avaliacoes~preco~img~titulo[~industrial~largura~luz~retratil~cat]"""
+Formato do bruto: id~tipo~marca~modelo~diametro~potencia~pas~velocidades~controle~eficiencia~oscilacao~agua~nota~avaliacoes~preco~img~titulo[~industrial~largura~luz~retratil~cat~btu]"""
 import json, re
-raw=[l.rstrip('\n').split('~') for f in ('raw-ml-2026-12-22.txt','raw-ml-lote3.txt','raw-ml-lote4.txt') for l in open(f,encoding='utf8') if l.strip()]
-links=[l.strip() for f in ('links1.txt','links2.txt','links3.txt','links4.txt') for l in open(f) if l.strip()]
+raw=[l.rstrip('\n').split('~') for f in ('raw-ml-2026-12-22.txt','raw-ml-lote3.txt','raw-ml-lote4.txt','raw-ml-lote5.txt') for l in open(f,encoding='utf8') if l.strip()]
+links=[l.strip() for f in ('links1.txt','links2.txt','links3.txt','links4.txt','links5.txt') for l in open(f) if l.strip()]
 assert len(raw)==len(links),(len(raw),len(links))
 def num(s):
     m=re.search(r'[\d\.,]+',s or ''); return float(m.group().replace('.','').replace(',','.')) if m and m.group().strip('.,') else None
 out=[]
 for i,(r,link) in enumerate(zip(raw,links)):
     mlb,tipo,marca,modelo,diam,pot,pas,vel,ctrl,efic,osc,agua,nota,aval,preco,img,tit=r[:17]
-    ind,larg,luz,ret,catx=(r[17:22]+['']*5)[:5]
+    ind,larg,luz,ret,catx,btu=(r[17:23]+['']*6)[:6]
     p={'id':f'v{i}','cat':tipo,'titulo':tit,'marca':marca,'img':'https://http2.mlstatic.com/D_NQ_NP_'+img,
        'link':link if link.startswith('https') else '','url':'https://www.mercadolivre.com.br/p/'+mlb,
        'nota':float(nota) if nota else None,'avaliacoes':int(aval) if aval else None,
@@ -24,6 +24,7 @@ for i,(r,link) in enumerate(zip(raw,links)):
     if luz=='Sim': p['luz']=True
     if ret=='Sim': p['retratil']=True
     if catx: p['cat']=catx
+    if btu: p['btu']=int(btu)
     if p['diametro'] and p['diametro']<=2: p['diametro']=p['diametro']*100  # 1 m -> 100 cm
     if p['diametro']: p['diametro']=round(p['diametro'],2)
     out.append(p)

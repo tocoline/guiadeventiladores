@@ -26,7 +26,13 @@ Levantamento de 37 produtos (v95–v131): Mondial Super Power 30 cm (188 mil ava
 Artigos: melhor-ventilador-mondial, melhor-ventilador-ventisol, ventilador-wap-flow-turbo-e-bom, ventilador-de-teto-com-luminaria, ventilador-de-teto-retratil-vale-a-pena, ventilador-de-teto-com-controle-remoto, como-instalar-ventilador-de-teto, como-montar-ventilador, melhor-ventilador-para-quarto, exaustor-para-banheiro.
 Rankings atualizados com os novos líderes: melhor-ventilador-de-mesa, melhor-ventilador-2027, melhor-ventilador-custo-beneficio, melhor-ventilador-de-coluna, melhor-ventilador-de-teto, ventilador-de-teto-inverter-vale-a-pena, ventilador-arno-ou-mondial e caixas de produto que diziam "mais avaliado".
 
+## Lote 5 (22/12/2026)
+Levantamento de 42 produtos (v132–v173): Britânia (BVT400 33 mil e BVT301 31 mil avaliações), Mallory, recarregáveis, ar-condicionado portátil (tipo ar-portatil, campo btu), sem hélice, para carro e mini climatizador USB.
+Artigos: melhor-ventilador-recarregavel, ar-condicionado-portatil-vale-a-pena, mini-ar-condicionado-funciona, ventilador-de-teto-balancando, ventilador-de-teto-nao-liga, ventilador-sem-helice-e-bom, ventilador-para-carro, melhor-ventilador-britania, ventilador-mallory-e-bom, melhor-ventilador-potente. Britânia BVT400 e BVT450 entraram nos rankings de mesa e coluna.
+Ventilador de pescoço ficou de fora: poucos anúncios de catálogo com avaliações.
+
 ## Próximos temas (autocomplete)
+- ventilador para cachorro (faz mal?); exaustor para churrasqueira; ventilador de pescoço (quando houver produtos de catálogo); ar-condicionado portátil quente e frio
 - quarto: ventilador para quarto sem janela; ventilador bom e barato; ventilador bom e potente; exaustor para churrasqueira e para fogão
 - industrial: ventilador industrial de teto (HVLS); ventilador industrial tufão; exaustor para cozinha residencial; cortina de ar quente e frio; climatizador industrial para 300 m²
 - ventilador de teto com luminária; ventilador de teto retrátil

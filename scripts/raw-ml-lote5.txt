@@ -1,0 +1,42 @@
+MLB14332416~mesa~Britânia~Protect 30 Six~30 cm~60 W~6~3~Não~A~Não~~4.6~9311~171~941915-MLA99558130018_122025-O.webp~Ventilador Protect 30 Six Preto 60W Britânia~~~~~~
+MLB15699517~coluna~Mallory~Air Timer TS+~40 cm~126 W~6~3~Sim~A~Sim~~4.6~1440~309.90~622150-MLA88930055773_072025-O.webp~Ventilador de Coluna Mallory Air Timer TS+ 40cm com Controle Remoto~~~~~~
+MLB15705452~coluna~Mallory~Delfos TS+~40 cm~126 W~6~3~Não~A~Sim~~4.6~905~298~904430-MLU77118042824_062024-O.webp~Ventilador de pé Mallory Delfos TS+ turbo com 6 pás, 40cm~~~~~~
+MLB19972672~ar-portatil~Gree~Aovia 12000~~1540 W~~~Sim~A~~~4.7~471~3300.85~699509-MLA99502085762_112025-O.webp~Portátil Gree Aovia 12000 BTU R32 Frio Com Controle Remoto~~~~~ar-portatil~12000
+MLB23038964~mesa~Mallory~Neo Air 15~40 cm~140 W~15~3~Não~A~Sim~~4.5~186~269~678896-MLA99367872374_112025-O.webp~Ventilador De Mesa Neo Air 15 Com 15 Pás 40cm Mallory~~~~~~
+MLB23886223~mini~B-Max~HX-T303~12 cm~6,5 W~~2~Não~B~Sim~~4.7~1541~39.90~705013-MLA119190853514_112026-O.webp~Ventilador Duplo para Carro B-Max HX-T303 12V Diâmetro 12cm~~~~~carro~
+MLB25554105~coluna~Mallory~Éolo~40 cm~126 W~6~3~Não~A~Sim~~4.8~5486~208.39~738001-MLU77320034749_062024-O.webp~Ventilador Mallory Coluna Éolo 40cm 6 pás~~~~~~
+MLB27062753~coluna~Britânia~BVT450~40 cm~160 W~6~3~Não~B~Sim~~4.8~21977~229~937125-MLA108909208916_032026-O.webp~Ventilador De Coluna Britânia Bvt450 Maxx Force 160w~~~~~~
+MLB27480023~mesa~Britânia~BVT500~~176 W~6~3~Não~~Sim~~4.8~2473~219~800342-MLA99450700444_112025-O.webp~Ventilador Bvt500 2em1 Maxx Force 6 Pás 176w Preto Britânia~~~~~~
+MLB27631235~mesa~Britânia~BVT400 Maxx Force~40 cm~150 W~6~3~Não~~Sim~~4.8~33002~199~939190-MLA95370280865_102025-O.webp~Ventilador Britânia 40cm Turbo Maxx Force Mesa/Parede BVT400~~~~~~
+MLB27861461~mesa~Britânia~BVT301 Maxx Force~30 cm~60 W~6~3~Não~A~Sim~~4.6~30897~156.68~666620-MLA99993261819_112025-O.webp~Ventilador Britânia Maxx Force 30cm 60W 3 Velocidades BVT301 127V~~~~~~
+MLB28143178~parede~Britânia~BVT675~51 cm~215 W~8~3~Não~C~Sim~~4.5~1475~373.25~657067-MLA109737605472_042026-O.webp~Ventilador Britânia De Parede 51cm Bvt675 8 pás~~~~~~
+MLB28188901~mesa~Mallory~Egeo~40 cm~140 W~15~3~~A~Sim~~4.8~175~329.90~756791-MLA99943171037_112025-O.webp~Ventilador Mesa Mallory Egeo 40cm Preto Dourado 15 pás~~~~~~
+MLB28531227~coluna~Britânia~BVT650~~215 W~8~3~Não~B~Sim~~4.3~446~467.78~617885-MLA99955990551_112025-O.webp~Ventilador De Coluna Bvt650 Maxx Force 8 Pás 215w Britânia~~~~~~
+MLB28533407~mini~Imporiente~12 V 6 pol.~22 cm~6,5 W~3~2~Não~~Sim~~4.5~66~69.50~718331-MLA96269419632_102025-O.webp~Ventilador Para Carro Portátil 12 Volts Potente 6 Polegadas~~~~~carro~
+MLB30379969~ar-portatil~Hisense~AP-12CW~~1150 W~~~Sim~A~~~4.7~1256~2169.99~711674-MLA99585997938_122025-O.webp~Ar Condicionado Portátil Com Wi-fi Hisense 12.000 Btus~~~~~ar-portatil~12000
+MLB34350585~mini~Luatek~LS-907~10 cm~1,5 W~~3~~~~~4.6~489~88~670596-MLA74963351492_032024-O.webp~Ventilador portátil Luatek LS-907 Recarregável~~~~~recarregavel~
+MLB37808908~mesa~Britânia~Prime Air AVTE300~36 cm~60 W~6~3~~A~Sim~~4.7~5200~135.50~908667-MLA99533027792_122025-O.webp~Ventilador De Mesa Britânia Prime Air AVTE300 Preto com 6 Pás e 3 Velocidades~~~~~~
+MLB41214401~ar-portatil~Rheem~RB1CC12K~~1960 W~~~Sim~A~~~4.7~214~2999~793077-MLA109742647183_032026-O.webp~Ar-condicionado Portátil Rheem 12000btus 127V Frio Branco~~~~~ar-portatil~12000
+MLB41287690~mini~Monta~12 V duplo~25,4 cm~6,5 W~~~Não~B~Sim~~4.7~353~39.90~690481-MLA100068701771_122025-O.webp~Ventilador Automotivo De Coluna Monta 12V Duplo 2 Velocidades Carro~~~~~carro~
+MLB41792628~parede~Mallory~Smart Control~40 cm~140 W~9~3~Sim~A~Sim~~4.8~1744~369.90~746954-MLA82482316145_022025-O.webp~Ventilador de Parede Mallory Smart Control 40cm com Controle Remoto e 9 Pás~~~~~~
+MLB42024191~ar-portatil~De'Longhi~Pinguino PAC T120~~1750 W~~~Sim~A~~~4.6~203~3799.05~645107-MLA121994260916_122026-O.webp~Ar Condicionado Portátil De'Longhi Pinguino Pac T120 Ed 12.000 Btu~~~~~ar-portatil~12000
+MLB43551841~ar-portatil~EOS~Slim EAP10F~~~~~Sim~~~~4.6~171~2347.36~814024-MLA99931351507_112025-O.webp~Ar-condicionado Portátil 10000 Btus Eos Slim Eap10f~~~~~ar-portatil~10000
+MLB44781326~torre~Midea~VTB180A3~~~~3~Sim~A~Sim~~4.7~191~764.91~938535-MLA99857536161_112025-O.webp~Ventilador de torre Midea VTB180A3 Smart Air bladeless~~~~~sem-helice~
+MLB46040268~torre~Spirit~Bladeless~~~~3~Sim~A~Sim~~4.1~31~989.90~711487-MLA99943611363_112025-O.webp~Ventilador Bladeless Spirit Branco e Cinza 90 Cm 127V~~~~~sem-helice~
+MLB59194379~mini~WOW~Mini climatizador USB~~10 W~~3~Não~A~~~4.3~3590~49.99~932967-MLA111280121925_052026-O.webp~Mini Ar Condicionado De Ar Reservatorio De Água Portatil Wow World Of Wonders Preto~~~~~mini-climatizador~
+MLB60405217~mesa~Mallory~Turbo Fresh~40 cm~~6~3~Não~A~~~4.8~887~202.99~711989-MLA99478946818_112025-O.webp~Ventilador de Mesa Mallory Turbo Fresh 40cm com 6 Pás e 3 Velocidades~~~~~~
+MLB60697426~ar-portatil~EOS~Inverter EAP14IQF~~~~~Sim~~~~4.5~62~4000.93~754843-MLA99923147553_112025-O.webp~Ar Portátil Inverter 14k Btus Eos Quente/ Frio Eap14iqf~~~~~ar-portatil~14000
+MLB61319918~coluna~Britânia~BVC31A~38 cm~75 W~6~3~Não~A~Sim~~4.5~2130~209~938291-MLA99545944496_122025-O.webp~Ventilador De Coluna Bvc31a Maxx Force 6 Pás 75w Britânia~~~~~~
+MLB62996599~mini~Click~1102~18 cm~30 W~~2~~~~~4.8~804~212~660022-MLA116093219934_092026-O.webp~Ventilador Portátil a Bateria com Duas Baterias 30W 21V 7500 mAh~~~~~recarregavel~
+MLB63778139~mini~Spopal~SCF1 20.000 mAh~18 cm~~3~4~Sim~~Sim~~4.9~378~349.30~897510-MLA103345224775_012026-O.webp~Spopal 20.000 mAh Ventilador Portátil Recarregável com Luz LED e Controle Remoto~~~~~recarregavel~
+MLB64738057~coluna~Britânia~BVC41A~40 cm~160 W~6~3~~C~Sim~~4.9~5150~236.55~778904-MLA122248174390_122026-O.webp~Ventilador de Coluna Britânia 6 Pás de 40cm 160W BVC41A~~~~~~
+MLB64967313~coluna~Britânia~BVC51A~~175 W~6~3~Não~A~Sim~~4.9~244~355.23~676958-MLA105303540060_012026-O.webp~Ventilador de Coluna Britânia Maxx Force 6 175W BVC51A~~~~~~
+MLB65323737~mesa~Mallory~Compact 30~30 cm~42 W~6~3~Não~A~Sim~~4.7~3583~145.40~644518-MLA106668641167_022026-O.webp~Ventilador Turbo Mallory 6 Pás 30cm Mesa Compact Silencioso~~~~~~
+MLB65802852~mini~Fonte~Camping LED~~~~~~~~~4.8~925~142.28~602294-MLA106764581788_022026-O.webp~Ventilador De Acampamento Recarregável Portátil Com Luz LED~~~~~recarregavel~
+MLB66169898~ar-portatil~Philco~PAC10FN~~~~~Sim~A~~~4.6~322~3016.80~657688-MLA108106617219_032026-O.webp~Ar Condicionado Philco Portátil 10000btus Frio Pac10fn~~~~~ar-portatil~10000
+MLB66866430~mini~Lumizar~Lampião solar 3 em 1~13 cm~3 W~~~~~~~4.8~137~63.90~902998-MLA109040856635_032026-O.webp~Lampião de Camping Solar com Ventilador e Power Bank 3 em 1~~~~~recarregavel~
+MLB73753776~mini~Spopal~SCF4 40.000 mAh~~~3~4~Sim~~Não~~4.9~172~419.30~765077-MLA113317363221_062026-O.webp~Spopal 40000mAh Ventilador Portátil Recarregável com Luz LED e Controle Remoto~~~~~recarregavel~
+MLB73890097~mini~Ruomu~21 V~25 cm~30 W~~2~~~~~4.7~232~168.80~907000-MLA112215366550_062026-O.webp~Ventilador Portátil Recarregável Ruomu 21v Mesa Compacto Preto~~~~~recarregavel~
+MLB77830356~ar-portatil~Haier~HMPF-10FC1NBP~~~~~Sim~~~~4.9~37~2019~617452-MLA115096300220_082026-O.webp~Ar Condicionado Portátil Haier 10000 Btus Frio R32~~~~~ar-portatil~10000
+MLB78717889~ar-portatil~Haier~HMPF-12FC1NBP~~~~~Sim~~~~4.6~112~2149~873049-MLA115547319930_082026-O.webp~Ar Condicionado Portátil Haier 12000 Btus Frio 110v R32~~~~~ar-portatil~12000
+MLB80139594~ar-portatil~KaBuM! Smart~700~~~~~Sim~~~~4.6~111~2309~935417-MLA118567824939_102026-O.webp~Ar Condicionado Portátil KaBuM! Smart 700, 12000 BTUs, Quente e Frio~~~~~ar-portatil~12000
