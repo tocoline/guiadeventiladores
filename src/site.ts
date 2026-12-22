@@ -7,7 +7,7 @@ export const SITE = {
   locale: 'pt_BR',
   email: 'contato@guiadeventiladores.com.br',
   // Google Analytics 4 (ID de medição, ex.: G-XXXXXXXXXX). Vazio = não carrega.
-  gaId: '',
+  gaId: 'G-3RW2TRSXRE',
   // AdSense (ex.: ca-pub-XXXXXXXXXXXXXXXX). Vazio = não carrega.
   adsenseClient: 'ca-pub-7489608946923439',
   // Verificação do Search Console por meta tag (opcional; prefira verificar por DNS).
