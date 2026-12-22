@@ -1,0 +1,21 @@
+---
+interface Props { href: string; kicker?: string; title: string; text?: string; image?: string; alt?: string; icon?: string; variant?: 'default' | 'topic' | 'problem'; eager?: boolean }
+const { href, kicker, title, text, image, alt = '', icon, variant = 'default', eager = false } = Astro.props;
+---
+{variant === 'problem' ? (
+  <a class="card problem" href={href}>{icon && <span class="ico" aria-hidden="true">{icon}</span>}{title}</a>
+) : variant === 'topic' ? (
+  <a class="card topic" href={href}>
+    {icon && <span class="ico" aria-hidden="true">{icon}</span>}
+    <span><h3>{title}</h3>{text && <p>{text}</p>}</span>
+  </a>
+) : (
+  <a class="card" href={href}>
+    {image && <div class="thumb"><img src={image} alt={alt} width="1200" height="675" loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>}
+    <div class="body">
+      {kicker && <span class="k">{kicker}</span>}
+      <h3>{icon && !image ? `${icon} ` : ''}{title}</h3>
+      {text && <p>{text}</p>}
+    </div>
+  </a>
+)}

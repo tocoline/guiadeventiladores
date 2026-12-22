@@ -1,0 +1,41 @@
+---
+import BlocoAfiliados from '../components/BlocoAfiliados.astro';
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SearchBox from '../components/SearchBox.astro';
+const populares = ['silencioso', 'teto', 'climatizador', 'não liga', 'como limpar', 'qual comprar', 'consumo de energia', 'dormir'];
+---
+<Base title="Buscar no Guia de Ventiladores" description="Encontre artigos, guias, ferramentas e termos do glossário sobre ventiladores e climatizadores." noindex>
+  <div class="container" style="max-width:860px">
+    <Breadcrumb items={[{ name: 'Busca' }]} />
+    <h1>Buscar</h1>
+    <SearchBox id="busca-pagina" big />
+    <p id="busca-status" style="color:var(--text-soft);margin:22px 0 12px" aria-live="polite"></p>
+    <ul class="results" id="busca-resultados"></ul>
+    <div id="busca-vazia" hidden>
+      <h2>Termos populares</h2>
+      <p class="tags">{populares.map((p) => <a class="btn ghost" href={`/busca/?q=${encodeURIComponent(p)}`}>{p}</a>)}</p>
+      <p>Você também pode navegar pelas <a href="/calculadoras/">ferramentas</a> ou pelo <a href="/glossario/">glossário</a>.</p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var q = new URLSearchParams(location.search).get('q') || '';
+      var input = document.getElementById('busca-pagina'); input.value = q;
+      var st = document.getElementById('busca-status'), ul = document.getElementById('busca-resultados'), vazia = document.getElementById('busca-vazia');
+      function go() {
+        if (!window.GPBusca) return setTimeout(go, 50);
+        if (!q.trim()) { st.textContent = ''; vazia.hidden = false; return; }
+        GPBusca.load().then(function () {
+          var r = GPBusca.search(q, 50), e = GPBusca.esc;
+          st.textContent = r.length ? r.length + (r.length === 1 ? ' resultado' : ' resultados') + ' para “' + q + '”' : 'Nenhum resultado para “' + q + '”. Tente outras palavras.';
+          ul.innerHTML = r.map(function (x) { return '<li><a href="' + x.u + '"><span class="t">' + e(x.k) + '</span><h3>' + e(x.t) + '</h3><p>' + e(x.d) + '</p></a></li>'; }).join('');
+          vazia.hidden = r.length > 0;
+          document.title = 'Busca: ' + q + ' | Guia de Ventiladores';
+        });
+      }
+      go();
+    })();
+  </script>
+  <div class="container"><div class="prose"><BlocoAfiliados /></div></div>
+</Base>

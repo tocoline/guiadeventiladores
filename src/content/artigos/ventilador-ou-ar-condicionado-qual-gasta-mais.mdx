@@ -1,0 +1,88 @@
+---
+title: "Ventilador ou ar-condicionado: qual gasta mais energia?"
+seoTitle: "Ventilador ou ar-condicionado: qual gasta mais energia?"
+description: "Ventilador ou ar-condicionado, qual gasta mais? Compare consumo por hora e por mês, inverter x convencional, conforto, e como combinar os dois para economizar."
+categoria: energia
+subcategoria: "Versus"
+palavraChave: "ventilador ou ar condicionado qual gasta mais"
+palavrasSecundarias: ["ventilador ou ar condicionado", "ar condicionado inverter ou ventilador qual gasta mais", "ventilador ou ar condicionado para bebê", "quanto gasta um ar condicionado"]
+tags: ["energia", "ar-condicionado", "versus", "economia"]
+imagem: "/img/capas/ventilador-ou-ar-condicionado-qual-gasta-mais.webp"
+imagemAlt: "Ilustração de um ventilador e um ar-condicionado com um raio"
+tipo: guia
+popular: 90
+calculadora: ventilador-ou-ar-condicionado
+respostaCurta: "O ar-condicionado gasta bem mais. Um split inverter de 9.000 BTU consome em média algumas centenas de watts durante o uso (usamos 700 W como referência), contra cerca de 140 W de um ventilador de 40 cm e 30 W de um ventilador de teto inverter. Em 8 horas por dia, isso dá cerca de 168 kWh por mês no ar, 33,6 kWh no ventilador de coluna e 7,2 kWh no teto inverter. O consumo real do ar varia muito com o modelo, a temperatura escolhida e o isolamento."
+publicado: 2026-12-22
+atualizado: 2026-12-22
+resumo:
+  - "<strong>Ar 9.000 BTU inverter (ref. 700 W):</strong> ≈ 168 kWh/mês em 8 h/dia."
+  - "<strong>Ventilador 40 cm (140 W):</strong> ≈ 33,6 kWh/mês."
+  - "<strong>Teto inverter (30 W):</strong> ≈ 7,2 kWh/mês."
+  - "O ar resfria o ambiente; o ventilador só dá sensação de frescor."
+faq:
+  - q: "Quanto gasta um ar-condicionado por mês?"
+    a: "Varia muito. Usando 700 W como referência média para um split inverter de 9.000 BTU, 8 horas por dia dão cerca de 168 kWh por mês, cerca de R$ 151 com tarifa de R$ 0,90/kWh. A etiqueta do Inmetro do seu modelo traz o consumo de referência."
+  - q: "Ar-condicionado inverter gasta menos?"
+    a: "Em geral, sim. Depois de atingir a temperatura, o compressor inverter reduz a rotação em vez de ligar e desligar, o que costuma economizar energia em relação ao convencional."
+  - q: "Ventilador ou ar-condicionado para bebê?"
+    a: "Os dois podem ser usados com cuidado: nada de vento ou ar frio direto no bebê, temperatura agradável e ambiente arejado. Siga a orientação do pediatra. Veja ventilador para quarto de bebê."
+  - q: "Usar ventilador com ar-condicionado economiza?"
+    a: "Pode economizar: com o ventilador espalhando o ar, dá para regular o ar-condicionado um pouco mais alto (24 a 25 °C) com o mesmo conforto, o que reduz o trabalho do compressor."
+relacionados:
+  - quanto-gasta-um-ventilador
+  - ventilador-ou-climatizador
+  - ventilador-ou-circulador-de-ar
+---
+import Callout from '../../components/Callout.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, fmtW, TARIFA_EXEMPLO } from '../../data/consumo';
+export const linhas = ['teto-inverter', 'coluna-40', 'climatizador', 'ar-9000', 'ar-12000'].map((s) => CONSUMO.find((c) => c.slug === s));
+
+Ventilador e ar-condicionado resolvem o calor de formas diferentes, e o custo na conta de luz é muito diferente também. Veja os números e como combinar os dois.
+
+## A diferença no funcionamento
+
+- **Ar-condicionado:** retira calor e umidade do cômodo com um compressor e gás refrigerante. Baixa a temperatura de verdade.
+- **Ventilador:** só movimenta o ar. A sensação de frescor vem da evaporação do suor e do calor levado da pele.
+
+Por isso o ar-condicionado gasta mais: ele está "bombeando" calor para fora do cômodo.
+
+## Consumo comparado (8 horas por dia, 30 dias)
+
+Valores de referência; o ar-condicionado varia muito na prática.
+
+<div class="tabela-wrap">
+  <table>
+    <thead><tr><th>Aparelho</th><th>Potência típica</th><th>kWh/mês (ref.)</th><th>Custo a R$ 0,90/kWh</th></tr></thead>
+    <tbody>{linhas.map((c) => <tr><td>{c.nome}</td><td>{fmtW(c.watts)}</td><td>{fmtKwh(kwhMes(c.ref, 8))}</td><td>{fmtReais(kwhMes(c.ref, 8) * TARIFA_EXEMPLO)}</td></tr>)}</tbody>
+  </table>
+</div>
+
+Ajuste com os seus números na [calculadora ventilador x climatizador x ar-condicionado](/calculadoras/ventilador-ou-ar-condicionado/).
+
+<Callout tipo="dica" titulo="Use a etiqueta do Inmetro">
+  <p>Ar-condicionados vendidos no Brasil têm etiqueta com consumo de referência. Para comparar modelos, ela é mais confiável que a potência máxima da ficha.</p>
+</Callout>
+
+## Quando cada um compensa
+
+| Situação | Melhor escolha |
+|---|---|
+| Calor moderado, uso diário longo | Ventilador (teto inverter é o mais econômico) |
+| Calor extremo, cômodo fechado | Ar-condicionado |
+| Clima seco | Ventilador ou climatizador |
+| Clima úmido e abafado | Ar-condicionado (tira umidade) |
+| Orçamento apertado | Ventilador |
+
+## Como combinar os dois e economizar
+
+1. Regule o ar-condicionado em **24 a 25 °C**.
+2. Ligue um **ventilador de teto ou circulador** para espalhar o ar frio.
+3. Feche portas e janelas enquanto o ar estiver ligado e use cortinas contra o sol.
+4. Desligue o ar à noite quando esfriar e deixe só o ventilador com timer.
+
+Mais sobre o circulador em [ventilador ou circulador de ar](/tipos-de-ventilador/ventilador-ou-circulador-de-ar/).
+
+<Callout tipo="atencao" titulo="Saúde">
+  <p>Ar muito frio ou vento direto no corpo por horas podem incomodar olhos, pele e garganta. Mantenha temperaturas moderadas e o ambiente limpo, e procure orientação médica se tiver sintomas persistentes.</p>
+</Callout>

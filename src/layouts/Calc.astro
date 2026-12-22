@@ -1,0 +1,84 @@
+---
+import Base from './Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Card from '../components/Card.astro';
+import BlocoAfiliados from '../components/BlocoAfiliados.astro';
+
+// Vitrines de produtos mostradas logo abaixo de cada ferramenta (o que a pessoa precisa comprar depois do cálculo).
+const VITRINES_DA_FERRAMENTA: Record<string, string[]> = {
+  'consumo-de-energia': ['ventilador-de-teto', 'ventilador-de-coluna'],
+  'ventilador-ou-ar-condicionado': ['ventilador-de-coluna', 'climatizador', 'ventilador-de-teto'],
+  'tamanho-ideal': ['ventilador-de-coluna', 'ventilador-de-teto', 'ventilador-de-parede'],
+};
+import { SITE, TODAS_FERRAMENTAS, urlFerramenta } from '../site';
+
+interface Props {
+  slug: string;
+  title: string;
+  h1: string;
+  description: string;
+  resumo: string[];
+  faq?: { q: string; a: string }[];
+}
+const { slug, title, h1, description, resumo, faq = [] } = Astro.props;
+const url = `${SITE.url}/calculadoras/${slug}/`;
+const jsonld: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: h1,
+    url,
+    description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Qualquer (navegador)',
+    inLanguage: 'pt-BR',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+    publisher: { '@id': `${SITE.url}/#org` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Ferramentas', item: `${SITE.url}/calculadoras/` },
+      { '@type': 'ListItem', position: 3, name: h1, item: url },
+    ],
+  },
+];
+if (faq.length) {
+  jsonld.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+const outras = TODAS_FERRAMENTAS.filter((c) => c.slug !== slug).slice(0, 6);
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <div class="container">
+    <Breadcrumb items={[{ name: 'Ferramentas', href: '/calculadoras/' }, { name: h1 }]} />
+    <div class="prose" style="max-width:840px">
+      <h1>{h1}</h1>
+      <p class="lead">{description}</p>
+      <slot name="calc" />
+      <BlocoAfiliados vitrines={VITRINES_DA_FERRAMENTA[slug] ?? []} titulo={VITRINES_DA_FERRAMENTA[slug] ? '🛒 Produtos para aplicar o resultado' : undefined} sub={VITRINES_DA_FERRAMENTA[slug] ? 'Os mais vendidos no Mercado Livre para usar depois do cálculo.' : undefined} />
+      <div class="resumo">
+        <strong class="t">Pontos principais</strong>
+        <ul>{resumo.map((r) => <li set:html={r} />)}</ul>
+      </div>
+      <slot />
+
+      {faq.length > 0 && (
+        <section class="faq">
+          <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+          {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+        </section>
+      )}
+    </div>
+    <section class="section">
+      <div class="section-head"><h2>Outras ferramentas</h2><a href="/calculadoras/">Ver todas →</a></div>
+      <div class="grid">{outras.map((c) => <Card href={urlFerramenta(c.slug)} icon={c.icone} kicker={c.curto} title={c.nome} text={c.descricao} />)}</div>
+    </section>
+  </div>
+</Base>

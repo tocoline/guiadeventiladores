@@ -1,0 +1,179 @@
+---
+import '../styles/global.css';
+import { SITE, CATEGORIAS, MENU, TODAS_FERRAMENTAS, urlFerramenta } from '../site';
+import Logo from '../components/Logo.astro';
+import SearchBox from '../components/SearchBox.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  image?: string;
+  imageAlt?: string;
+  jsonld?: object[];
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  preloadImage?: string;
+}
+const { title, description, type = 'website', image = '/img/og-default.png', imageAlt = SITE.name, jsonld = [], noindex = false, publishedTime, modifiedTime, preloadImage } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+// A marca só é acrescentada se o título continuar com até 60 caracteres (evita corte no Google)
+const fullTitle = title.includes(SITE.name) || `${title} | ${SITE.name}`.length > 60 ? title : `${title} | ${SITE.name}`;
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+
+const baseLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE.url}/#org`,
+    name: SITE.name,
+    slogan: SITE.tagline,
+    url: SITE.url,
+    logo: { '@type': 'ImageObject', url: `${SITE.url}/img/logo.png`, width: 512, height: 512 },
+    email: SITE.email,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    name: SITE.name,
+    url: SITE.url,
+    inLanguage: 'pt-BR',
+    publisher: { '@id': `${SITE.url}/#org` },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/busca/?q={search_term_string}` },
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+const allLd = [...baseLd, ...jsonld];
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+    <meta name="theme-color" content="#0A2B2E" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/img/logo.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content={image.endsWith('.webp') ? '675' : '630'} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {allLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+
+    {SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification} />}
+    {SITE.gaId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>
+        <script is:inline define:vars={{ gaId: SITE.gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){ dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', gaId);
+        </script>
+      </>
+    )}
+    {SITE.adsenseClient && (
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`} crossorigin="anonymous"></script>
+    )}
+    <script src="/js/busca.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="container hdr-top">
+        <a class="logo" href="/" aria-label={`${SITE.name} — página inicial`}><Logo /></a>
+        <div class="hdr-search"><SearchBox id="busca-topo" placeholder="Buscar: silencioso, teto, limpar…" /></div>
+        <div class="hdr-actions">
+          <button class="icon-btn" type="button" aria-label="Abrir busca" aria-expanded="false" aria-controls="busca-mobile" data-toggle="busca-mobile">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button class="icon-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu" data-toggle="menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="container mobile-search" id="busca-mobile"><SearchBox id="busca-m" /></div>
+      <div class="nav-wrap" id="menu">
+        <nav class="container nav" aria-label="Principal">
+          {MENU.map((m) => <a href={m.href} aria-current={isActive(m.href) ? 'page' : undefined}>{m.nome}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="cols">
+          <div>
+            <a class="logo" href="/"><Logo subtitle /></a>
+            <p>Portal independente sobre ventiladores e climatizadores: comparativos com dados reais do Mercado Livre, consumo de energia, guias de uso, limpeza e problemas e calculadoras gratuitas.</p>
+          </div>
+          <div>
+            <h3>Assuntos</h3>
+            <ul>{Object.entries(CATEGORIAS).slice(0, 5).map(([slug, c]) => <li><a href={`/${slug}/`}>{c.nome}</a></li>)}</ul>
+          </div>
+          <div>
+            <h3>Mais assuntos</h3>
+            <ul>{Object.entries(CATEGORIAS).slice(5).map(([slug, c]) => <li><a href={`/${slug}/`}>{c.nome}</a></li>)}<li><a href="/glossario/">Glossário</a></li></ul>
+          </div>
+          <div>
+            <h3>Ferramentas</h3>
+            <ul>{TODAS_FERRAMENTAS.map((f) => <li><a href={urlFerramenta(f.slug)}>{f.nome.replace('Calculadora de ', '').replace(/^./, (c) => c.toUpperCase())}</a></li>)}<li><a href="/calculadoras/">Todas as ferramentas</a></li><li><a href="/loja/">Loja: mais vendidos</a></li></ul>
+          </div>
+          <div>
+            <h3>Institucional</h3>
+            <ul>
+              <li><a href="/sobre/">Sobre o Guia</a></li>
+              <li><a href="/politica-editorial/">Política editorial</a></li>
+              <li><a href="/como-produzimos/">Como produzimos</a></li>
+              <li><a href="/correcoes/">Correções</a></li>
+              <li><a href="/anuncie/">Anuncie conosco</a></li>
+              <li><a href="/contato/">Contato</a></li>
+              <li><a href="/termos-de-uso/">Termos de uso</a></li>
+              <li><a href="/politica-de-privacidade/">Privacidade</a></li>
+              <li><a href="/aviso-de-afiliados/">Aviso de afiliados</a></li>
+            </ul>
+          </div>
+        </div>
+        <p class="legal">© {new Date().getFullYear()} {SITE.name}. Conteúdo informativo: siga sempre o manual do fabricante do seu ventilador. Preços, notas e avaliações vêm do Mercado Livre na data indicada e podem mudar. Alguns links são de afiliados: podemos receber comissão sem custo extra para você.</p>
+      </div>
+    </footer>
+    <script is:inline>
+      document.querySelectorAll('[data-toggle]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var el = document.getElementById(b.dataset.toggle); var o = el.classList.toggle('open');
+          b.setAttribute('aria-expanded', String(o));
+          if (o && b.dataset.toggle === 'busca-mobile') { var i = el.querySelector('input'); i && i.focus(); }
+        });
+      });
+    </script>
+  </body>
+</html>

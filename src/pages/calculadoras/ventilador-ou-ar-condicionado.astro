@@ -1,0 +1,58 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+import { CONSUMO, fmtW, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
+const ref = (s: string) => CONSUMO.find((c) => c.slug === s)!;
+const linhas = ['teto-inverter', 'coluna-40', 'climatizador', 'ar-9000', 'ar-12000'].map(ref);
+const faq = [
+  { q: 'O que gasta mais: ventilador ou ar-condicionado?', a: 'O ar-condicionado gasta bem mais. Um split inverter de 9.000 BTU consome em média algumas centenas de watts, contra cerca de 140 W de um ventilador de 40 cm e 30 W de um ventilador de teto inverter. Na prática, o ar-condicionado costuma custar de 4 a 20 vezes mais por hora, dependendo do modelo e do uso.' },
+  { q: 'Climatizador gasta mais que ventilador?', a: 'Depende do modelo: muitos climatizadores têm potência parecida com a de um ventilador de 40 cm (60 a 130 W). Modelos grandes ou com função de aquecimento podem gastar mais. A diferença é que o climatizador também usa água.' },
+  { q: 'Por que o ar-condicionado varia tanto no consumo?', a: 'O consumo depende da potência (BTU), da tecnologia (inverter ou convencional), da temperatura escolhida, do tamanho e do isolamento do cômodo e do calor externo. Por isso a calculadora usa uma média que você pode ajustar.' },
+];
+---
+<Calc slug="ventilador-ou-ar-condicionado"
+  title="Ventilador, climatizador ou ar-condicionado: qual gasta mais? Calculadora"
+  h1="Ventilador x climatizador x ar-condicionado: qual gasta mais?"
+  description="Compare o custo mensal de ventilador, climatizador e ar-condicionado com as suas horas de uso e a tarifa da sua cidade. Valores médios editáveis."
+  resumo={[
+    'Ventilador de teto inverter: <strong>cerca de 30 W</strong>.',
+    'Ventilador de 40 cm: <strong>cerca de 140 W</strong>.',
+    'Ar-condicionado 9.000 BTU inverter: <strong>em média 500 a 900 W</strong>, variando muito com o uso.',
+    'O ar-condicionado resfria o ar; o ventilador só dá sensação de frescor.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-va">
+    <div class="row">
+      <div><label for="va-h">Horas de uso por dia</label><input id="va-h" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="8" /></div>
+      <div><label for="va-d">Dias por mês</label><input id="va-d" type="number" inputmode="numeric" min="1" max="31" step="1" value="30" /></div>
+      <div><label for="va-t">Tarifa (R$/kWh)</label><input id="va-t" type="number" inputmode="decimal" min="0.1" max="3" step="0.01" value="0.90" /></div>
+    </div>
+    <div class="row">{linhas.map((c) => <div><label for={`va-${c.slug}`}>{c.nome} (W)</label><input id={`va-${c.slug}`} data-nome={c.nome} class="va-w" type="number" inputmode="numeric" min="1" max="5000" value={c.ref} /></div>)}</div>
+    <div class="result" aria-live="polite">
+      <p>Custo estimado por mês:</p>
+      <div id="va-res"></div>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var n = function (el) { return parseFloat(String(el.value).replace(',', '.')) || 0; };
+      var R = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+      function calc() {
+        var h = n($('va-h')), d = n($('va-d')), t = n($('va-t'));
+        var rows = Array.prototype.map.call(document.querySelectorAll('.va-w'), function (i) { var k = n(i) / 1000 * h * d; return { nome: i.dataset.nome, k: k, r: k * t }; });
+        var max = Math.max.apply(null, rows.map(function (x) { return x.r; })) || 1;
+        $('va-res').innerHTML = rows.map(function (x) { return '<p><strong>' + x.nome + '</strong>: ' + x.k.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' kWh · ' + R(x.r) + '<br><span style="display:inline-block;height:8px;border-radius:4px;background:var(--brand);width:' + Math.max(2, x.r / max * 100) + '%"></span></p>'; }).join('');
+      }
+      document.querySelectorAll('#calc-va input').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="tabela">Referência: 8 horas por dia, 30 dias</h2>
+  <table>
+    <thead><tr><th>Aparelho</th><th>Potência típica</th><th>kWh por mês</th><th>Custo a R$ {TARIFA_EXEMPLO.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/kWh</th></tr></thead>
+    <tbody>{linhas.map((c) => { const k = kwhMes(c.ref, 8); return <tr><td>{c.nome}</td><td>{fmtW(c.watts)}</td><td>{fmtKwh(k)}</td><td>{fmtReais(k * TARIFA_EXEMPLO)}</td></tr>; })}</tbody>
+  </table>
+  <p>Guias relacionados: <a href="/energia/ventilador-ou-ar-condicionado-qual-gasta-mais/">ventilador ou ar-condicionado: qual gasta mais</a> e <a href="/climatizadores/ventilador-ou-climatizador/">ventilador ou climatizador</a>.</p>
+  <Callout tipo="dica"><p>Combinar ar-condicionado em temperatura mais alta (24 a 25 °C) com um ventilador ou circulador ligado ajuda a espalhar o ar frio e pode reduzir o tempo de compressor ligado.</p></Callout>
+</Calc>

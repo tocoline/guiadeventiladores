@@ -1,0 +1,123 @@
+/**
+ * Gera as capas ilustradas dos artigos (1200x675 WebP), a imagem padrão de compartilhamento (og-default.png, 1200x630)
+ * e o logo (logo.png, 512x512).
+ * Uso: NODE_PATH=$(npm root -g) node scripts/gerar-capas.cjs [slug ...]   (precisa de playwright e python3 com Pillow)
+ * Sem argumentos, gera todas. Com slugs, só as indicadas. Substitua por fotos reais em public/img/capas/<slug>.webp quando tiver.
+ */
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const ROOT = path.join(__dirname, '..');
+const OUT = path.join(ROOT, 'public/img/capas');
+fs.mkdirSync(OUT, { recursive: true });
+
+const NOMES = {
+  comparativos: 'Comparativo', 'marcas-e-modelos': 'Marcas e modelos', 'tipos-de-ventilador': 'Tipos de ventilador', climatizadores: 'Climatizadores',
+  energia: 'Consumo de energia', limpeza: 'Limpeza', problemas: 'Problemas e soluções', saude: 'Saúde e sono', dicas: 'Dicas',
+};
+const COR = {
+  comparativos: '#FACC15', 'marcas-e-modelos': '#7DD3FC', 'tipos-de-ventilador': '#5EEAD4', climatizadores: '#93C5FD', energia: '#FDE047',
+  limpeza: '#A5F3FC', problemas: '#FCA5A5', saude: '#C4B5FD', dicas: '#FDE68A',
+};
+const PA = 'M0 -12 C -30 -60 -10 -150 50 -150 C 95 -150 90 -90 40 -40 Z';
+const helice = (r = 1, cor = '#2DD4BF') => `<g transform="scale(${r})" fill="${cor}"><path d="${PA}"/><path d="${PA}" transform="rotate(120)"/><path d="${PA}" transform="rotate(240)"/></g>`;
+const grade = (r) => `<g fill="none" stroke="#E6F2F0" stroke-width="5"><circle r="${r}"/><circle r="${r * 0.72}" opacity=".5"/><circle r="${r * 0.45}" opacity=".4"/>${Array.from({ length: 16 }, (_, i) => `<line x1="0" y1="0" x2="${(r * Math.cos(i * Math.PI / 8)).toFixed(1)}" y2="${(r * Math.sin(i * Math.PI / 8)).toFixed(1)}" opacity=".35"/>`).join('')}</g>`;
+const cabeca = (r) => `<circle r="${r}" fill="#0E3B38" opacity=".6"/>${helice(r / 215)}<circle r="${r * 0.18}" fill="#E9F4F2"/><circle r="${r * 0.065}" fill="#0E8C83"/>${grade(r)}`;
+// Ventilador de coluna (x = centro, base no chão y=808)
+const coluna = (x, s = 1, r = 200) => `<g transform="translate(${x} 0)"><ellipse cx="0" cy="812" rx="${150 * s}" ry="20" fill="#000" opacity=".35"/><ellipse cx="0" cy="796" rx="${135 * s}" ry="24" fill="url(#corpo)"/><rect x="-11" y="${400 + r * 0.6}" width="22" height="${396 - r * 0.6}" rx="9" fill="url(#corpo)"/><rect x="-42" y="${360 + r * 0.55}" width="84" height="64" rx="20" fill="#D8E6E4"/><g transform="translate(0 360)">${cabeca(r)}</g></g>`;
+const mesa = (x, y = 430, r = 170) => `<g transform="translate(${x} 0)"><ellipse cx="0" cy="812" rx="140" ry="18" fill="#000" opacity=".35"/><path d="M-120 800 Q0 760 120 800 Z" fill="url(#corpo)"/><rect x="-14" y="${y + r * 0.7}" width="28" height="${790 - y - r * 0.7}" rx="10" fill="url(#corpo)"/><g transform="translate(0 ${y})">${cabeca(r)}</g></g>`;
+const parede = (x, y = 330, r = 190) => `<g><rect x="${x - 40}" y="80" width="80" height="60" rx="10" fill="#D8E6E4"/><rect x="${x - 10}" y="130" width="20" height="${y - 150}" fill="url(#corpo)"/><g transform="translate(${x} ${y})">${cabeca(r)}</g></g>`;
+const teto = (x, y = 260, e = 1) => `<g transform="translate(${x} ${y}) scale(${e})"><rect x="-10" y="-260" width="20" height="200" fill="url(#corpo)"/><ellipse cx="0" cy="-40" rx="60" ry="40" fill="#D8E6E4"/><g fill="#2DD4BF"><path d="M-40 -30 L-420 -10 Q-430 10 -400 20 L-40 0 Z"/><path d="M40 -30 L420 -10 Q430 10 400 20 L40 0 Z"/><path d="M-12 -10 L-60 50 Q-40 70 -10 55 L10 0 Z" opacity=".75"/></g><ellipse cx="0" cy="10" rx="70" ry="28" fill="#FDE68A" opacity=".9"/></g>`;
+const torre = (x) => `<g transform="translate(${x} 0)"><ellipse cx="0" cy="812" rx="110" ry="18" fill="#000" opacity=".35"/><rect x="-90" y="770" width="180" height="34" rx="14" fill="url(#corpo)"/><rect x="-62" y="200" width="124" height="580" rx="56" fill="url(#corpo)"/><rect x="-34" y="270" width="68" height="420" rx="30" fill="#0E3B38"/>${Array.from({ length: 12 }, (_, i) => `<rect x="-30" y="${285 + i * 34}" width="60" height="10" rx="5" fill="#2DD4BF" opacity=".7"/>`).join('')}<circle cx="0" cy="235" r="12" fill="#2DD4BF"/></g>`;
+const climatizador = (x) => `<g transform="translate(${x} 0)"><ellipse cx="0" cy="812" rx="170" ry="18" fill="#000" opacity=".35"/><rect x="-150" y="330" width="300" height="470" rx="40" fill="url(#corpo)"/><rect x="-115" y="380" width="230" height="170" rx="18" fill="#0E3B38"/>${Array.from({ length: 6 }, (_, i) => `<rect x="-100" y="${395 + i * 26}" width="200" height="10" rx="5" fill="#2DD4BF" opacity=".8"/>`).join('')}<rect x="-115" y="600" width="230" height="150" rx="18" fill="#BFE9FF" opacity=".55"/><path d="M-115 690 Q0 660 115 690 L115 732 Q115 750 97 750 L-97 750 Q-115 750 -115 732 Z" fill="#38BDF8" opacity=".8"/></g>`;
+const mini = (x) => `<g transform="translate(${x} 0)"><rect x="-26" y="560" width="52" height="230" rx="22" fill="url(#corpo)"/><g transform="translate(0 470)">${cabeca(120)}</g></g>`;
+const ventos = (x, y) => `<g fill="none" stroke="#BFF5EC" stroke-width="10" stroke-linecap="round" opacity=".7">${[0, 1, 2].map((i) => `<path d="M${x} ${y + i * 70} q -90 -25 -180 0 t -180 0"/>`).join('')}</g>`;
+const relogio = (x, y) => `<g transform="translate(${x} ${y})"><circle r="95" fill="#F0FBF9"/><circle r="95" fill="none" stroke="#2DD4BF" stroke-width="14"/><path d="M0 0 V-58 M0 0 L42 24" stroke="#0A2B2E" stroke-width="12" stroke-linecap="round"/><circle r="10" fill="#0A2B2E"/></g>`;
+const placa = (x, y, ok) => `<g transform="translate(${x} ${y})"><circle r="70" fill="${ok ? '#22C55E' : '#EF4444'}"/>${ok ? '<path d="M-30 0 l20 22 l42 -46" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' : '<path d="M-26 -26 l52 52 M26 -26 l-52 52" stroke="#fff" stroke-width="16" stroke-linecap="round"/>'}</g>`;
+const raio = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M20 -120 L-60 20 H0 L-20 120 L60 -20 H0 Z" fill="#FACC15" stroke="#FFF7ED" stroke-width="8" stroke-linejoin="round"/></g>`;
+const trofeu = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-70 -110 H70 V-50 Q70 10 0 20 Q-70 10 -70 -50 Z" fill="#FACC15"/><path d="M-70 -90 q-50 0 -40 40 q10 30 40 30 M70 -90 q50 0 40 40 q-10 30 -40 30" stroke="#FACC15" stroke-width="12" fill="none"/><rect x="-14" y="20" width="28" height="40" fill="#FACC15"/><rect x="-60" y="58" width="120" height="26" rx="8" fill="#B45309"/></g>`;
+const esponja = (x, y) => `<g transform="translate(${x} ${y}) rotate(-12)"><rect width="190" height="80" rx="16" fill="#FACC15"/><rect y="56" width="190" height="34" rx="12" fill="#22C55E"/></g>${[[x - 30, y - 50, 26], [x + 40, y - 90, 18], [x + 150, y - 60, 30]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="#E0F2FE" opacity=".85" stroke="#fff" stroke-width="3"/>`).join('')}`;
+const lua = (x, y) => `<g transform="translate(${x} ${y})"><path d="M30 -80 A90 90 0 1 0 60 60 A70 70 0 1 1 30 -80 Z" fill="#FDE68A"/><circle cx="-90" cy="-60" r="6" fill="#fff"/><circle cx="-130" cy="10" r="4" fill="#fff"/></g>`;
+const gelo = (x, y) => `<g transform="translate(${x} ${y})">${[[0, 0], [60, 20], [25, -55]].map(([a, b]) => `<rect x="${a - 32}" y="${b - 32}" width="64" height="64" rx="12" fill="#BFE9FF" opacity=".85" stroke="#fff" stroke-width="4"/>`).join('')}</g>`;
+const som = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="#FACC15" stroke-width="14" stroke-linecap="round"><path d="M-40 -50 q30 50 0 100"/><path d="M0 -80 q50 80 0 160"/><path d="M40 -110 q70 110 0 220"/></g>`;
+const setas = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="#FACC15" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M-90 0 H90 M-60 -30 L-90 0 L-60 30 M60 -30 L90 0 L60 30"/></g>`;
+
+function arte(slug, cat) {
+  const s = slug;
+  if (s.includes('climatizador')) return s.includes('ventilador-ou') ? coluna(980, 0.9, 170) + climatizador(1340) : climatizador(1130) + ventos(940, 450) + (cat === 'comparativos' ? trofeu(1430, 220) : '');
+  if (s.includes('ar-condicionado')) return coluna(1000, 0.9, 170) + `<g transform="translate(1180 140)"><rect width="340" height="110" rx="24" fill="url(#corpo)"/><rect x="30" y="80" width="280" height="10" rx="5" fill="#94A3B8"/></g>` + raio(1380, 470, 0.8);
+  if (s.includes('teto')) return teto(1150, 300, 0.95) + (s.includes('coluna') ? coluna(1420, 0.6, 110) : '') + (cat === 'comparativos' ? trofeu(1460, 560) : '');
+  if (s.includes('torre')) return torre(1130) + ventos(980, 380) + (cat === 'comparativos' ? trofeu(1420, 260) : '');
+  if (s.includes('parede')) return parede(1100) + (s.includes('coluna') ? coluna(1420, 0.6, 110) : '') + (cat === 'comparativos' ? trofeu(1430, 600) : '');
+  if (s.includes('circulador')) return coluna(1000, 0.8, 150) + mesa(1360, 560, 110) + ventos(860, 380);
+  if (s.includes('mini')) return mini(1130) + ventos(980, 400) + trofeu(1420, 260);
+  if (s.includes('mesa')) return mesa(1130) + ventos(940, 360) + trofeu(1420, 230);
+  if (s.includes('silencioso') || s.includes('dormir')) return coluna(1080) + lua(1430, 220);
+  if (s.includes('bebe')) return torre(1080) + lua(1400, 230);
+  if (cat === 'comparativos' || cat === 'marcas-e-modelos') return coluna(1150) + ventos(990, 340) + trofeu(1450, 240);
+  if (cat === 'energia' || s.includes('gasta')) return coluna(1080) + raio(1430, 260);
+  if (cat === 'limpeza') return coluna(1060) + esponja(1260, 680);
+  if (s.includes('barulho')) return coluna(1080) + som(1420, 260);
+  if (s.includes('gira')) return coluna(1080) + setas(1080, 120);
+  if (cat === 'problemas') return coluna(1080) + placa(1430, 250, false);
+  if (s.includes('frio')) return coluna(1080) + gelo(1420, 260) + ventos(880, 340);
+  if (s.includes('tamanho')) return mesa(950, 520, 120) + coluna(1300, 1, 200);
+  if (cat === 'saude') return coluna(1080) + lua(1430, 220);
+  return coluna(1100) + ventos(880, 340);
+}
+
+const pagina = (titulo, cat, slug, w, h) => `<!doctype html><html><head><meta charset="utf-8"><style>
+  body{margin:0;width:${w}px;height:${h}px;overflow:hidden;font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+  .wrap{position:relative;width:100%;height:100%;background:radial-gradient(ellipse at 72% 45%,#125552 0%,#0A2B2E 55%,#061818 100%)}
+  svg{position:absolute;inset:0}
+  .txt{position:absolute;left:64px;top:64px;width:${Math.round(w * 0.42)}px;color:#fff}
+  .pill{display:inline-block;background:${COR[cat] || '#F97316'};color:#0E1620;font-weight:800;font-size:${Math.round(w / 56)}px;letter-spacing:.06em;text-transform:uppercase;padding:8px 18px;border-radius:999px}
+  h1{font-size:${titulo.length > 60 ? Math.round(w / 21) : Math.round(w / 18)}px;line-height:1.08;margin:22px 0 0;font-weight:850;letter-spacing:-.01em;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+  .marca{position:absolute;left:64px;bottom:44px;color:#CCF5EE;font-weight:700;font-size:${Math.round(w / 52)}px;letter-spacing:.08em}
+  .marca b{color:#2DD4BF}
+</style></head><body><div class="wrap">
+<svg viewBox="0 0 1600 900" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="corpo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF5F4"/><stop offset="1" stop-color="#AFC4C1"/></linearGradient>
+  <radialGradient id="luz" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#F59E0B" stop-opacity=".55"/></radialGradient>
+  <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".3"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="1060" cy="520" rx="560" ry="360" fill="url(#halo)"/>
+  <rect x="0" y="808" width="1600" height="92" fill="#123532"/><rect x="0" y="808" width="1600" height="7" fill="#1E5751"/>
+  ${arte(slug, cat)}
+</svg>
+${titulo ? `<div class="txt"><span class="pill">${NOMES[cat] || 'Guia'}</span><h1>${titulo}</h1></div>` : ''}
+<div class="marca">GUIA DE <b>VENTILADORES</b></div>
+</div></body></html>`;
+
+const tituloCurto = (t) => t.replace(/:.*$/, '').replace(/\?.*$/, '?').replace(/\s*\(.*?\)\s*/g, ' ').trim();
+
+(async () => {
+  const dir = path.join(ROOT, 'src/content/artigos');
+  const so = process.argv.slice(2);
+  const itens = fs.readdirSync(dir).filter((f) => f.endsWith('.mdx')).map((f) => {
+    const s = fs.readFileSync(path.join(dir, f), 'utf8');
+    return { slug: f.replace('.mdx', ''), cat: (s.match(/^categoria: (.+)$/m) || [])[1], titulo: (s.match(/^title: "(.+)"$/m) || [])[1] };
+  }).filter((it) => !so.length || so.includes(it.slug));
+  const b = await chromium.launch();
+  const conv = (png, out, size, fmt) => execFileSync('python3', ['-c', `from PIL import Image; im=Image.open('${png}').convert('RGB'); im=im.resize((${size}), Image.LANCZOS); im.save('${out}','${fmt}'${fmt === 'WEBP' ? ',quality=82,method=6' : ''})`]);
+  for (const it of itens) {
+    const p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+    await p.setContent(pagina(tituloCurto(it.titulo), it.cat, it.slug, 1600, 900));
+    const png = path.join(OUT, it.slug + '.png');
+    await p.screenshot({ path: png });
+    conv(png, path.join(OUT, it.slug + '.webp'), '1200,675', 'WEBP');
+    fs.unlinkSync(png); await p.close();
+    console.log('ok', it.slug);
+  }
+  if (!so.length) {
+    // Imagem padrão de compartilhamento (1200x630)
+    const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+    await p.setContent(pagina('Compare os ventiladores mais vendidos e refresque gastando menos', 'comparativos', 'og', 1200, 630));
+    const png = path.join(ROOT, 'public/img/og-tmp.png');
+    await p.screenshot({ path: png }); conv(png, path.join(ROOT, 'public/img/og-default.png'), '1200,630', 'PNG'); fs.unlinkSync(png); await p.close();
+    // Logo 512x512
+    const l = await b.newPage({ viewport: { width: 512, height: 512 } });
+    await l.setContent(`<html><body style="margin:0">${fs.readFileSync(path.join(ROOT, 'public/favicon.svg'), 'utf8').replace('<svg ', '<svg width="512" height="512" ')}</body></html>`);
+    await l.screenshot({ path: path.join(ROOT, 'public/img/logo.png'), omitBackground: true }); await l.close();
+    console.log('ok og-default + logo');
+  }
+  await b.close();
+})();

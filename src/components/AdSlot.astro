@@ -1,0 +1,13 @@
+---
+// Espaço publicitário: só é renderizado quando o AdSense estiver configurado em src/site.ts
+// e um ID de bloco for informado. Assim não há espaços vazios nem CLS antes da aprovação.
+import { SITE } from '../site';
+interface Props { slot?: string; side?: boolean }
+const { slot = '', side = false } = Astro.props;
+---
+{SITE.adsenseClient && slot && (
+  <div class={`ad-slot ${side ? 'side' : ''}`}>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={SITE.adsenseClient} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+)}

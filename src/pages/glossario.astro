@@ -1,0 +1,37 @@
+---
+import BlocoAfiliados from '../components/BlocoAfiliados.astro';
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { SITE } from '../site';
+import { GLOSSARIO, slugTermo } from '../data/glossario';
+
+const termos = [...GLOSSARIO].sort((a, b) => a.termo.localeCompare(b.termo, 'pt-BR'));
+const letra = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '')[0].toUpperCase();
+const letras = [...new Set(termos.map((t) => letra(t.termo)))];
+const jsonld = [{
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'Glossário de ventiladores',
+  url: `${SITE.url}/glossario/`,
+  inLanguage: 'pt-BR',
+  hasDefinedTerm: termos.map((t) => ({ '@type': 'DefinedTerm', name: t.termo, description: t.def, url: `${SITE.url}/glossario/#${slugTermo(t.termo)}` })),
+}];
+---
+<Base title="Glossário de ventiladores: termos explicados" description="Glossário com os principais termos de ventiladores e climatizadores explicados de forma simples: oscilação, diâmetro, vazão, selo Inmetro, motor inverter, capacitor e mais." jsonld={jsonld}>
+  <div class="container" style="max-width:860px">
+    <Breadcrumb items={[{ name: 'Glossário' }]} />
+    <h1>Glossário de ventiladores</h1>
+    <p class="lead">Os termos que aparecem em anúncios, manuais e fichas técnicas, explicados em linguagem simples. Clique nos links para se aprofundar em cada assunto.</p>
+    <nav class="gloss-index" aria-label="Letras">{letras.map((l) => <a href={`#letra-${l}`}>{l}</a>)}</nav>
+    <dl class="gloss">
+      {termos.map((t, i) => (
+        <>
+          {(i === 0 || letra(termos[i - 1].termo) !== letra(t.termo)) && <h2 id={`letra-${letra(t.termo)}`}>{letra(t.termo)}</h2>}
+          <dt id={slugTermo(t.termo)}>{t.termo}</dt>
+          <dd>{t.def} {t.link && <a href={t.link}>Saiba mais →</a>}</dd>
+        </>
+      ))}
+    </dl>
+  </div>
+  <div class="container"><div class="prose"><BlocoAfiliados /></div></div>
+</Base>

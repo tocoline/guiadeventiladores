@@ -1,0 +1,210 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Card from '../../components/Card.astro';
+import Carrossel from '../../components/Carrossel.astro';
+import { SITE, CATEGORIAS, AUTORES, TODAS_FERRAMENTAS, urlFerramenta } from '../../site';
+import { vitrinesDaCategoria, produtosDaVitrine, vitrinePorTexto, vitrine } from '../../lib/produtos';
+import { getPublicados, urlArtigo, capa, fmtData, relacionados } from '../../lib/conteudo';
+
+export async function getStaticPaths() {
+  const artigos = await getPublicados();
+  return artigos.map((a) => ({ params: { categoria: a.data.categoria, slug: a.id }, props: { artigo: a, todos: artigos } }));
+}
+const { artigo, todos } = Astro.props;
+const { Content, headings } = await render(artigo);
+const d = artigo.data;
+const cat = CATEGORIAS[d.categoria];
+const autor = AUTORES[d.autor];
+const url = `${SITE.url}${urlArtigo(artigo)}`;
+const img = capa(artigo);
+const toc = headings.filter((h) => h.depth === 2);
+const rel = relacionados(artigo, todos);
+const tool = d.calculadora ? TODAS_FERRAMENTAS.find((c) => c.slug === d.calculadora) : undefined;
+const alt = d.imagemAlt ?? d.title;
+// Vitrine mais ligada ao assunto do artigo vem primeiro.
+const vTema = vitrinePorTexto(`${d.palavraChave} ${d.tags.join(' ')} ${d.title}`);
+const vits = [...(vTema ? [vTema] : []), ...vitrinesDaCategoria(d.categoria).filter((v) => v.slug !== vTema?.slug)];
+// Artigos sem produto no meio do texto ganham um carrossel no meio (movido por script para depois do 2º subtítulo).
+const corpo = artigo.body ?? '';
+const temProdutoNoTexto = /<(Carrossel|ProdutoRanking|Produto|TabelaComparativa)\b/.test(corpo);
+const v1 = vits[0];
+
+const jsonld: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    inLanguage: 'pt-BR',
+    datePublished: d.publicado.toISOString(),
+    dateModified: d.atualizado.toISOString(),
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    image: { '@type': 'ImageObject', url: `${SITE.url}${img}`, width: 1200, height: 675, caption: alt },
+    author: { '@type': 'Organization', name: autor.nome, url: `${SITE.url}/autores/${d.autor}/` },
+    publisher: { '@id': `${SITE.url}/#org` },
+    articleSection: cat.nome,
+    keywords: [d.palavraChave, ...d.palavrasSecundarias, ...d.tags].join(', '),
+    about: { '@type': 'Thing', name: d.palavraChave },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: cat.nome, item: `${SITE.url}/${d.categoria}/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+if (d.receita) {
+  const r = d.receita;
+  const iso = (t: string) => { const h = /(\d+)\s*h/.exec(t)?.[1]; const m = /(\d+)\s*min/.exec(t)?.[1]; const v = `PT${h ? h + 'H' : ''}${m ? m + 'M' : ''}`; return v === 'PT' ? undefined : v; };
+  jsonld.push({
+    '@context': 'https://schema.org',
+    '@type': 'Recipe',
+    name: d.title,
+    description: d.description,
+    image: [`${SITE.url}${img}`],
+    author: { '@type': 'Organization', name: autor.nome },
+    datePublished: d.publicado.toISOString().slice(0, 10),
+    recipeYield: r.porcoes,
+    prepTime: iso(r.preparo),
+    totalTime: iso(r.tempoTotal),
+    recipeCategory: 'Casa',
+    recipeCuisine: 'Brasileira',
+    keywords: [d.palavraChave, ...d.palavrasSecundarias].join(', '),
+    recipeIngredient: r.ingredientes,
+    recipeInstructions: r.passos.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })),
+    tool: [{ '@type': 'HowToTool', name: 'Ventilador' }],
+  });
+}
+if (d.faq.length) {
+  jsonld.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+---
+<Base title={d.seoTitle ?? d.title} description={d.description} type="article" image={img} imageAlt={alt} jsonld={jsonld}
+  publishedTime={d.publicado.toISOString()} modifiedTime={d.atualizado.toISOString()} preloadImage={img}>
+  <div class="container">
+    <Breadcrumb items={[{ name: cat.nome, href: `/${d.categoria}/` }, { name: d.title }]} />
+    <div class="article-layout">
+      <article class="prose">
+        <header class="article-head">
+          <a class="kicker" href={`/${d.categoria}/`}>{cat.nome}{d.subcategoria ? ` · ${d.subcategoria}` : ''}</a>
+          <h1>{d.title}</h1>
+          <p class="lead">{d.subtitulo ?? d.description}</p>
+          <p class="meta">
+            <span>Por <a href={`/autores/${d.autor}/`}>{autor.nome}</a></span>
+            <span>Publicado em <time datetime={d.publicado.toISOString()}>{fmtData(d.publicado)}</time></span>
+            <span>Atualizado em <time datetime={d.atualizado.toISOString()}>{fmtData(d.atualizado)}</time></span>
+          </p>
+        </header>
+        <figure class="cover"><img src={img} alt={alt} width="1200" height="675" fetchpriority="high" decoding="async" /></figure>
+
+        <div class="answer">
+          <strong class="t">Resposta rápida</strong>
+          <p set:html={d.respostaCurta} />
+        </div>
+
+        {toc.length > 2 && (
+          <nav class="toc" aria-label="Neste artigo">
+            <strong>Neste artigo</strong>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+
+        <div class="resumo">
+          <strong class="t">Pontos principais</strong>
+          <ul>{d.resumo.map((r) => <li set:html={r} />)}</ul>
+        </div>
+
+        {d.receita && (
+          <section class="receita-card" aria-label="Ficha da receita">
+            <div class="rc-dados">
+              <span><strong>Rende</strong>{d.receita.porcoes}</span>
+              <span><strong>Preparo</strong>{d.receita.preparo}</span>
+              <span><strong>Tempo</strong>{d.receita.tempoTotal}</span>
+              <span><strong>Potência</strong>{d.receita.temperatura}</span>
+            </div>
+            <div class="rc-cols">
+              <div><h2 id="ingredientes">Ingredientes</h2><ul>{d.receita.ingredientes.map((i) => <li>{i}</li>)}</ul></div>
+              <div><h2 id="modo-de-preparo">Modo de preparo</h2><ol>{d.receita.passos.map((t) => <li>{t}</li>)}</ol></div>
+            </div>
+          </section>
+        )}
+
+        {tool && (
+          <a class="cta-tool" href={urlFerramenta(tool.slug)}>
+            <span class="ico" aria-hidden="true">{tool.icone}</span>
+            <span><strong>{tool.nome}</strong><span class="s">{tool.descricao} Use grátis →</span></span>
+          </a>
+        )}
+
+        {(d.categoria === 'comparativos' || d.categoria === 'marcas-e-modelos') && <div class="cta-loja"><strong>⚖️ Quer filtrar por tamanho, marca e preço? Use o comparador de ventiladas</strong><a href="/comparar/">Abrir comparador</a></div>}
+        {v1 && d.categoria !== 'comparativos' && <div class="cta-loja"><strong>{v1.icone} Veja os mais vendidos em {v1.nome.toLowerCase()} no Mercado Livre</strong><a href={`/loja/${v1.slug}/`}>Ver produtos</a></div>}
+        <Content />
+        {!temProdutoNoTexto && v1 && (
+          <div id="car-meio">
+            <Carrossel nivel={3} titulo={`${v1.icone} ${v1.nome}: os mais vendidos`} sub="Produtos relacionados a este guia, no Mercado Livre." produtos={produtosDaVitrine(v1, 10)} verTudo={`/loja/${v1.slug}/`} />
+          </div>
+        )}
+        {vits.slice(temProdutoNoTexto ? 0 : 1, temProdutoNoTexto ? 2 : 3).map((v) => <Carrossel nivel={2} titulo={`${v.icone} ${v.nome}: os mais vendidos`} produtos={produtosDaVitrine(v, 10)} verTudo={`/loja/${v.slug}/`} />)}
+
+        {d.faq.length > 0 && (
+          <section class="faq">
+            <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+            {d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          </section>
+        )}
+
+        {d.tags.length > 0 && <div class="tags" aria-label="Assuntos">{d.tags.map((t) => <span>{t}</span>)}</div>}
+
+        <div class="author-box">
+          <div class="av" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 48 48"><path d="M14 17 q0-4 4-4 h12 q4 0 4 4 l1 19 q0 3-3 3 H16 q-3 0-3-3 z" fill="#E8590C"/></svg></div>
+          <div>
+            <strong><a href={`/autores/${d.autor}/`}>{autor.nome}</a></strong><br />
+            {autor.bio} Veja <a href="/como-produzimos/">como produzimos nossos conteúdos</a> e nossa <a href="/correcoes/">política de correções</a>.
+          </div>
+        </div>
+      </article>
+
+      <aside class="sidebar">
+        {toc.length > 2 && (
+          <nav class="toc" aria-label="Sumário">
+            <strong>Sumário</strong>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <div class="toc">
+          <strong>Ferramentas grátis</strong>
+          <ol>{TODAS_FERRAMENTAS.map((c) => <li><a href={urlFerramenta(c.slug)}>{c.curto}</a></li>)}</ol>
+        </div>
+        <div class="toc">
+          <strong>Mais vendidos</strong>
+          <ol>{vits.map((v) => <li><a href={`/loja/${v.slug}/`}>{v.icone} {v.nome}</a></li>)}<li><a href="/loja/">Ver todas as categorias</a></li></ol>
+        </div>
+      </aside>
+    </div>
+
+    {rel.length > 0 && (
+      <section class="section">
+        <div class="section-head"><h2>Leia também</h2></div>
+        <div class="grid">
+          {rel.map((r) => <Card href={urlArtigo(r)} image={capa(r)} alt={r.data.imagemAlt ?? r.data.title} kicker={CATEGORIAS[r.data.categoria].nome} title={r.data.title} text={r.data.description} />)}
+        </div>
+      </section>
+    )}
+  </div>
+  <script is:inline>
+    (function () {
+      var c = document.getElementById('car-meio'); if (!c) return;
+      var hs = document.querySelectorAll('article.prose > h2');
+      if (hs.length >= 3) hs[2].parentNode.insertBefore(c, hs[2]);
+    })();
+  </script>
+</Base>

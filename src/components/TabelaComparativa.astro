@@ -1,0 +1,62 @@
+---
+// Tabela comparativa de ventiladores (dados de produtos.json). Ordenável por clique no cabeçalho, sem dependências.
+import { produto, VENTILADORES, fmtAval, fmtPreco, fmtNum, fmtData, nomeCurto, nomeTipo, porPopularidade, recursos, type ProdutoML } from '../lib/produtos';
+import { SITE } from '../site';
+interface Props { ids?: string[]; filtro?: (p: ProdutoML) => boolean; limite?: number; titulo?: string; legenda?: string }
+const { ids, filtro, limite = 12, titulo, legenda } = Astro.props;
+const lista = (ids ? ids.map(produto).filter(Boolean) as ProdutoML[] : VENTILADORES.filter(filtro ?? (() => true)).sort(porPopularidade)).slice(0, limite);
+const tid = 'tc-' + Math.abs([...lista.map((p) => p.id).join()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
+---
+{lista.length > 0 && (
+  <figure class="tabela-comp" id={tid}>
+    {titulo && <figcaption class="tc-tit">{titulo}</figcaption>}
+    <div class="tc-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Modelo</th>
+            <th scope="col">Tipo</th>
+            <th scope="col" data-sort="num">Tamanho</th>
+            <th scope="col" data-sort="num">Potência*</th>
+            <th scope="col" data-sort="num">Velocidades</th>
+            <th scope="col">Recursos</th>
+            <th scope="col" data-sort="num">Nota</th>
+            <th scope="col" data-sort="num">Avaliações</th>
+            <th scope="col" data-sort="num">Preço*</th>
+            <th scope="col"><span class="visually-hidden">Comprar</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {lista.map((p) => {
+            return (
+              <tr>
+                <th scope="row"><a class="tc-prod" href={p.link} rel="sponsored nofollow noopener" target="_blank"><img src={p.img} alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" /><span>{nomeCurto(p)}</span></a></th>
+                <td>{nomeTipo(p.tipo)}</td>
+                <td data-v={p.diametro ?? p.agua ?? 0}>{p.diametro ? `${fmtNum(p.diametro)} cm` : p.agua ? `${fmtNum(p.agua)} L` : '—'}</td>
+                <td data-v={p.potencia ?? 0}>{p.potencia ? `${fmtNum(p.potencia)} W` : '—'}</td>
+                <td data-v={p.velocidades ?? 0}>{p.velocidades ?? '—'}</td>
+                <td>{recursos(p).join(', ') || '—'}</td>
+                <td data-v={p.nota ?? 0}>{p.nota ? `★ ${p.nota.toString().replace('.', ',')}` : '—'}</td>
+                <td data-v={p.avaliacoes ?? 0}>{fmtAval(p.avaliacoes)}</td>
+                <td data-v={p.preco ?? 0}>{fmtPreco(p.preco)}</td>
+                <td><a class="tc-btn" href={p.link} rel="sponsored nofollow noopener" target="_blank">Ver preço</a></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="tc-nota">{legenda ?? ''} *Potência como aparece na ficha do anúncio; em ventiladores de teto com lâmpada, pode incluir a iluminação. Tamanho: diâmetro da hélice ou reservatório (climatizador). Preços do Mercado Livre em {fmtData(SITE.levantamento)}; podem mudar. Toque no cabeçalho para ordenar. Links de afiliado: podemos receber comissão, sem custo extra para você.</p>
+  </figure>
+)}
+<script is:inline>
+  (function () {
+    if (window.__tcInit) return; window.__tcInit = true;
+    document.addEventListener('click', function (e) {
+      var th = e.target.closest && e.target.closest('.tabela-comp th[data-sort]'); if (!th) return;
+      var tr = th.parentNode, idx = Array.prototype.indexOf.call(tr.children, th), tb = th.closest('table').tBodies[0];
+      var asc = th.dataset.dir !== 'asc'; tr.querySelectorAll('th').forEach(function (x) { delete x.dataset.dir; }); th.dataset.dir = asc ? 'asc' : 'desc';
+      Array.from(tb.rows).sort(function (a, b) { var x = +a.children[idx].dataset.v, y = +b.children[idx].dataset.v; return asc ? x - y : y - x; }).forEach(function (r) { tb.appendChild(r); });
+    });
+  })();
+</script>

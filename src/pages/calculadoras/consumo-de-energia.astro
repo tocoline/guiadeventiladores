@@ -1,0 +1,63 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import Callout from '../../components/Callout.astro';
+import { CONSUMO, fmtW, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
+const vent = CONSUMO.filter((c) => c.grupo !== 'Ar-condicionado');
+const faq = [
+  { q: 'Quanto gasta um ventilador ligado 8 horas por dia?', a: 'Um ventilador de 40 cm com 140 W, ligado 8 horas por dia durante 30 dias, consome cerca de 33,6 kWh por mês. Com tarifa de R$ 0,90/kWh, são cerca de R$ 30. Na velocidade mais baixa, o consumo cai.' },
+  { q: 'Quanto gasta um ventilador ligado a noite toda?', a: 'Uma noite de 8 horas com um ventilador de 140 W gasta cerca de 1,1 kWh, perto de R$ 1 com tarifa de R$ 0,90/kWh. Um ventilador de teto inverter de 30 W gasta cerca de 0,24 kWh na mesma noite.' },
+  { q: 'Qual potência usar na conta?', a: 'Use a potência da etiqueta ou do manual. Ela costuma ser a da velocidade máxima; nas velocidades mais baixas o ventilador consome menos, então a conta fica um pouco acima do real.' },
+  { q: 'Ventilador gasta energia desligado na tomada?', a: 'Modelos com controle remoto e painel eletrônico podem consumir uma pequena quantidade em espera. Modelos com botão mecânico, desligados, praticamente não consomem.' },
+];
+---
+<Calc slug="consumo-de-energia"
+  title="Quanto o ventilador gasta de energia? Calculadora de consumo"
+  h1="Calculadora de consumo de energia do ventilador"
+  description="Calcule quanto seu ventilador ou climatizador gasta de energia por mês em kWh e em reais, pela potência, horas de uso por dia e tarifa da sua distribuidora."
+  resumo={[
+    'Consumo = <strong>potência × horas de uso</strong>.',
+    '140 W por 8 h/dia ≈ <strong>33,6 kWh/mês</strong> (cerca de R$ 30 a R$ 0,90/kWh).',
+    'Teto inverter de 30 W por 8 h/dia ≈ <strong>7,2 kWh/mês</strong>.',
+    'Veja a tarifa na sua <strong>conta de luz</strong> (R$/kWh com impostos).',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-ce">
+    <div class="row">
+      <div><label for="ce-tipo">Aparelho</label><select id="ce-tipo">{vent.map((c) => <option value={c.ref} selected={c.slug === 'coluna-40'}>{c.nome} (≈ {c.ref} W)</option>)}<option value="">Outro (digite a potência)</option></select></div>
+      <div><label for="ce-w">Potência (W)</label><input id="ce-w" type="number" inputmode="numeric" min="1" max="3000" step="1" value="140" /></div>
+    </div>
+    <div class="row">
+      <div><label for="ce-h">Horas de uso por dia</label><input id="ce-h" type="number" inputmode="decimal" min="0.5" max="24" step="0.5" value="8" /></div>
+      <div><label for="ce-d">Dias de uso por mês</label><input id="ce-d" type="number" inputmode="numeric" min="1" max="31" step="1" value="30" /></div>
+      <div><label for="ce-t">Tarifa (R$/kWh)</label><input id="ce-t" type="number" inputmode="decimal" min="0.1" max="3" step="0.01" value="0.90" /></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Consumo e custo estimados por mês:</p>
+      <p class="big" id="ce-res">—</p>
+      <p id="ce-det"></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var n = function (id) { return parseFloat(String($(id).value).replace(',', '.')) || 0; };
+      var R = function (v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+      var K = function (v) { return v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }); };
+      $('ce-tipo').addEventListener('input', function () { if (this.value) $('ce-w').value = this.value; calc(); });
+      function calc() {
+        var kwh = n('ce-w') / 1000 * n('ce-h') * n('ce-d'), rs = kwh * n('ce-t'), noite = n('ce-w') / 1000 * n('ce-h');
+        $('ce-res').textContent = K(kwh) + ' kWh · ' + R(rs);
+        $('ce-det').textContent = 'Por dia: ' + K(noite) + ' kWh (' + R(noite * n('ce-t')) + '). Por hora: ' + R(n('ce-w') / 1000 * n('ce-t')) + '. Por ano, no mesmo ritmo: ' + R(rs * 12) + '.';
+      }
+      document.querySelectorAll('#calc-ce input').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="tabela">Consumo típico (8 horas por dia, 30 dias)</h2>
+  <table>
+    <thead><tr><th>Aparelho</th><th>Potência típica</th><th>kWh por mês</th><th>Custo a R$ {TARIFA_EXEMPLO.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/kWh</th></tr></thead>
+    <tbody>{CONSUMO.map((c) => { const k = kwhMes(c.ref, 8); return <tr><td>{c.nome}</td><td>{fmtW(c.watts)}</td><td>{fmtKwh(k)}</td><td>{fmtReais(k * TARIFA_EXEMPLO)}</td></tr>; })}</tbody>
+  </table>
+  <p>Valores calculados com a potência de referência de cada linha. Guia completo: <a href="/energia/quanto-gasta-um-ventilador/">quanto gasta um ventilador</a>.</p>
+  <Callout tipo="atencao"><p>Ligue o ventilador direto na tomada ou em extensão adequada e em bom estado. Benjamins sobrecarregados e fios danificados aquecem e são risco de incêndio.</p></Callout>
+</Calc>

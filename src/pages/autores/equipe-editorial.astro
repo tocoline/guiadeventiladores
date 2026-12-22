@@ -1,0 +1,36 @@
+---
+import BlocoAfiliados from '../../components/BlocoAfiliados.astro';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Card from '../../components/Card.astro';
+import { SITE, AUTORES, CATEGORIAS } from '../../site';
+import { getPublicados, urlArtigo, capa } from '../../lib/conteudo';
+const a = AUTORES['equipe-editorial'];
+const artigos = (await getPublicados()).filter((x) => x.data.autor === 'equipe-editorial');
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'ProfilePage',
+  mainEntity: { '@type': 'Organization', name: a.nome, description: a.bio, url: `${SITE.url}/autores/equipe-editorial/`, parentOrganization: { '@id': `${SITE.url}/#org` } },
+}];
+---
+<Base title={a.nome} description={a.bio.slice(0, 155)} jsonld={jsonld}>
+  <div class="container">
+    <Breadcrumb items={[{ name: 'Autores' }, { name: a.nome }]} />
+    <div class="prose">
+      <h1>{a.nome}</h1>
+      <p class="lead">{a.bio}</p>
+      <h2>Como trabalhamos</h2>
+      <ul>
+        <li>Pesquisa em manuais e fichas técnicas de fabricantes, orientações de segurança de alimentos e dados públicos do Mercado Livre.</li>
+        <li>Comparativos com data de levantamento, sem testes ou notas inventadas.</li>
+        <li>Revisão periódica, com data de atualização visível em cada artigo.</li>
+        <li>Correções transparentes: veja a <a href="/correcoes/">política de correções</a>.</li>
+      </ul>
+      <p>Saiba mais em <a href="/como-produzimos/">como produzimos nossos conteúdos</a> e na <a href="/politica-editorial/">política editorial</a>.</p>
+    </div>
+    <section class="section">
+      <div class="section-head"><h2>Conteúdos publicados ({artigos.length})</h2></div>
+      <div class="grid">{artigos.map((x) => <Card href={urlArtigo(x)} image={capa(x)} alt={x.data.imagemAlt ?? x.data.title} kicker={CATEGORIAS[x.data.categoria].nome} title={x.data.title} />)}</div>
+    </section>
+  </div>
+  <div class="container"><div class="prose"><BlocoAfiliados /></div></div>
+</Base>

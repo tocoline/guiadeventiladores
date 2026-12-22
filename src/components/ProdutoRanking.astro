@@ -1,0 +1,58 @@
+---
+import SeloML from './SeloML.astro';
+import { produto, fmtAval, fmtPreco, fmtNum, fmtData, nomeTipo, recursos } from '../lib/produtos';
+// Card de produto para páginas de ranking/comparativo. Os dados (foto, nota, preço, link) vêm de produtos.json pelo `id`.
+interface Props {
+  posicao: number;
+  id: string;
+  nome?: string;
+  selo?: string;
+  resumo: string;
+  pros: string[];
+  contras: string[];
+  paraQuem?: string;
+  extras?: [string, string][];
+}
+const { posicao, id, nome, selo, resumo, pros, contras, paraQuem, extras = [] } = Astro.props;
+const p = produto(id);
+if (!p) throw new Error(`ProdutoRanking: produto ${id} não encontrado em produtos.json`);
+const specs: [string, string][] = [
+  ...(p.tipo ? [['Tipo', nomeTipo(p.tipo)] as [string, string]] : []),
+  ...(p.diametro ? [[p.tipo === 'teto' ? 'Diâmetro (envergadura)' : 'Diâmetro', `${fmtNum(p.diametro)} cm`] as [string, string]] : []),
+  ...(p.potencia ? [['Potência (ficha)', `${fmtNum(p.potencia)} W`] as [string, string]] : []),
+  ...(p.pas ? [['Pás', String(p.pas)] as [string, string]] : []),
+  ...(p.velocidades ? [['Velocidades', String(p.velocidades)] as [string, string]] : []),
+  ...(p.agua ? [['Reservatório', `${fmtNum(p.agua)} litros`] as [string, string]] : []),
+  ...(p.tipo ? [['Controle remoto', p.controle ? 'Sim' : 'Não'] as [string, string]] : []),
+  ...(p.eficiencia ? [['Eficiência (Inmetro)', p.eficiencia] as [string, string]] : []),
+  ...extras,
+  ...(p.nota ? [['Nota no Mercado Livre', `${p.nota.toString().replace('.', ',')} (${fmtAval(p.avaliacoes)} avaliações)`] as [string, string]] : []),
+  ...(p.preco ? [['Preço no levantamento', fmtPreco(p.preco)] as [string, string]] : []),
+];
+---
+<article class="rank-card" id={`produto-${posicao}`}>
+  <div class="rank-head">
+    <span class="rank-pos" aria-label={`Posição ${posicao}`}>{posicao}</span>
+    <div>
+      {selo && <span class="rank-selo">{selo}</span>}
+      <h3>{nome ?? p.titulo}</h3>
+    </div>
+  </div>
+  <div class="rank-body">
+    <a class="rank-img" href={p.link} rel="sponsored nofollow noopener" target="_blank"><img src={p.img} alt={p.titulo} loading="lazy" decoding="async" referrerpolicy="no-referrer" /></a>
+    <div class="rank-info">
+      <p>{resumo}</p>
+      {paraQuem && <p class="rank-quem"><strong>Para quem:</strong> {paraQuem}</p>}
+      <table class="rank-specs"><tbody>{specs.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}</tbody></table>
+    </div>
+  </div>
+  <div class="pros-cons">
+    <div class="pro"><h4>Pontos fortes</h4><ul>{pros.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="con"><h4>Pontos de atenção</h4><ul>{contras.map((x) => <li>{x}</li>)}</ul></div>
+  </div>
+  <div class="rank-ctas">
+    <a class="btn rank-buy" href={p.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />Ver preço atual no Mercado Livre</a>
+    {p.analise && <a class="btn ghost" href={p.analise}>Ler análise completa</a>}
+  </div>
+  <p class="rank-aff"><span class="ml-confia">✓ Pagamento e entrega pelo Mercado Livre</span> · Preço conferido em {fmtData(p.conferido)}; pode mudar. Link de afiliado: podemos receber comissão, sem custo extra para você.</p>
+</article>

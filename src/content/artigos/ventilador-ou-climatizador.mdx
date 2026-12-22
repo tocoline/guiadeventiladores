@@ -1,0 +1,89 @@
+---
+title: "Ventilador ou climatizador: qual refresca mais e qual gasta menos?"
+seoTitle: "Ventilador ou climatizador: qual é melhor e qual gasta mais?"
+description: "Ventilador ou climatizador? Compare como refrescam, consumo de energia, manutenção, preço e em qual clima cada um funciona melhor, com tabela e recomendações."
+categoria: climatizadores
+subcategoria: "Versus"
+palavraChave: "ventilador ou climatizador"
+palavrasSecundarias: ["ventilador ou climatizador qual o melhor", "ventilador ou climatizador qual gasta mais energia", "climatizador gasta mais que ventilador", "diferença entre ventilador e climatizador"]
+tags: ["climatizador", "versus", "energia", "umidade"]
+imagem: "/img/capas/ventilador-ou-climatizador.webp"
+imagemAlt: "Ilustração de um ventilador e um climatizador lado a lado"
+tipo: guia
+popular: 90
+destaque: true
+respostaCurta: "Em clima seco, o climatizador refresca mais que o ventilador, porque a evaporação da água baixa a temperatura do ar. Em clima úmido, o ventilador costuma ser melhor: o climatizador quase não esfria e deixa o ambiente abafado. No consumo eles são parecidos (de 60 a 160 W na maioria), mas o climatizador custa mais e exige trocar a água e limpar o reservatório."
+publicado: 2026-12-22
+atualizado: 2026-12-22
+resumo:
+  - "<strong>Clima seco:</strong> climatizador refresca mais."
+  - "<strong>Clima úmido:</strong> ventilador é melhor."
+  - "<strong>Consumo:</strong> parecido na maioria dos modelos."
+  - "<strong>Manutenção:</strong> climatizador exige cuidar da água."
+faq:
+  - q: "O que gasta mais energia: ventilador ou climatizador?"
+    a: "Na maioria dos modelos, o consumo é parecido: ventiladores de 40 cm têm cerca de 140 W e climatizadores portáteis de 60 a 130 W. Modelos de climatizador grandes ou com aquecimento podem gastar mais."
+  - q: "Climatizador esfria mais que ventilador?"
+    a: "Em ar seco, sim, porque o ar sai alguns graus mais frio. O ventilador não esfria o ar; ele só faz você sentir menos calor ao acelerar a evaporação do suor."
+  - q: "Ventilador ou climatizador para quarto?"
+    a: "Em regiões secas, um climatizador com janela entreaberta pode ser mais confortável. Em regiões úmidas, ou com o quarto fechado, prefira ventilador de teto inverter ou torre."
+relacionados:
+  - climatizador-vale-a-pena
+  - melhor-climatizador-de-ar
+  - ventilador-ou-ar-condicionado-qual-gasta-mais
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO, fmtW } from '../../data/consumo';
+export const linhas = ['teto-inverter', 'coluna-40', 'climatizador'].map((s) => CONSUMO.find((c) => c.slug === s));
+
+Os dois movimentam o ar, mas só um deles mexe na temperatura: o climatizador. Isso, porém, depende do clima. Veja qual combina com a sua casa.
+
+## Diferença básica
+
+- **Ventilador:** move o ar. Não esfria o ambiente; dá sensação de frescor porque o vento leva o calor da pele e acelera a evaporação do suor.
+- **Climatizador:** move o ar através de um filtro molhado. A água evapora, o ar sai mais fresco e mais úmido.
+
+## Comparação
+
+| | Ventilador | Climatizador |
+|---|---|---|
+| Esfria o ar | Não | Sim, em clima seco |
+| Clima úmido | Funciona bem | Pouco efeito, abafa |
+| Umidade do ar | Não altera | Aumenta |
+| Manutenção | Limpar pás e grade | Trocar água, limpar reservatório e filtro |
+| Preço | A partir de cerca de R$ 170 | A partir de cerca de R$ 420 (levantamento) |
+| Ruído | Varia | Ventilador + bomba de água |
+
+## Consumo de energia
+
+Referência de 8 horas por dia durante 30 dias, tarifa de exemplo de R$ 0,90/kWh:
+
+<div class="tabela-wrap">
+  <table>
+    <thead><tr><th>Aparelho</th><th>Potência típica</th><th>kWh/mês (ref.)</th><th>Custo</th></tr></thead>
+    <tbody>{linhas.map((c) => <tr><td>{c.nome}</td><td>{fmtW(c.watts)}</td><td>{fmtKwh(kwhMes(c.ref, 8))}</td><td>{fmtReais(kwhMes(c.ref, 8) * TARIFA_EXEMPLO)}</td></tr>)}</tbody>
+  </table>
+</div>
+
+Compare também com ar-condicionado na [calculadora ventilador x ar-condicionado](/calculadoras/ventilador-ou-ar-condicionado/).
+
+## Qual escolher
+
+**Climatizador**, se:
+- você mora em região seca (ou o verão é seco onde você está);
+- vai usar com janela ou porta entreaberta;
+- topa trocar a água e limpar o reservatório.
+
+<Produto id="v38" descricao="Climatizador mais avaliado do levantamento: Ventisol CLIN16L, 16 L." />
+
+**Ventilador**, se:
+- você mora em região úmida, como boa parte do litoral;
+- vai usar com o cômodo fechado;
+- quer algo sem manutenção de água.
+
+<Produto id="v25" descricao="Ventilador de teto mais avaliado do levantamento: Ventisol Aires Inverter, 30 W." />
+
+<Callout tipo="atencao" titulo="Ar seco e saúde">
+  <p>Em períodos de ar muito seco, o climatizador pode aliviar o ressecamento de olhos e garganta. Em quem tem alergia a mofo, ambiente muito úmido pode piorar os sintomas. Observe como você se sente e mantenha o ambiente ventilado.</p>
+</Callout>

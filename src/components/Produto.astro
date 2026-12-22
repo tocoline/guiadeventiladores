@@ -1,0 +1,40 @@
+---
+import SeloML from './SeloML.astro';
+// Caixa de produto de afiliado dentro do texto.
+// Use `id` (produtos.json) para puxar foto, nota, preço e link; ou `nome` + `descricao` para indicar um tipo de produto
+// (aí a caixa usa o mais bem avaliado da vitrine relacionada).
+import { vitrinePorTexto, maisAvaliadoDaVitrine, produto, fmtAval, fmtPreco, fmtData, type ProdutoML } from '../lib/produtos';
+interface Props { id?: string; nome?: string; descricao: string; cta?: string; selo?: string }
+const { id, nome, descricao, cta, selo } = Astro.props;
+let p: ProdutoML | undefined = id ? produto(id) : undefined;
+const vit = !p ? vitrinePorTexto(`${nome ?? ''} ${descricao}`) : undefined;
+if (!p && vit) p = maisAvaliadoDaVitrine(vit);
+const sugestao = !id && p;
+const titulo = p ? p.titulo : nome;
+const texto = sugestao ? `${nome ? `Tipo indicado no guia: ${nome}. ` : ''}${descricao} Sugestão: o mais bem avaliado da categoria no Mercado Livre.` : descricao;
+---
+{p ? (
+  <div class="produto-card">
+    <a class="pc-foto" href={p.link} rel="sponsored nofollow noopener" target="_blank" aria-label={`${titulo}: ver no Mercado Livre`}>
+      <img src={p.img} alt={p.titulo} loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+      {selo && <span class="pc-selo">{selo}</span>}
+    </a>
+    <div class="pc-info">
+      <span class="tag">Link de afiliado · podemos receber comissão</span>
+      <h4>{titulo}</h4>
+      <p>{texto}</p>
+      {(p.nota || p.preco) && (
+        <p class="pc-dados">
+          {p.nota && <span>★ {p.nota.toString().replace('.', ',')}{p.avaliacoes ? ` (${fmtAval(p.avaliacoes)} avaliações)` : ''}</span>}
+          {p.preco && <span><strong>{fmtPreco(p.preco)}</strong> em {fmtData(p.conferido)}</span>}
+        </p>
+      )}
+      <a class="btn pc-comprar" href={p.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />{cta ?? 'Ver preço atual no Mercado Livre'}</a>
+      <span class="pc-loja">{sugestao && vit ? <>no Mercado Livre · <a href={`/loja/${vit.slug}/`}>ver todas as opções</a></> : '✓ Pagamento e entrega pelo Mercado Livre'}</span>
+    </div>
+  </div>
+) : (
+  <div class="produto">
+    <div><span class="tag">Tipo de produto indicado</span><h4>{nome}</h4><p>{descricao}</p></div>
+  </div>
+)}

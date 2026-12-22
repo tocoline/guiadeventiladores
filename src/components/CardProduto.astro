@@ -1,0 +1,29 @@
+---
+import SeloML from './SeloML.astro';
+import { fmtAval, fmtPreco, fmtNum, recursos, nomeTipo, type ProdutoML } from '../lib/produtos';
+interface Props { p: ProdutoML; selo?: string; eager?: boolean }
+const { p, selo, eager = false } = Astro.props;
+const specs = p.tipo ? [nomeTipo(p.tipo), p.diametro ? `${fmtNum(p.diametro)} cm` : '', p.potencia ? `${fmtNum(p.potencia)} W` : '', ...recursos(p)].filter(Boolean).slice(0, 4) : [];
+---
+<article class="cp">
+  <a class="cp-foto" href={p.link} rel="sponsored nofollow noopener" target="_blank" aria-label={`${p.titulo}: ver no Mercado Livre`}>
+    <img src={p.img} alt={p.titulo} loading={eager ? 'eager' : 'lazy'} decoding="async" width="300" height="300" referrerpolicy="no-referrer" />
+    {selo && <span class="cp-selo">{selo}</span>}
+  </a>
+  <div class="cp-info">
+    {p.marca && <span class="cp-marca">{p.marca}</span>}
+    <h3 class="cp-tit"><a href={p.link} rel="sponsored nofollow noopener" target="_blank">{p.titulo}</a></h3>
+    {specs.length > 0 && <p class="cp-specs">{specs.map((s) => <span>{s}</span>)}</p>}
+    {p.nota && (
+      <p class="cp-nota" aria-label={`Nota ${p.nota} de 5${p.avaliacoes ? `, ${p.avaliacoes} avaliações` : ''}`}>
+        <span class="cp-est" style={`--n:${p.nota}`} aria-hidden="true">★★★★★</span>
+        <span>{p.nota.toString().replace('.', ',')}</span>
+        {p.avaliacoes && <span class="cp-qtd">({fmtAval(p.avaliacoes)})</span>}
+      </p>
+    )}
+    {p.preco && <p class="cp-preco"><strong>{fmtPreco(p.preco)}</strong><span>no levantamento</span></p>}
+    {p.analise && <a class="cp-ana" href={p.analise}>Ler análise completa →</a>}
+    <a class="cp-btn" href={p.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />Ver preço atual</a>
+    <span class="ml-confia">Compra feita no site do Mercado Livre</span>
+  </div>
+</article>

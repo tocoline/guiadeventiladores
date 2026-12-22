@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Carrossel from '../../components/Carrossel.astro';
+import { SITE } from '../../site';
+import { VITRINES } from '../../data/vitrines';
+import { produtosDaVitrine, maisVendidos } from '../../lib/produtos';
+
+const vits = VITRINES.map((v) => ({ v, ps: produtosDaVitrine(v, 12) })).filter((x) => x.ps.length);
+const top = maisVendidos(12);
+const title = 'Loja: ventiladores e climatizadores mais vendidos';
+const description = 'Ventiladores e climatizadores mais vendidos no Mercado Livre: coluna, mesa, parede, teto, torre, circuladores, climatizadores e mini ventiladores.';
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description, url: `${SITE.url}/loja/` },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Loja', item: `${SITE.url}/loja/` } ] },
+];
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <div class="container">
+    <Breadcrumb items={[{ name: 'Loja' }]} />
+    <h1>Loja: ventiladores e climatizadores</h1>
+    <p class="lead">Os ventiladores e climatizadores mais vendidos e mais bem avaliados do Mercado Livre, organizados por tipo, com dicas de escolha.</p>
+    <nav class="vit-chips" aria-label="Categorias da loja">{vits.map(({ v }) => <a href={`/loja/${v.slug}/`}>{v.icone} {v.nome}</a>)}</nav>
+    <Carrossel titulo="Campeões de vendas" sub="Os mais bem avaliados de cada categoria." produtos={top} selos />
+    {vits.map(({ v, ps }) => <Carrossel titulo={`${v.icone} ${v.nome}`} sub={v.intro.split('. ')[0] + '.'} produtos={ps} verTudo={`/loja/${v.slug}/`} />)}
+  </div>
+</Base>

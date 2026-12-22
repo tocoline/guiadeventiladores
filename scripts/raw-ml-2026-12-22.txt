@@ -1,0 +1,47 @@
+MLB27577458~coluna~Mondial~VSP-40C~40 cm~140 W~6~3~Não~A~Sim~~4.8~33926~289.90~867266-MLA114707041229_072026-O.webp~Ventilador de Coluna 40cm Super Power VSP40C 6 Pás 3 Velocidades Mondial
+MLB59033248~coluna~Arno~VE2C~40 cm~140 W~6~3~Não~B~Sim~~4.8~8087~299.90~712585-MLA121999537542_122026-O.webp~Ventilador de Coluna Arno Essential 40cm 6 Pás 140W VE2C
+MLB50515810~coluna~Arno~VE7C~40 cm~150 W~7~3~Não~A~Sim~~4.8~1576~399~703104-MLA119043997218_112026-O.webp~Ventilador de Coluna 40cm Arno X-Treme 7 Pás 150W VE7C
+MLB45675644~coluna~Arno~VE9C~40 cm~160 W~9~3~~~Sim~~4.8~5604~473.36~772018-MLA99571430186_122025-O.webp~Ventilador de Coluna 40cm Arno X-Treme 9 Pás 160W VE9C
+MLB15749218~coluna~Mondial~VTX-40C-8P~40 cm~140 W~8~3~~B~Sim~~4.8~8006~309~899861-MLA123404429605_122026-O.webp~Ventilador Coluna 40cm Super Turbo Tech Mondial 140W VTX-40C-8P-CR
+MLB57723515~coluna~Mondial~NVT-40C~40 cm~~8~3~~~Sim~~4.8~12765~364.31~665930-MLA93305577989_092025-O.webp~Ventilador de Coluna Mondial NVT-40C-BL 40cm
+MLB26031339~coluna~Mallory~Max Control~40 cm~140 W~15~3~Sim~A~Sim~~4.8~1031~369.99~715801-MLA121655955500_122026-O.webp~Ventilador Mallory Coluna Max Control 3 Velocidades 40cm Preto
+MLB23974519~coluna~Mallory~Chronos~40 cm~126 W~6~3~Sim~A~Sim~~4.8~4762~223.61~734291-MLA114796752027_072026-O.webp~Ventilador de Coluna Mallory Chronos Preto e Dourado 40cm
+MLB23521366~coluna~Mondial~VT-30C~30 cm~50 W~6~3~Não~A~Sim~~4.6~5978~253.41~880419-MLA102993760639_122025-O.webp~Ventilador de Coluna 30cm Turbo Mondial 50W 6 Pás VT-30C-NB
+MLB65343812~coluna~Ventisol~Turbo 10 50cm~50 cm~150 W~10~3~Sim~C~Sim~~4.6~342~365.90~767125-MLA106086408940_022026-O.webp~Ventilador Coluna 150W 50cm Controle Bivolt Ventisol
+MLB18623660~mesa~Mondial~VSP-40-B~40 cm~140 W~6~3~Não~A~~~4.8~48621~219.90~834759-MLA122423264026_122026-O.webp~Ventilador de Mesa 40cm Super Power Mondial Preto VSP-40-B
+MLB62957152~mesa~Arno~VE70~40 cm~150 W~7~3~Não~A~Sim~~4.9~14331~279.99~796072-MLA100698006947_122025-O.webp~Ventilador de Mesa 40cm Arno X-Treme 7 Pás 150W VE70
+MLB34233590~mesa~Arno~VE90~40 cm~~9~3~Não~A~Sim~~4.8~13098~377.11~686594-MLA99930624347_112025-O.webp~Ventilador Arno X-Treme 9 Mesa 40cm VE90
+MLB57723620~mesa~Mondial~NVT-40~40 cm~~8~3~Não~~Sim~~4.9~10435~276.11~755342-MLA99951165169_112025-O.webp~Ventilador de Mesa 40cm Turbo NVT-40-BL Mondial
+MLB28260977~mesa~Britânia~BVT491~40 cm~174 W~10~3~Não~A~Sim~~4.8~4828~200.31~934054-MLA99977505665_112025-O.webp~Ventilador de Mesa Britânia Turbo BVT491 Preto 40cm 10 Pás
+MLB22306109~mesa~Arno~VDBT~40 cm~126 W~6~3~Não~A~Sim~~4.8~3360~299~648907-MLA118752389118_102026-O.webp~Ventilador de Mesa Arno Ultra Silence Force Bluetooth VDBT
+MLB65072356~mesa~Arno~VA46~40 cm~140 W~6~3~Não~A~Sim~~4.8~1077~247.99~846183-MLA120485030619_102026-O.webp~Ventilador de Mesa Arno Air Force VA46 40cm 6 Pás
+MLB52935204~mesa~Ventisol~Turbo 10P~40 cm~150 W~10~3~Não~C~Sim~~4.7~813~167.75~638889-MLA114453367367_072026-O.webp~Ventilador de Mesa Ventisol Turbo 10P 10 Pás 40cm Preto
+MLB11759833~parede~Ventisol~New 60cm~60 cm~147 W~3~3~Não~A~Sim~~4.7~13430~270~891015-MLA99461723670_112025-O.webp~Ventilador Ventisol Profissional New Oscilante Parede 60cm 3 Pás
+MLB14896780~parede~Ventisol~Steel 50cm~50 cm~200 W~6~3~Não~A~Sim~~4.7~11883~290.44~754389-MLA119103956430_112026-O.webp~Ventilador Oscilante de Parede Ventisol Steel 6 Pás 50cm Preto
+MLB20198114~parede~Mondial~VTX-40P-8P~40 cm~140 W~8~3~Não~A~Sim~~4.8~2730~239~854010-MLA121908856027_112026-O.webp~Ventilador de Parede 40cm Super Turbo 8 Pás Mondial 140W VTX-40P-8P
+MLB64057333~parede~Venti-Delta~Premium 60~60 cm~170 W~3~~Não~B~Sim~~4.8~2655~346.13~837266-MLA104213207745_012026-O.webp~Ventilador de Parede Venti-Delta Premium Oscilante 60cm Preto 170W
+MLB48513474~parede~Ventisol~Monta Fácil 50cm~50 cm~~6~3~Não~A~~~4.8~1377~268~729910-MLA83804480619_042025-O.webp~Ventilador de Parede Ventisol Monta Fácil 50cm Preto 6 Pás
+MLB41309984~parede~Arno~VE9P~40 cm~160 W~9~3~~~Sim~~4.7~506~393~975380-MLA99539356670_122025-O.webp~Ventilador Arno X-Treme 9 Parede 40cm VE9P Preto
+MLB25165527~parede~Ventex~Tex6~60 cm~210 W~3~~Não~D~Sim~~4.7~700~273.27~740366-MLA122323587984_122026-O.webp~Ventilador de Parede Ventex Tex6 Oscilante Max Turbo 60cm Bivolt
+MLB20963980~teto~Ventisol~Aires Inverter~105 cm~30 W~3~6~Sim~~Não~~4.8~11576~261.75~802445-MLA95698063166_102025-O.webp~Ventilador de Teto Ventisol Aires Inverter Branco com Controle Remoto Bivolt
+MLB41349069~teto~Arno~VX13~105 cm~~3~6~Sim~~Não~~4.8~8523~669.99~988669-MLA95637478534_102025-O.webp~Ventilador de Teto Arno Ultimate Bivolt Branco 3 Pás com Controle VX13
+MLB35732566~teto~Arno~VX14~105 cm~~3~6~Sim~A~Não~~4.8~6004~626.99~985493-MLA99898163787_112025-O.webp~Ventilador de Teto Arno Ultimate Preto VX14
+MLB45816821~teto~Ventisol~Elluz Inverter~104 cm~30 W~3~4~Sim~A~Não~~4.7~3583~291.27~846317-MLA88059892614_072025-O.webp~Ventilador de Teto Inverter Elluz Ventisol com Controle Remoto
+MLB65999634~teto~Fansvento~28 pol~71,5 cm~34 W~6~6~Sim~A~Não~~4.7~870~244.33~994015-MLA107505876724_032026-O.webp~Ventilador de Teto Fansvento com Controle Remoto e Luz 6 Pás 6 Velocidades
+MLB87437000~teto~Ventisol~Fênix Inverter~96 cm~30 W~3~6~Sim~A~Não~~4.9~160~309~702627-MLA123490052623_122026-O.webp~Ventilador de Teto Ventisol Fênix Inverter Controle Bivolt 96cm Branco
+MLB23346567~torre~Wap~Air Silence~~70 W~~4~Sim~A~Sim~~4.8~20027~549.27~815123-MLA79416091024_092024-O.webp~Ventilador Torre Air Silence WAP Silencioso Oscilante com Controle Remoto
+MLB43510534~torre~Midea~VTMP~~~~3~~A~Sim~~4.9~2045~386.10~916354-MLA99983292443_112025-O.webp~Ventilador de Torre Midea Preto Programável Silencioso 3 Velocidades
+MLB45730105~torre~Midea~VTMP2~~40 W~~3~Não~A~Sim~~4.8~491~288.59~679223-MLA100018783441_122025-O.webp~Ventilador de Torre Midea Preto com Oscilação
+MLB38652933~torre~Arno~Eole Ultra NEO2~~38 W~~3~Sim~~Sim~~4.8~1205~842.44~850200-MLA121913009673_112026-O.webp~Ventilador Arno Eole Ultra de Torre NEO2
+MLB12489392~torre~Arno~Eole Infinite~~40 W~~3~Não~~Sim~~4.6~491~449~816971-MLA99968283881_112025-O.webp~Ventilador Torre Arno Eole Infinite Preto
+MLB15307381~circulador~Britânia~C50~43 cm~200 W~3~3~Não~A~Sim~~4.8~4699~389.99~753777-MLA84836068465_052025-O.webp~Circulador de Ar Britânia C50 Oscillation 200W Prata 3 Pás
+MLB24153254~circulador~Ventimais~Circulador 25cm~25 cm~29 W~~2~Não~~Sim~~4.6~1527~119~659253-MLA99914204559_112025-O.webp~Ventilador Circulador de Ar 25cm Ventimais
+MLB26607986~climatizador~Ventisol~CLIN16L~~130 W~~3~Não~~~16 L~4.7~33168~571.91~703745-MLA110918401915_042026-O.webp~Climatizador de Ar Ventisol CLIN16L-02 16L 130W Cinza
+MLB15458887~climatizador~Midea~AKAF1~~60 W~~3~Sim~~~4,5 L~4.8~4932~588.75~825627-MLU74110430562_012024-O.webp~Climatizador Portátil Frio Midea AKAF1 Branco
+MLB23725797~climatizador~Philco~PCL10QF~~~~3~Sim~~~5 L~4.6~3820~621.10~689459-MLU73204720786_122023-O.webp~Climatizador de Ar Quente e Frio com Controle Remoto Philco PCL10QF
+MLB66124518~climatizador~Britânia~BCL08A~~80 W~~3~Sim~~~8 L~4.6~1027~419.47~937108-MLA107254892204_032026-O.webp~Climatizador 4 em 1 Britânia Air 8L BCL08A
+MLB20301322~climatizador~Oster~OCLI100~~80 W~~3~Sim~~~5,3 L~4.5~825~431.91~748383-MLA99546773322_122025-O.webp~Climatizador de Ar Oster Portátil 4 em 1 Branco
+MLB62406541~climatizador~Midea~ACCM761~~210 W~~3~Não~~~76 L~4.9~205~1499.90~922750-MLA99112349589_112025-O.webp~Climatizador de Ar 76L Midea
+MLB58335450~mini~Basike~Mini de mesa~~4,5 W~~3~~~~~4.9~6154~78.99~857041-MLA99460089888_112025-O.webp~Mini Ventilador Portátil Basike de Mesa Recarregável com Base e LED
+MLB59183860~mini~Ventisol~Mini Clip 20cm~20 cm~~3~2~Não~A~Não~~4.5~8637~85~796273-MLA100058512453_122025-O.webp~Mini Ventilador Ventisol de Mesa Clip Portátil 3 Pás 20cm
+MLB58005500~mini~Basike~De mão~~~~~~~~~4.8~895~78.99~981996-MLA104961989153_012026-O.webp~Basike Ventilador de Mão Portátil USB Recarregável

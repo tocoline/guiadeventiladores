@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SeloML from '../components/SeloML.astro';
+import Card from '../components/Card.astro';
+import { SITE } from '../site';
+import { VENTILADORES, porPopularidade, fmtAval, fmtPreco, fmtNum, fmtData, nomeTipo, nomeCurto, recursos, tamanho } from '../lib/produtos';
+
+const lista = [...VENTILADORES].sort(porPopularidade);
+const marcas = [...new Set(lista.map((p) => p.marca))].sort();
+const precos = lista.map((p) => p.preco ?? 0).filter(Boolean);
+const title = 'Comparador de ventiladores: compare tipo, tamanho e preço';
+const description = `Compare ${lista.length} ventiladores e climatizadores mais vendidos no Mercado Livre: filtre por tipo (coluna, mesa, parede, teto, torre), diâmetro, marca e preço e veja nota e avaliações lado a lado.`;
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Comparador de ventiladores', url: `${SITE.url}/comparar/`, description, applicationCategory: 'ShoppingApplication', operatingSystem: 'Qualquer (navegador)', inLanguage: 'pt-BR', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, publisher: { '@id': `${SITE.url}/#org` } },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Ventiladores mais vendidos no Mercado Livre', itemListOrder: 'https://schema.org/ItemListOrderDescending', numberOfItems: lista.length,
+    itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: nomeCurto(p), url: p.url })) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Comparador', item: `${SITE.url}/comparar/` } ] },
+];
+---
+<Base title={title} description={description} jsonld={jsonld}>
+  <div class="container">
+    <Breadcrumb items={[{ name: 'Comparador' }]} />
+    <h1>Comparador de ventiladores</h1>
+    <p class="lead" style="max-width:820px">Filtre os {lista.length} ventiladores, circuladores e climatizadores mais vendidos do Mercado Livre por tipo, diâmetro, marca e preço. Marque até 3 para comparar lado a lado. Dados conferidos em {fmtData(SITE.levantamento)}.</p>
+
+    <form class="cmp-filtros" id="cmp-f" onsubmit="return false" aria-label="Filtros do comparador">
+      <div><label for="f-tipo">Tipo</label><select id="f-tipo"><option value="">Todos</option><option value="coluna">Coluna</option><option value="mesa">Mesa</option><option value="parede">Parede</option><option value="teto">Teto</option><option value="torre">Torre</option><option value="circulador">Circulador</option><option value="climatizador">Climatizador</option><option value="mini">Mini / portátil</option></select></div>
+      <div><label for="f-min">Diâmetro (mín.)</label><select id="f-min"><option value="0">Qualquer</option><option value="30">30 cm</option><option value="40">40 cm</option><option value="50">50 cm</option><option value="60">60 cm</option></select></div>
+      <div><label for="f-ctrl">Controle remoto</label><select id="f-ctrl"><option value="">Tanto faz</option><option value="1">Com controle</option></select></div>
+      <div><label for="f-marca">Marca</label><select id="f-marca"><option value="">Todas</option>{marcas.map((m) => <option>{m}</option>)}</select></div>
+      <div><label for="f-preco">Preço até</label><select id="f-preco"><option value="99999">Qualquer</option><option value="150">R$ 150</option><option value="250">R$ 250</option><option value="350">R$ 350</option><option value="500">R$ 500</option><option value="800">R$ 800</option></select></div>
+      <div><label for="f-ord">Ordenar por</label><select id="f-ord"><option value="pop">Mais populares</option><option value="nota">Nota</option><option value="preco">Menor preço</option><option value="cap">Maior diâmetro</option><option value="pot">Menor potência</option></select></div>
+    </form>
+    <p class="cmp-cont" aria-live="polite"><strong id="cmp-n">{lista.length}</strong> aparelhos encontrados · preços de {fmtPreco(Math.min(...precos))} a {fmtPreco(Math.max(...precos))} no levantamento</p>
+
+    <h2 class="visually-hidden">Resultados</h2>
+    <div class="cmp-grid" id="cmp-grid">
+      {lista.map((p, i) => {
+        return (
+          <article class="cmp-card" data-id={p.id} data-cap={p.diametro ?? 0} data-ctrl={p.controle ? 1 : 0} data-tipo={p.tipo} data-marca={p.marca} data-preco={p.preco ?? 0} data-nota={p.nota ?? 0} data-pop={lista.length - i} data-pot={p.potencia ?? 0}>
+            <a class="cmp-foto" href={p.link} rel="sponsored nofollow noopener" target="_blank"><img src={p.img} alt={p.titulo} width="220" height="220" loading={i < 6 ? 'eager' : 'lazy'} referrerpolicy="no-referrer" /></a>
+            <div class="cmp-info">
+              <span class="cp-marca">{p.marca} · {nomeTipo(p.tipo)}</span>
+              <h3 class="cmp-tit">{nomeCurto(p)}</h3>
+              <ul class="cmp-specs">
+                <li><span>Tamanho</span><strong>{tamanho(p)}</strong></li>
+                <li><span>Potência</span><strong>{p.potencia ? `${fmtNum(p.potencia)} W` : '—'}</strong></li>
+                <li><span>Recursos</span><strong>{recursos(p).join(', ') || '—'}</strong></li>
+                <li><span>Nota</span><strong>{p.nota ? `★ ${p.nota.toString().replace('.', ',')}` : '—'} <small>({fmtAval(p.avaliacoes)})</small></strong></li>
+                <li><span>Preço*</span><strong>{fmtPreco(p.preco)}</strong></li>
+              </ul>
+              <a class="cp-btn" href={p.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />Ver preço atual</a>
+              <label class="cmp-sel"><input type="checkbox" value={p.id} /> Comparar</label>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <p class="tc-nota">*Potência como aparece na ficha do anúncio. Preço no Mercado Livre em {fmtData(SITE.levantamento)}; pode ter mudado. A ordem "mais populares" combina número de avaliações e nota. Não testamos os aparelhos em laboratório. Links de afiliado: podemos receber comissão, sem custo extra para você.</p>
+
+    <div class="cmp-barra" id="cmp-barra" hidden>
+      <span id="cmp-barra-t">0 selecionadas</span>
+      <button type="button" class="btn" id="cmp-ver">Comparar lado a lado</button>
+      <button type="button" class="btn ghost" id="cmp-limpar">Limpar</button>
+    </div>
+    <dialog class="cmp-dialog" id="cmp-dialog" aria-label="Comparação lado a lado">
+      <div class="cmp-dialog-head"><strong>Comparação lado a lado</strong><button type="button" id="cmp-fechar" aria-label="Fechar">✕</button></div>
+      <div class="tc-scroll" id="cmp-tabela"></div>
+    </dialog>
+
+    <section class="section">
+      <div class="section-head"><h2>Ainda em dúvida?</h2></div>
+      <div class="grid">
+        <Card href="/comparativos/melhor-ventilador-2027/" icon="🏆" kicker="Ranking" title="Melhor ventilador de 2027" text="Os melhores por tipo e orçamento, com prós e contras." />
+        <Card href="/calculadoras/tamanho-ideal/" icon="📐" kicker="Calculadora" title="Qual ventilador para o meu cômodo?" text="Tipo e tamanho certos pela área e pelo uso." />
+        <Card href="/climatizadores/ventilador-ou-climatizador/" icon="💧" kicker="Comparativo" title="Ventilador ou climatizador?" text="Qual refresca mais e qual gasta menos." />
+      </div>
+    </section>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.cmp-card'));
+      var grid = $('cmp-grid');
+      var qs = new URLSearchParams(location.search);
+      ['min', 'ctrl', 'tipo', 'marca', 'preco', 'ord'].forEach(function (k) { var v = qs.get(k); if (v && $('f-' + k)) $('f-' + k).value = v; });
+      function filtrar() {
+        var min = +$('f-min').value, ctrl = $('f-ctrl').value, tipo = $('f-tipo').value, marca = $('f-marca').value, preco = +$('f-preco').value, ord = $('f-ord').value, n = 0;
+        cards.forEach(function (c) {
+          var d = c.dataset, ok = +d.cap >= min && (!ctrl || d.ctrl === '1') && (!tipo || d.tipo === tipo) && (!marca || d.marca === marca) && (+d.preco || 0) <= preco;
+          c.hidden = !ok; if (ok) n++;
+        });
+        var key = { pop: ['pop', -1], nota: ['nota', -1], preco: ['preco', 1], cap: ['cap', -1], pot: ['pot', 1] }[ord];
+        cards.slice().sort(function (a, b) { var x = +a.dataset[key[0]], y = +b.dataset[key[0]]; if (key[1] > 0) { x = x || 1e9; y = y || 1e9; } return key[1] * (x - y) || (+b.dataset.pop - +a.dataset.pop); }).forEach(function (c) { grid.appendChild(c); });
+        $('cmp-n').textContent = n;
+      }
+      document.querySelectorAll('#cmp-f select').forEach(function (s) { s.addEventListener('input', filtrar); });
+      filtrar();
+      // seleção para comparar
+      function selecionados() { return Array.prototype.slice.call(document.querySelectorAll('.cmp-sel input:checked')); }
+      document.addEventListener('change', function (e) {
+        if (!e.target.closest('.cmp-sel')) return;
+        var s = selecionados(); if (s.length > 3) { e.target.checked = false; s = selecionados(); }
+        $('cmp-barra').hidden = s.length === 0; $('cmp-barra-t').textContent = s.length + (s.length === 1 ? ' selecionada' : ' selecionadas') + ' (máx. 3)';
+        e.target.closest('.cmp-card').classList.toggle('sel', e.target.checked);
+      });
+      $('cmp-limpar').addEventListener('click', function () { selecionados().forEach(function (i) { i.checked = false; i.closest('.cmp-card').classList.remove('sel'); }); $('cmp-barra').hidden = true; });
+      $('cmp-ver').addEventListener('click', function () {
+        var cs = selecionados().map(function (i) { return i.closest('.cmp-card'); }); if (!cs.length) return;
+        var linhas = ['Tamanho', 'Potência', 'Recursos', 'Nota', 'Preço*'];
+        var h = '<table><thead><tr><th></th>' + cs.map(function (c) { return '<th scope="col"><img src="' + c.querySelector('img').src + '" alt="" width="90" height="90" referrerpolicy="no-referrer"><br>' + c.querySelector('.cmp-tit').textContent + '</th>'; }).join('') + '</tr></thead><tbody>';
+        linhas.forEach(function (l, i) { h += '<tr><th scope="row">' + l + '</th>' + cs.map(function (c) { return '<td>' + c.querySelectorAll('.cmp-specs strong')[i].innerHTML + '</td>'; }).join('') + '</tr>'; });
+        h += '<tr><th scope="row">Tipo</th>' + cs.map(function (c) { return '<td>' + c.querySelector('.cp-marca').textContent.split(' · ')[1] + '</td>'; }).join('') + '</tr>';
+        h += '<tr><th></th>' + cs.map(function (c) { var a = c.querySelector('.cp-btn'); return '<td><a class="tc-btn" href="' + a.href + '" rel="sponsored nofollow noopener" target="_blank">Ver preço</a></td>'; }).join('') + '</tr></tbody></table>';
+        $('cmp-tabela').innerHTML = h; $('cmp-dialog').showModal();
+      });
+      $('cmp-fechar').addEventListener('click', function () { $('cmp-dialog').close(); });
+    })();
+  </script>
+</Base>

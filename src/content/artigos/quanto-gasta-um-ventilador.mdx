@@ -1,0 +1,92 @@
+---
+title: "Quanto gasta um ventilador de energia? Por hora, por noite e por mês"
+seoTitle: "Quanto gasta um ventilador por hora, por noite e por mês"
+description: "Quanto gasta um ventilador ligado 8, 12 ou 24 horas por dia? Veja a conta em kWh e em reais para mesa, coluna, parede, teto inverter e torre, e como economizar."
+categoria: energia
+subcategoria: "Consumo"
+palavraChave: "quanto gasta um ventilador"
+palavrasSecundarias: ["quanto gasta um ventilador ligado 8 horas por dia", "quanto gasta um ventilador por mês", "quanto gasta um ventilador ligado a noite toda", "quanto gasta um ventilador por hora", "quanto gasta um ventilador de teto"]
+tags: ["energia", "consumo", "conta de luz", "economia"]
+imagem: "/img/capas/quanto-gasta-um-ventilador.webp"
+imagemAlt: "Ilustração de um ventilador com um raio ao lado"
+tipo: guia
+popular: 100
+destaque: true
+calculadora: consumo-de-energia
+respostaCurta: "Um ventilador de 40 cm com 140 W, ligado 8 horas por dia, consome cerca de 33,6 kWh por mês, cerca de R$ 30 com tarifa de R$ 0,90/kWh. Ligado a noite toda (8 horas), gasta cerca de 1,1 kWh, perto de R$ 1. Um ventilador de teto inverter de 30 W gasta cerca de 7,2 kWh por mês no mesmo uso, cerca de R$ 6,50. Por hora, um de 140 W custa cerca de R$ 0,13."
+publicado: 2026-12-22
+atualizado: 2026-12-22
+resumo:
+  - "<strong>Fórmula:</strong> watts ÷ 1000 × horas = kWh."
+  - "<strong>40 cm (140 W), 8 h/dia:</strong> ≈ 33,6 kWh e R$ 30 por mês."
+  - "<strong>Teto inverter (30 W), 8 h/dia:</strong> ≈ 7,2 kWh e R$ 6,50."
+  - "<strong>24 h/dia com 140 W:</strong> ≈ 100,8 kWh e R$ 91 por mês."
+faq:
+  - q: "Quanto gasta um ventilador ligado 8 horas por dia?"
+    a: "Com 140 W (ventilador de 40 cm), cerca de 33,6 kWh por mês, ou cerca de R$ 30 com tarifa de R$ 0,90/kWh. Com 60 W (30 cm), cerca de 14,4 kWh e R$ 13."
+  - q: "Quanto gasta um ventilador ligado 12 horas por dia?"
+    a: "Com 140 W, cerca de 50,4 kWh por mês, cerca de R$ 45 com tarifa de R$ 0,90/kWh."
+  - q: "Quanto gasta um ventilador ligado 24 horas?"
+    a: "Com 140 W, cerca de 3,36 kWh por dia e 100,8 kWh por mês, cerca de R$ 91 com tarifa de R$ 0,90/kWh. Um de teto inverter de 30 W ficaria em cerca de 21,6 kWh e R$ 19."
+  - q: "Velocidade baixa gasta menos?"
+    a: "Sim. A potência da etiqueta costuma ser a da velocidade máxima; nas mais baixas, o motor consome menos. A conta com a potência máxima é uma estimativa pelo alto."
+  - q: "Quanto gasta um ventilador de teto?"
+    a: "Os modelos inverter têm cerca de 30 W e gastam cerca de 7,2 kWh por mês em 8 horas por dia. Os comuns, de 100 a 150 W, ficam perto de um ventilador de coluna. Se tiver lâmpadas acesas, some o consumo delas."
+relacionados:
+  - ventilador-ou-ar-condicionado-qual-gasta-mais
+  - melhor-ventilador-de-teto
+  - ventilador-ou-climatizador
+---
+import Callout from '../../components/Callout.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, fmtW, TARIFA_EXEMPLO } from '../../data/consumo';
+export const vent = CONSUMO.filter((c) => c.grupo !== 'Ar-condicionado');
+
+Ventilador é um dos aparelhos mais baratos de usar contra o calor. Mesmo ligado a noite toda, ele pesa pouco na conta, especialmente os de teto com motor inverter. Veja a conta para o seu caso.
+
+## A fórmula
+
+**kWh = potência (W) ÷ 1.000 × horas de uso**
+
+**Custo = kWh × tarifa (R$/kWh)**
+
+Use a potência da etiqueta do aparelho ou do manual. Nos exemplos usamos tarifa de **R$ 0,90/kWh**; a sua pode ser diferente (veja na conta de luz, com impostos).
+
+<Callout tipo="dica" titulo="Calculadora pronta">
+  <p>A <a href="/calculadoras/consumo-de-energia/">calculadora de consumo</a> faz a conta com o seu aparelho, as suas horas de uso e a tarifa da sua distribuidora.</p>
+</Callout>
+
+## Quanto gasta cada tipo (8 horas por dia, 30 dias)
+
+<div class="tabela-wrap">
+  <table>
+    <thead><tr><th>Aparelho</th><th>Potência típica</th><th>kWh/mês (ref.)</th><th>Custo a R$ 0,90/kWh</th></tr></thead>
+    <tbody>{vent.map((c) => <tr><td>{c.nome}</td><td>{fmtW(c.watts)}</td><td>{fmtKwh(kwhMes(c.ref, 8))}</td><td>{fmtReais(kwhMes(c.ref, 8) * TARIFA_EXEMPLO)}</td></tr>)}</tbody>
+  </table>
+</div>
+
+## Ventilador de 40 cm (140 W) por tempo de uso
+
+| Uso | kWh | Custo a R$ 0,90/kWh |
+|---|---|---|
+| 1 hora | 0,14 kWh | R$ 0,13 |
+| 1 noite (8 h) | 1,12 kWh | R$ 1,01 |
+| 8 h/dia por 30 dias | 33,6 kWh | R$ 30,24 |
+| 10 h/dia por 30 dias | 42 kWh | R$ 37,80 |
+| 12 h/dia por 30 dias | 50,4 kWh | R$ 45,36 |
+| 24 h/dia por 30 dias | 100,8 kWh | R$ 90,72 |
+
+## Por que o teto inverter gasta tão pouco
+
+Motores inverter (DC) controlam a rotação eletronicamente e trabalham com bem menos potência para mover pás grandes devagar. Por isso modelos como o Ventisol Aires Inverter informam cerca de 30 W. Veja [melhor ventilador de teto](/comparativos/melhor-ventilador-de-teto/).
+
+## Como economizar
+
+1. **Use a velocidade mais baixa** que ainda deixe você confortável.
+2. **Timer** para desligar de madrugada, quando a temperatura cai.
+3. **Desligue ao sair do cômodo**: o ventilador não esfria o ambiente, só você.
+4. **Limpe as pás**: poeira reduz o rendimento.
+5. **Prefira selo Inmetro A** e motor inverter no teto.
+
+## E comparado ao ar-condicionado?
+
+O ar-condicionado gasta várias vezes mais. Veja a comparação completa em [ventilador ou ar-condicionado: qual gasta mais](/energia/ventilador-ou-ar-condicionado-qual-gasta-mais/).

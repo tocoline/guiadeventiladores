@@ -1,0 +1,6 @@
+---
+interface Props { tipo?: 'dica' | 'atencao' | 'perigo'; titulo?: string }
+const { tipo = 'dica', titulo } = Astro.props;
+const padrao = { dica: '💡 Dica', atencao: '⚠️ Atenção', perigo: '⛔ Segurança' }[tipo];
+---
+<aside class={`callout ${tipo}`}><span class="ct">{titulo ?? padrao}</span><slot /></aside>

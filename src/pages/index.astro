@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import HeroScene from '../components/HeroScene.astro';
+import Carrossel from '../components/Carrossel.astro';
+import SeloML from '../components/SeloML.astro';
+import TabelaComparativa from '../components/TabelaComparativa.astro';
+import { SITE, CATEGORIAS, CATEGORIA_SLUGS, TODAS_FERRAMENTAS, urlFerramenta } from '../site';
+import { VITRINES } from '../data/vitrines';
+import { CONSUMO, fmtW, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../data/consumo';
+import { produtosDaVitrine, ventiladoresPopulares, VENTILADORES, porPopularidade, fmtPreco, fmtNum, fmtAval, fmtData, nomeCurto, nomeTipo } from '../lib/produtos';
+import { getPublicados, urlArtigo, capa } from '../lib/conteudo';
+
+const artigos = await getPublicados();
+const existe = (href: string) => artigos.some((a) => urlArtigo(a) === href);
+const cats = CATEGORIA_SLUGS.filter((c) => artigos.some((a) => a.data.categoria === c));
+const populares = [...artigos].sort((a, b) => b.data.popular - a.data.popular).slice(0, 6);
+const ultimos = [...artigos].sort((a, b) => b.data.publicado.getTime() - a.data.publicado.getTime()).slice(0, 6);
+
+// Melhor de cada tipo: o mais popular (avaliações x nota).
+const melhor = (f: (p: (typeof VENTILADORES)[number]) => boolean) => [...VENTILADORES].filter(f).sort(porPopularidade)[0];
+const picks = [
+  { k: 'Coluna', p: melhor((p) => p.tipo === 'coluna'), href: '/comparar/?tipo=coluna' },
+  { k: 'Mesa', p: melhor((p) => p.tipo === 'mesa'), href: '/comparar/?tipo=mesa' },
+  { k: 'Teto', p: melhor((p) => p.tipo === 'teto'), href: '/comparar/?tipo=teto' },
+  { k: 'Torre (silencioso)', p: melhor((p) => p.tipo === 'torre'), href: '/comparar/?tipo=torre' },
+].filter((x) => x.p);
+
+const problemas = [
+  { t: 'Ventilador não liga', href: '/problemas/ventilador-nao-liga/', i: '🔌' },
+  { t: 'Não gira para os lados', href: '/problemas/ventilador-nao-gira-para-os-lados/', i: '↔️' },
+  { t: 'Fazendo barulho', href: '/problemas/ventilador-fazendo-barulho/', i: '🔊' },
+  { t: 'Como limpar sem desmontar', href: '/limpeza/como-limpar-ventilador/', i: '🧽' },
+  { t: 'Dormir com ventilador faz mal?', href: '/saude/dormir-com-ventilador-ligado-faz-mal/', i: '😴' },
+  { t: 'Quanto gasta por mês?', href: '/energia/quanto-gasta-um-ventilador/', i: '⚡' },
+  { t: 'Ventilador ou climatizador?', href: '/climatizadores/ventilador-ou-climatizador/', i: '💧' },
+  { t: 'Como deixar o vento mais frio', href: '/dicas/como-deixar-o-ventilador-mais-frio/', i: '🧊' },
+].filter((p) => existe(p.href));
+
+const consumoHome = ['teto-inverter', 'torre', 'coluna-40', 'parede-60', 'climatizador', 'ar-9000'].map((s) => CONSUMO.find((c) => c.slug === s)!);
+const outros = ['climatizador', 'circulador-de-ar', 'mini-ventilador', 'ventilador-de-parede'].map((s) => VITRINES.find((v) => v.slug === s)!).map((v) => ({ v, ps: produtosDaVitrine(v, 10) })).filter((x) => x.ps.length);
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Ventiladores mais populares no Mercado Livre',
+  itemListElement: ventiladoresPopulares(10).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: nomeCurto(p), url: p.url })),
+}];
+---
+<Base title={`${SITE.name}: compare os ventiladores mais vendidos`} description={SITE.description} jsonld={jsonld}>
+  <section class="hero">
+    <HeroScene />
+    <div class="container">
+      <h1>Qual ventilador comprar e como refrescar mais gastando menos</h1>
+      <p class="sub">Comparamos os ventiladores e climatizadores mais vendidos do Mercado Livre com dados reais de nota, avaliações e preço, e explicamos consumo, limpeza, problemas e como usar melhor.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="/comparar/">⚖️ Abrir o comparador</a>
+        <a class="btn alt" href="/calculadoras/consumo-de-energia/">⚡ Quanto gasta?</a>
+      </div>
+      <nav class="hero-chips" aria-label="Atalhos">
+        <a href="/comparativos/melhor-ventilador-2027/">Melhor ventilador 2027</a>
+        <a href="/comparativos/melhor-ventilador-silencioso-para-dormir/">Silencioso para dormir</a>
+        <a href="/comparativos/melhor-ventilador-de-teto/">De teto</a>
+        <a href="/comparativos/melhor-ventilador-custo-beneficio/">Custo-benefício</a>
+        <a href="/marcas-e-modelos/ventilador-arno-ou-mondial/">Arno ou Mondial</a>
+        <a href="/climatizadores/ventilador-ou-climatizador/">Ou climatizador?</a>
+        <a href="/limpeza/como-limpar-ventilador/">Como limpar</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>Os mais vendidos por tipo</h2><p>O campeão de avaliações em cada faixa, no levantamento de {fmtData(SITE.levantamento)}.</p></div><a href="/comparar/">Comparar todas →</a></div>
+      <div class="picks">{picks.map(({ k, p, href }) => (
+        <article class="pick">
+          <span class="k">{k}</span>
+          <a href={p!.link} rel="sponsored nofollow noopener" target="_blank"><img src={p!.img} alt={p!.titulo} loading="eager" referrerpolicy="no-referrer" /></a>
+          <h3>{nomeCurto(p!)}</h3>
+          <p>★ {p!.nota?.toString().replace('.', ',')} ({fmtAval(p!.avaliacoes)} avaliações){p!.diametro ? ` · ${fmtNum(p!.diametro)} cm` : ''}</p>
+          <p><strong>{fmtPreco(p!.preco)}</strong> no levantamento · <a href={href}>ver alternativas</a></p>
+          <a class="cp-btn" href={p!.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />Ver preço atual</a>
+        </article>
+      ))}</div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head"><div><h2>Tabela comparativa: top 10</h2><p>Toque no cabeçalho para ordenar por preço, nota ou tamanho.</p></div><a href="/comparativos/melhor-ventilador-2027/">Ver o ranking comentado →</a></div>
+      <TabelaComparativa limite={10} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Carrossel titulo="🏆 Campeões de vendas" sub="Os ventiladores com mais avaliações e notas altas no Mercado Livre." produtos={ventiladoresPopulares(14)} verTudo="/loja/" selos />
+    </div>
+  </section>
+
+  <section class="section soft reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Quanto gasta cada aparelho</h2><p>Potência típica e custo de 8 horas por dia durante 30 dias, com tarifa de exemplo de R$ {TARIFA_EXEMPLO.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/kWh.</p></div><a href="/energia/quanto-gasta-um-ventilador/">Guia completo →</a></div>
+      <div class="tc-scroll"><table class="mini-tempos">
+        <thead><tr><th>Aparelho</th><th>Potência típica</th><th>8 h/dia por mês</th></tr></thead>
+        <tbody>{consumoHome.map((c) => { const k = kwhMes(c.ref, 8); return <tr><td>{c.nome}</td><td>{fmtW(c.watts)}</td><td>{fmtKwh(k)} · {fmtReais(k * TARIFA_EXEMPLO)}</td></tr>; })}</tbody>
+      </table></div>
+      <div class="cta-loja"><strong>Quer a conta exata com a sua tarifa e as suas horas de uso?</strong><a href="/calculadoras/consumo-de-energia/">Calcular consumo</a></div>
+    </div>
+  </section>
+
+  {problemas.length > 0 && (
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-head"><div><h2>Dúvidas e problemas mais comuns</h2><p>Respostas diretas, com o porquê.</p></div></div>
+        <div class="grid">{problemas.map((p) => <Card variant="problem" href={p.href} icon={p.i} title={p.t} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head"><div><h2>Climatizadores, circuladores e portáteis</h2><p>Para quem quer algo além do ventilador tradicional.</p></div><a href="/loja/">Ver a loja →</a></div>
+      {outros.map(({ v, ps }) => <Carrossel nivel={3} titulo={`${v.icone} ${v.nome}`} produtos={ps} verTudo={`/loja/${v.slug}/`} />)}
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Calculadoras grátis</h2><p>Contas feitas para você, direto no navegador.</p></div><a href="/calculadoras/">Ver todas →</a></div>
+      <div class="grid">{TODAS_FERRAMENTAS.map((c) => <Card href={urlFerramenta(c.slug)} icon={c.icone} kicker={c.curto} title={c.nome} text={c.descricao} />)}</div>
+    </div>
+  </section>
+
+  <section class="section soft reveal" id="assuntos">
+    <div class="container">
+      <div class="section-head"><div><h2>Assuntos</h2><p>Do comparativo à manutenção: tudo sobre ventiladores e climatizadores.</p></div></div>
+      <div class="grid sm">{cats.map((c) => <Card variant="topic" href={`/${c}/`} icon={CATEGORIAS[c].icone} title={CATEGORIAS[c].nome} text={CATEGORIAS[c].descricao} />)}</div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Mais lidos</h2></div></div>
+      <div class="grid">{populares.map((a) => <Card href={urlArtigo(a)} image={capa(a)} alt={a.data.imagemAlt ?? a.data.title} kicker={CATEGORIAS[a.data.categoria].nome} title={a.data.title} text={a.data.description} />)}</div>
+    </div>
+  </section>
+
+  <section class="section soft reveal">
+    <div class="container">
+      <div class="section-head"><div><h2>Últimos guias</h2></div></div>
+      <div class="grid">{ultimos.map((a) => <Card href={urlArtigo(a)} kicker={CATEGORIAS[a.data.categoria].nome} title={a.data.title} text={a.data.description} />)}</div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduz || !('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('anim');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</Base>

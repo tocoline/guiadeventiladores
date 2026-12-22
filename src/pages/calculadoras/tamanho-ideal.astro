@@ -1,0 +1,66 @@
+---
+import Calc from '../../layouts/Calc.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+const faq = [
+  { q: 'Qual ventilador para um quarto pequeno?', a: 'Para quartos de até cerca de 10 m², um ventilador de mesa ou coluna de 30 a 40 cm, ou um de torre, costuma ser suficiente. Para dormir, priorize um modelo silencioso na velocidade baixa e com timer.' },
+  { q: 'Ventilador de 40 cm serve para sala?', a: 'Para salas de até cerca de 15 a 20 m², um ventilador de coluna de 40 cm com oscilação atende bem quem está sentado perto dele. Para refrescar a sala inteira, um ventilador de teto ou um de parede de 50 a 60 cm alcança mais.' },
+  { q: 'Qual o tamanho do ventilador de teto pelo tamanho do cômodo?', a: 'Como referência geral, cômodos pequenos usam modelos de cerca de 90 cm, quartos e salas médias de 100 a 120 cm, e ambientes grandes de 130 cm ou mais ou mais de um aparelho. Confira a altura do pé-direito e a recomendação do fabricante.' },
+];
+---
+<Calc slug="tamanho-ideal"
+  title="Qual ventilador para o meu cômodo? Calculadora de tipo e tamanho"
+  h1="Qual ventilador para o meu cômodo?"
+  description="Informe a área do cômodo, o uso e o espaço disponível e veja o tipo e o tamanho de ventilador indicados, com os modelos mais vendidos nessa faixa."
+  resumo={[
+    'Até ~10 m²: <strong>mesa, coluna 30–40 cm ou torre</strong>.',
+    '10 a 20 m²: <strong>coluna 40 cm ou teto de ~100 cm</strong>.',
+    '20 a 30 m²: <strong>teto de 105–130 cm ou parede 50–60 cm</strong>.',
+    'Acima de 30 m²: <strong>teto grande, parede 60 cm ou mais de um aparelho</strong>.',
+  ]}
+  faq={faq}>
+  <div slot="calc" class="calc" id="calc-ti">
+    <div class="row">
+      <div><label for="ti-a">Área do cômodo (m²)</label><input id="ti-a" type="number" inputmode="decimal" min="2" max="200" step="1" value="12" /></div>
+      <div><label for="ti-u">Uso principal</label>
+        <select id="ti-u"><option value="dormir" selected>Dormir (silêncio)</option><option value="estar">Sala / ficar no ambiente</option><option value="trabalho">Mesa de trabalho / estudo</option><option value="comercio">Cozinha, comércio, academia</option></select></div>
+      <div><label for="ti-e">Pode instalar no teto ou parede?</label><select id="ti-e"><option value="0">Não, só de chão ou mesa</option><option value="1" selected>Sim</option></select></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <p>Indicado para você:</p>
+      <p class="big" id="ti-res">—</p>
+      <p id="ti-det"></p>
+      <p><a id="ti-link" href="/comparar/">Ver modelos no comparador →</a></p>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      function calc() {
+        var a = parseFloat(String($('ti-a').value).replace(',', '.')) || 0, u = $('ti-u').value, fixo = $('ti-e').value === '1';
+        var res, det, link;
+        if (u === 'trabalho') { res = 'Mesa 30–40 cm ou mini ventilador'; det = 'Para uso pessoal, o vento precisa chegar direto em você: um de mesa na altura do corpo resolve. O mini serve para a mesa de trabalho.'; link = '/comparar/?tipo=mesa'; }
+        else if (a <= 10) { res = u === 'dormir' ? 'Torre ou coluna 30–40 cm' : 'Mesa ou coluna 30–40 cm'; det = 'Cômodo pequeno: um ventilador de chão ou mesa já cobre o espaço. Para dormir, prefira torre ou modelo silencioso com timer.'; link = u === 'dormir' ? '/comparar/?tipo=torre' : '/comparar/?tipo=coluna'; }
+        else if (a <= 20) { res = fixo ? 'Teto ~100 cm (inverter) ou coluna 40 cm' : 'Coluna 40 cm com oscilação'; det = fixo ? 'O de teto refresca o ambiente todo e, com motor inverter, gasta muito pouco. Sem instalação, um coluna de 40 cm oscilando atende bem.' : 'Coluna de 40 cm com oscilação e altura ajustável é a escolha mais versátil.'; link = fixo ? '/comparar/?tipo=teto' : '/comparar/?tipo=coluna'; }
+        else if (a <= 30) { res = fixo ? 'Teto 105–130 cm ou parede 50–60 cm' : 'Coluna 40–50 cm + circulador'; det = 'Ambiente médio-grande: um aparelho alto, que espalha o vento de cima, cobre melhor. Sem instalação, combine um coluna potente com um circulador.'; link = fixo ? '/comparar/?tipo=teto' : '/comparar/?tipo=coluna&min=40'; }
+        else { res = fixo ? 'Teto grande, parede 60 cm ou dois aparelhos' : 'Dois ventiladores de coluna ou circuladores'; det = 'Ambientes grandes ou comerciais pedem mais de um ponto de vento, ou modelos de parede de 60 cm oscilando.'; link = fixo ? '/comparar/?tipo=parede&min=60' : '/comparar/?tipo=coluna'; }
+        if (u === 'comercio' && fixo) { res = 'Parede 50–60 cm oscilante'; det = 'Em cozinha, comércio e academia, o ventilador de parede libera o chão, alcança longe e fica fora do caminho.'; link = '/comparar/?tipo=parede&min=50'; }
+        $('ti-res').textContent = res; $('ti-det').textContent = det + ' Referência geral; confira o manual e a altura do pé-direito.'; $('ti-link').href = link;
+      }
+      document.querySelectorAll('#calc-ti input, #calc-ti select').forEach(function (i) { i.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+  <h2 id="tabela">Referência por área</h2>
+  <table>
+    <thead><tr><th>Área do cômodo</th><th>Ventilador indicado</th><th>Observação</th></tr></thead>
+    <tbody>
+      <tr><td>Até ~10 m²</td><td>Mesa, coluna 30–40 cm ou torre</td><td>Para dormir, priorize silêncio e timer</td></tr>
+      <tr><td>10 a 20 m²</td><td>Coluna 40 cm ou teto ~100 cm</td><td>O mais comum em quartos de casal e salas pequenas</td></tr>
+      <tr><td>20 a 30 m²</td><td>Teto 105–130 cm ou parede 50–60 cm</td><td>Vento de cima cobre melhor o ambiente</td></tr>
+      <tr><td>Mais de 30 m²</td><td>Teto grande, parede 60 cm ou dois aparelhos</td><td>Ambientes integrados e comércio</td></tr>
+    </tbody>
+  </table>
+  <h2>Os ventiladores de coluna mais vendidos</h2>
+  <TabelaComparativa filtro={(p) => p.tipo === 'coluna'} limite={6} />
+  <p>Guia completo: <a href="/dicas/tamanho-ideal-de-ventilador/">tamanho ideal de ventilador</a>.</p>
+</Calc>

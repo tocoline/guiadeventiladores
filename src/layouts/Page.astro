@@ -1,0 +1,14 @@
+---
+import Base from './Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import BlocoAfiliados from '../components/BlocoAfiliados.astro';
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex } = Astro.props;
+---
+<Base title={title} description={description} noindex={noindex}>
+  <div class="container">
+    <Breadcrumb items={[{ name: title }]} />
+    <article class="prose"><h1>{title}</h1><slot /></article>
+    <div class="prose"><BlocoAfiliados /></div>
+  </div>
+</Base>

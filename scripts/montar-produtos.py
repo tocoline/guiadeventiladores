@@ -1,0 +1,21 @@
+"""Monta src/data/produtos.json a partir do levantamento bruto do Mercado Livre e dos links de afiliado (mesma ordem).
+Formato do bruto: id~tipo~marca~modelo~diametro~potencia~pas~velocidades~controle~eficiencia~oscilacao~agua~nota~avaliacoes~preco~img~titulo"""
+import json, re
+raw=[l.rstrip('\n').split('~') for l in open('raw-ml-2026-12-22.txt',encoding='utf8') if l.strip()]
+links=[l.strip() for f in ('links1.txt','links2.txt') for l in open(f) if l.strip()]
+assert len(raw)==len(links),(len(raw),len(links))
+def num(s):
+    m=re.search(r'[\d\.,]+',s or ''); return float(m.group().replace('.','').replace(',','.')) if m and m.group().strip('.,') else None
+out=[]
+for i,(r,link) in enumerate(zip(raw,links)):
+    mlb,tipo,marca,modelo,diam,pot,pas,vel,ctrl,efic,osc,agua,nota,aval,preco,img,tit=r
+    p={'id':f'v{i}','cat':tipo,'titulo':tit,'marca':marca,'img':'https://http2.mlstatic.com/D_NQ_NP_'+img,
+       'link':link if link.startswith('https') else '','url':'https://www.mercadolivre.com.br/p/'+mlb,
+       'nota':float(nota) if nota else None,'avaliacoes':int(aval) if aval else None,
+       'preco':float(preco) if preco else None,'conferido':'2026-12-22',
+       'modelo':modelo,'tipo':tipo,'diametro':num(diam),'potencia':(int(num(pot)) if num(pot)==int(num(pot)) else num(pot)) if num(pot) else None,
+       'pas':int(num(pas)) if num(pas) else None,'velocidades':int(num(vel)) if num(vel) and num(vel)<20 else None,
+       'controle':ctrl=='Sim','oscilacao':osc=='Sim','agua':num(agua),'eficiencia':efic if efic in ('A','B','C','D') else None}
+    out.append(p)
+json.dump(out,open('../src/data/produtos.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
+from collections import Counter; print(Counter(p['cat'] for p in out))

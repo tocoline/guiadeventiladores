@@ -1,0 +1,23 @@
+---
+// Bloco de produtos de afiliado para páginas sem artigo (ferramentas, institucionais, busca, 404).
+// Sem `vitrines`, mostra os campeões de vendas de cada categoria.
+import Carrossel from './Carrossel.astro';
+import { produtosDaVitrine, maisVendidos, vitrine } from '../lib/produtos';
+interface Props { vitrines?: string[]; titulo?: string; sub?: string; nivel?: 2 | 3; cta?: boolean }
+const { vitrines = [], titulo, sub, nivel = 2, cta = true } = Astro.props;
+const vs = vitrines.map((s) => vitrine(s)).filter(Boolean) as NonNullable<ReturnType<typeof vitrine>>[];
+const v1 = vs[0];
+---
+<div class="bloco-afiliados">
+  {vs.length === 0 ? (
+    <>
+      <Carrossel nivel={nivel} titulo={titulo ?? '🏆 Campeões de vendas'} sub={sub ?? 'Os produtos mais bem avaliados de cada categoria no Mercado Livre.'} produtos={maisVendidos(12)} verTudo="/loja/" selos />
+      {cta && <div class="cta-loja"><strong>🛒 Veja a loja completa com os mais vendidos do Mercado Livre</strong><a href="/loja/">Ver produtos</a></div>}
+    </>
+  ) : (
+    <>
+      {vs.map((v, i) => <Carrossel nivel={nivel} titulo={i === 0 && titulo ? titulo : `${v.icone} ${v.nome}: os mais vendidos`} sub={i === 0 ? sub : undefined} produtos={produtosDaVitrine(v, 10)} verTudo={`/loja/${v.slug}/`} selos={i === 0} />)}
+      {cta && v1 && <div class="cta-loja"><strong>{v1.icone} Veja os mais vendidos em {v1.nome.toLowerCase()} no Mercado Livre</strong><a href={`/loja/${v1.slug}/`}>Ver produtos</a></div>}
+    </>
+  )}
+</div>

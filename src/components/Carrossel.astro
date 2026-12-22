@@ -1,0 +1,37 @@
+---
+// Carrossel horizontal de produtos (scroll-snap + setas). Funciona sem JS (rolagem/arraste).
+import CardProduto from './CardProduto.astro';
+import type { ProdutoML } from '../lib/produtos';
+interface Props { titulo: string; sub?: string; produtos: ProdutoML[]; verTudo?: string; selos?: boolean; id?: string; nivel?: 2 | 3 }
+const { titulo, sub, produtos, verTudo, selos = false, id, nivel = 2 } = Astro.props;
+const H = nivel === 2 ? 'h2' : 'h3';
+---
+{produtos.length > 0 && (
+  <section class="carrossel" id={id}>
+    <div class="car-head">
+      <div>
+        <H class="car-tit">{titulo}</H>
+        {sub && <p class="car-sub">{sub}</p>}
+      </div>
+      <div class="car-ctrl">
+        {verTudo && <a class="car-ver" href={verTudo}>Ver todos →</a>}
+        <button class="car-btn" type="button" data-dir="-1" aria-label="Produtos anteriores">‹</button>
+        <button class="car-btn" type="button" data-dir="1" aria-label="Próximos produtos">›</button>
+      </div>
+    </div>
+    <div class="car-trilho" tabindex="0" aria-label={titulo}>
+      {produtos.map((p, i) => <CardProduto p={p} selo={selos && i < 3 ? (i === 0 ? 'Mais vendido' : 'Top ' + (i + 1)) : undefined} />)}
+    </div>
+    <p class="car-aff">Links de afiliado: podemos receber comissão, sem custo extra para você. Preços e estoque no Mercado Livre.</p>
+  </section>
+)}
+<script is:inline>
+  (function () {
+    if (window.__carInit) return; window.__carInit = true;
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.car-btn'); if (!b) return;
+      var t = b.closest('.carrossel').querySelector('.car-trilho');
+      t.scrollBy({ left: Number(b.dataset.dir) * t.clientWidth * 0.9, behavior: 'smooth' });
+    });
+  })();
+</script>

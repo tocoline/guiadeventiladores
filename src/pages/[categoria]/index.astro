@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Card from '../../components/Card.astro';
+import Carrossel from '../../components/Carrossel.astro';
+import { SITE, CATEGORIAS, CATEGORIA_SLUGS, type CategoriaSlug } from '../../site';
+import { vitrinesDaCategoria, produtosDaVitrine } from '../../lib/produtos';
+import { getPublicados, urlArtigo, capa } from '../../lib/conteudo';
+
+export async function getStaticPaths() {
+  const artigos = await getPublicados();
+  // Categoria só vira página quando tem conteúdo publicado (sem páginas vazias indexáveis)
+  return CATEGORIA_SLUGS.filter((c) => artigos.some((a) => a.data.categoria === c)).map((c) => ({ params: { categoria: c } }));
+}
+const slug = Astro.params.categoria as CategoriaSlug;
+const cat = CATEGORIAS[slug];
+const todos = await getPublicados();
+const artigos = todos.filter((a) => a.data.categoria === slug)
+  .sort((a, b) => Number(b.data.destaque) - Number(a.data.destaque) || b.data.popular - a.data.popular);
+const subcats = [...new Set(artigos.map((a) => a.data.subcategoria).filter(Boolean))] as string[];
+const vits = vitrinesDaCategoria(slug);
+const outras = CATEGORIA_SLUGS.filter((c) => c !== slug && todos.some((a) => a.data.categoria === c));
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: cat.titulo, description: cat.descricao, url: `${SITE.url}/${slug}/`,
+    mainEntity: { '@type': 'ItemList', itemListElement: artigos.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${urlArtigo(a)}`, name: a.data.title })) },
+  },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url + '/' },
+    { '@type': 'ListItem', position: 2, name: cat.nome, item: `${SITE.url}/${slug}/` } ] },
+];
+const [primeiro, ...resto] = artigos;
+---
+<Base title={`${cat.titulo}: guias completos`} description={cat.meta} jsonld={jsonld}>
+  <div class="container">
+    <Breadcrumb items={[{ name: cat.nome }]} />
+    <h1><span aria-hidden="true">{cat.icone}</span> {cat.titulo}</h1>
+    <p class="lead" style="max-width:780px">{cat.intro}</p>
+    {subcats.length > 0 && <p class="tags">{subcats.map((s) => <span>{s}</span>)}</p>}
+    {vits[0] && <Carrossel titulo={`${vits[0].icone} ${vits[0].nome}: os mais vendidos`} produtos={produtosDaVitrine(vits[0], 12)} verTudo={`/loja/${vits[0].slug}/`} selos />}
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="grid">
+        {primeiro && <Card href={urlArtigo(primeiro)} image={capa(primeiro)} alt={primeiro.data.imagemAlt ?? primeiro.data.title} kicker="Destaque" title={primeiro.data.title} text={primeiro.data.description} eager />}
+        {resto.map((a) => <Card href={urlArtigo(a)} image={capa(a)} alt={a.data.imagemAlt ?? a.data.title} kicker={a.data.subcategoria ?? cat.nome} title={a.data.title} text={a.data.description} />)}
+      </div>
+      {vits.slice(1).map((v) => <Carrossel titulo={`${v.icone} ${v.nome}`} produtos={produtosDaVitrine(v, 12)} verTudo={`/loja/${v.slug}/`} />)}
+    </div>
+  </section>
+  <section class="section soft">
+    <div class="container">
+      <div class="section-head"><h2>Outros assuntos</h2></div>
+      <div class="grid sm">{outras.map((c) => <Card variant="topic" href={`/${c}/`} icon={CATEGORIAS[c].icone} title={CATEGORIAS[c].nome} />)}</div>
+    </div>
+  </section>
+</Base>

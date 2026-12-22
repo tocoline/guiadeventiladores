@@ -1,0 +1,87 @@
+---
+title: "Ventilador de teto ou de coluna: qual refresca mais e gasta menos?"
+seoTitle: "Ventilador de teto ou de coluna: qual é melhor?"
+description: "Ventilador de teto ou de coluna? Compare como refrescam, consumo (teto inverter x coluna 40 cm), ruído, instalação, preço e para qual cômodo serve cada um."
+categoria: tipos-de-ventilador
+subcategoria: "Versus"
+palavraChave: "ventilador de teto ou coluna"
+palavrasSecundarias: ["ventilador de teto vale a pena", "ventilador de teto ou de pé", "ventilador de teto refresca", "ventilador de teto gasta menos"]
+tags: ["tipos", "teto", "coluna", "versus", "energia"]
+imagem: "/img/capas/ventilador-de-teto-ou-coluna.webp"
+imagemAlt: "Ilustração de um ventilador de teto e um de coluna"
+tipo: guia
+popular: 85
+respostaCurta: "O de teto circula o ar do cômodo inteiro, não ocupa espaço e, nos modelos inverter de cerca de 30 W, gasta bem menos que um coluna de 40 cm (cerca de 140 W). O de coluna dá um vento mais forte e direcionado para quem está perto, não precisa de instalação e pode mudar de lugar. Para quarto e sala usados todos os dias, o teto inverter costuma compensar; para mobilidade e vento forte, a coluna."
+publicado: 2026-12-22
+atualizado: 2026-12-22
+resumo:
+  - "<strong>Teto:</strong> ambiente todo, sem espaço no chão, muito econômico se inverter."
+  - "<strong>Coluna:</strong> vento forte e direcionado, sem instalação."
+  - "<strong>Consumo (8 h/dia):</strong> teto inverter ≈ 7,2 kWh/mês; coluna 40 cm ≈ 33,6 kWh/mês."
+  - "Teto exige eletricista e fixação adequada."
+faq:
+  - q: "Ventilador de teto refresca mais que de coluna?"
+    a: "Ele refresca o ambiente de forma mais uniforme, porque circula o ar do cômodo todo. O de coluna dá uma sensação de vento mais forte para quem está na frente dele. Em quartos e salas médias, o de teto costuma deixar o ambiente mais agradável."
+  - q: "Ventilador de teto gasta menos energia?"
+    a: "Os modelos inverter, de cerca de 30 W, gastam bem menos que um coluna de 40 cm. Ventiladores de teto comuns, sem inverter, têm de 100 a 150 W, parecido com um coluna."
+  - q: "Ventilador de teto faz barulho?"
+    a: "Bem instalado e balanceado, costuma ser silencioso, especialmente os inverter. Barulho e balanço indicam fixação frouxa ou pás desbalanceadas."
+relacionados:
+  - melhor-ventilador-de-teto
+  - quanto-gasta-um-ventilador
+  - ventilador-de-coluna-ou-parede
+---
+import Callout from '../../components/Callout.astro';
+import Produto from '../../components/Produto.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
+export const ref = (s) => CONSUMO.find((c) => c.slug === s);
+
+Teto ou coluna é uma das dúvidas mais comuns de quem vai encarar o verão. Os dois refrescam, mas de jeitos diferentes, e a conta de luz pode mudar bastante dependendo do modelo.
+
+## Como cada um refresca
+
+- **Teto:** pás grandes girando devagar movimentam o ar do cômodo todo, de cima para baixo. A sensação é de um ambiente arejado, sem rajada direta.
+- **Coluna:** pás menores girando rápido criam um jato forte e direcionado. A sensação é intensa para quem está na frente, mais fraca longe dele.
+
+## Consumo de energia
+
+Valores de referência, 8 horas por dia durante 30 dias, tarifa de exemplo de R$ 0,90/kWh:
+
+<div class="tabela-wrap">
+  <table>
+    <thead><tr><th>Aparelho</th><th>Potência de referência</th><th>kWh por mês</th><th>Custo</th></tr></thead>
+    <tbody>{['teto-inverter', 'teto-comum', 'coluna-40'].map((k) => ref(k)).map((c) => <tr><td>{c.nome}</td><td>{c.ref} W</td><td>{fmtKwh(kwhMes(c.ref, 8))}</td><td>{fmtReais(kwhMes(c.ref, 8) * TARIFA_EXEMPLO)}</td></tr>)}</tbody>
+  </table>
+</div>
+
+Faça a conta com seus dados na [calculadora de consumo](/calculadoras/consumo-de-energia/).
+
+## Comparação geral
+
+| | Teto | Coluna |
+|---|---|---|
+| Alcance | Cômodo inteiro | Quem está perto |
+| Espaço no chão | Nenhum | Ocupa |
+| Instalação | Eletricista | Nenhuma |
+| Mobilidade | Fixo | Leva para outros cômodos |
+| Ruído | Baixo (inverter) | Maior nas velocidades altas |
+| Preço | Aparelho + instalação | Só o aparelho |
+| Segurança com crianças | Fora do alcance | Grade acessível |
+
+## Quando escolher cada um
+
+**Teto**, se o cômodo é usado todos os dias por muitas horas, você é dono do imóvel ou pode instalar, e quer economia e silêncio.
+
+<Produto id="v25" descricao="Ventilador de teto mais avaliado do levantamento: Ventisol Aires Inverter, 30 W, controle remoto e bivolt." />
+
+**Coluna**, se você mora de aluguel, quer levar o ventilador para outros cômodos ou sente muito calor e quer vento forte.
+
+<Produto id="v0" descricao="O ventilador de coluna mais vendido do levantamento: Mondial VSP-40C, 40 cm." />
+
+<Callout tipo="dica" titulo="Os dois juntos">
+  <p>Em dias muito quentes, o ventilador de teto mantém o ar circulando e um de coluna na velocidade baixa leva o vento direto para quem está no sofá ou na cama.</p>
+</Callout>
+
+<Callout tipo="perigo" titulo="Instalação no teto">
+  <p>Ventilador de teto deve ser instalado por eletricista, com fixação adequada à laje ou ao forro e respeitando a altura mínima indicada no manual.</p>
+</Callout>
