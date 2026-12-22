@@ -10,9 +10,15 @@ Limpeza: como-limpar-ventilador. Problemas: ventilador-nao-liga, ventilador-nao-
 Saúde: dormir-com-ventilador-ligado-faz-mal, ventilador-para-quarto-de-bebe.
 Dicas: como-deixar-o-ventilador-mais-frio, tamanho-ideal-de-ventilador.
 
+## Lote 2 (22/12/2026)
+Dicas: ventilador-127-ou-220, ventilador-ou-umidificador, como-refrescar-a-casa-no-calor (links para o Guia de Airfryers, Guia de Micro-ondas e Guia de Piscinas).
+Tipos: ventilador-de-teto-inverter-vale-a-pena. Limpeza: como-limpar-ventilador-de-teto.
+Problemas: como-lubrificar-ventilador, ventilador-fraco-girando-devagar, ventilador-esquentando-o-motor.
+Energia: quanto-gasta-um-climatizador. Saúde: climatizador-faz-mal. Marcas: melhor-ventilador-arno.
+Links entre guias: só contextuais, dentro do texto, quando ajudam o leitor (nada de links fixos no rodapé).
+
 ## Próximos temas (autocomplete)
-- ventilador ou umidificador; ventilador de teto com luminária; ventilador de teto retrátil
-- como limpar ventilador de teto / de torre / com saco plástico; como lubrificar ventilador
-- ventilador não funciona na velocidade 1 (capacitor); ventilador esquentando o motor
-- climatizador Ventisol, Midea, Wap; climatizador faz mal?; quanto gasta um climatizador
-- melhor ventilador Arno / Mondial / Ventisol; ventilador industrial
+- ventilador de teto com luminária; ventilador de teto retrátil
+- como limpar ventilador de torre
+- climatizador Ventisol, Midea, Wap
+- melhor ventilador Mondial / Ventisol; ventilador industrial

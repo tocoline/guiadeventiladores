@@ -40,9 +40,21 @@ const lua = (x, y) => `<g transform="translate(${x} ${y})"><path d="M30 -80 A90 
 const gelo = (x, y) => `<g transform="translate(${x} ${y})">${[[0, 0], [60, 20], [25, -55]].map(([a, b]) => `<rect x="${a - 32}" y="${b - 32}" width="64" height="64" rx="12" fill="#BFE9FF" opacity=".85" stroke="#fff" stroke-width="4"/>`).join('')}</g>`;
 const som = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="#FACC15" stroke-width="14" stroke-linecap="round"><path d="M-40 -50 q30 50 0 100"/><path d="M0 -80 q50 80 0 160"/><path d="M40 -110 q70 110 0 220"/></g>`;
 const setas = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke="#FACC15" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M-90 0 H90 M-60 -30 L-90 0 L-60 30 M60 -30 L90 0 L60 30"/></g>`;
+const gota = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -110 C 40 -50 70 -10 70 30 A70 70 0 0 1 -70 30 C -70 -10 -40 -50 0 -110 Z" fill="#38BDF8" stroke="#E0F2FE" stroke-width="6"/><path d="M-30 20 q0 30 25 40" stroke="#E0F2FE" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+const termometro = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-26" y="-130" width="52" height="190" rx="26" fill="#F0FBF9"/><circle cy="80" r="48" fill="#EF4444"/><rect x="-12" y="-80" width="24" height="150" rx="12" fill="#EF4444"/></g>`;
+const sol = (x, y) => `<g transform="translate(${x} ${y})"><circle r="60" fill="#FACC15"/>${Array.from({ length: 8 }, (_, i) => `<rect x="-8" y="-110" width="16" height="34" rx="8" fill="#FACC15" transform="rotate(${i * 45})"/>`).join('')}</g>`;
 
 function arte(slug, cat) {
   const s = slug;
+  if (s === 'quanto-gasta-um-climatizador') return climatizador(1080) + raio(1420, 260);
+  if (s === 'climatizador-faz-mal') return climatizador(1080) + gota(1420, 300, 0.9);
+  if (s === 'ventilador-de-teto-inverter-vale-a-pena') return teto(1150, 300, 0.95) + raio(1420, 600, 0.8);
+  if (s === 'como-limpar-ventilador-de-teto') return teto(1150, 300, 0.95) + esponja(1230, 690);
+  if (s === 'ventilador-127-ou-220') return mesa(1060) + `<g transform="translate(1400 330)"><rect x="-90" y="-90" width="180" height="180" rx="30" fill="#F0FBF9"/><circle cx="-30" cy="0" r="16" fill="#0A2B2E"/><circle cx="30" cy="0" r="16" fill="#0A2B2E"/><circle cx="0" cy="40" r="14" fill="#0A2B2E"/></g>` + raio(1400, 610, 0.6);
+  if (s === 'como-lubrificar-ventilador') return coluna(1080) + gota(1420, 300, 0.9);
+  if (s === 'ventilador-esquentando-o-motor') return coluna(1080) + termometro(1420, 280);
+  if (s === 'ventilador-ou-umidificador') return coluna(1000, 0.9, 170) + gota(1360, 560, 1.1);
+  if (s === 'como-refrescar-a-casa-no-calor') return coluna(1080) + sol(1420, 220) + lua(1430, 600);
   if (s.includes('climatizador')) return s.includes('ventilador-ou') ? coluna(980, 0.9, 170) + climatizador(1340) : climatizador(1130) + ventos(940, 450) + (cat === 'comparativos' ? trofeu(1430, 220) : '');
   if (s.includes('ar-condicionado')) return coluna(1000, 0.9, 170) + `<g transform="translate(1180 140)"><rect width="340" height="110" rx="24" fill="url(#corpo)"/><rect x="30" y="80" width="280" height="10" rx="5" fill="#94A3B8"/></g>` + raio(1380, 470, 0.8);
   if (s.includes('teto')) return teto(1150, 300, 0.95) + (s.includes('coluna') ? coluna(1420, 0.6, 110) : '') + (cat === 'comparativos' ? trofeu(1460, 560) : '');

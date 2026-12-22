@@ -1,0 +1,118 @@
+---
+title: "Quanto gasta um climatizador de ar? Por hora, por noite e por mês"
+seoTitle: "Quanto gasta um climatizador de ar por hora e por mês"
+description: "Quanto gasta um climatizador ligado 8 ou 12 horas por dia? Conta em kWh e em reais, comparação com ventilador e ar-condicionado e o cuidado com a função quente."
+categoria: energia
+subcategoria: "Consumo"
+palavraChave: "quanto gasta um climatizador"
+palavrasSecundarias: ["quanto gasta um climatizador por mês", "climatizador gasta muita energia", "climatizador gasta mais que ventilador", "quanto gasta um climatizador ligado a noite toda", "climatizador ou ar condicionado gasta mais"]
+tags: ["climatizador", "energia", "consumo", "conta de luz"]
+imagem: "/img/capas/quanto-gasta-um-climatizador.webp"
+imagemAlt: "Ilustração de um climatizador de ar com um raio ao lado"
+tipo: guia
+popular: 85
+destaque: false
+respostaCurta: "Pouco. Na nossa referência de 100 W, um climatizador ligado 8 horas por dia gasta cerca de 24 kWh por mês, uns R$ 21,60 com tarifa de R$ 0,90/kWh. É parecido com um ventilador de coluna de 40 cm e bem menos que um ar-condicionado. A exceção é a função quente dos modelos quente e frio, que usa resistência e consome muito mais."
+publicado: 2026-12-22
+atualizado: 2026-12-22
+resumo:
+  - "<strong>Referência:</strong> 100 W (modelos vão de 60 a 210 W na ficha)."
+  - "<strong>8 h por dia:</strong> cerca de 24 kWh por mês."
+  - "<strong>Comparação:</strong> próximo de um ventilador de 40 cm."
+  - "<strong>Atenção:</strong> função quente gasta bem mais."
+faq:
+  - q: "Climatizador gasta muita energia?"
+    a: "No modo frio, não. Ele é basicamente um ventilador com uma pequena bomba de água, e os modelos domésticos informam de 60 a 210 W na ficha. O consumo é parecido com o de um ventilador e muito menor que o de um ar-condicionado."
+  - q: "Climatizador gasta mais que ventilador?"
+    a: "Depende do modelo. Um climatizador pequeno de 60 a 80 W pode gastar menos que um ventilador de coluna de 40 cm (referência de 140 W). Os grandes, de 130 a 210 W, gastam um pouco mais. A diferença é de poucos reais por mês."
+  - q: "E o climatizador quente e frio?"
+    a: "No modo frio ele gasta como os outros. No modo quente, liga uma resistência de aquecimento, que consome muitas vezes mais. Confira no anúncio ou na etiqueta a potência do modo aquecimento antes de usar por horas."
+  - q: "Quanto gasta um climatizador ligado a noite toda?"
+    a: "Com a referência de 100 W por 8 horas: 0,8 kWh por noite, cerca de R$ 0,72 com tarifa de R$ 0,90/kWh. Em 30 noites, uns 24 kWh."
+  - q: "O gelo no climatizador aumenta o consumo?"
+    a: "Não aumenta o consumo do climatizador. O gelo esfria um pouco mais a água por alguns minutos. Se você faz o gelo no freezer, a energia gasta é a da geladeira."
+relacionados:
+  - climatizador-vale-a-pena
+  - ventilador-ou-climatizador
+  - melhor-climatizador-de-ar
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, fmtW, TARIFA_EXEMPLO } from '../../data/consumo';
+export const cli = CONSUMO.find((c) => c.slug === 'climatizador');
+export const comparar = ['mini', 'torre', 'climatizador', 'coluna-40', 'ar-9000'].map((s) => CONSUMO.find((c) => c.slug === s));
+export const horas = [4, 8, 12, 24];
+
+Climatizador evaporativo é, na prática, um ventilador que sopra o ar através de um painel molhado. O motor do ventilador e a pequena bomba de água são as únicas coisas que consomem energia, por isso a conta de luz quase não sente. Veja os números.
+
+## A fórmula
+
+Consumo (kWh) = potência (W) × horas de uso ÷ 1.000. Multiplique pelo valor do kWh da sua conta para ter o custo em reais. Usamos a tarifa de exemplo de R$ {TARIFA_EXEMPLO.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/kWh, mas ela varia por distribuidora e bandeira tarifária.
+
+A potência dos climatizadores domésticos varia de {fmtW(cli.watts)} nas fichas. Nos exemplos usamos **{cli.ref} W** como referência.
+
+## Quanto gasta por mês ({cli.ref} W)
+
+<div class="tabela-wrap"><table>
+<thead><tr><th>Uso por dia</th><th>Por dia</th><th>Por mês (30 dias)</th><th>Custo por mês</th></tr></thead>
+<tbody>
+{horas.map((h) => (
+  <tr>
+    <td>{h} h</td>
+    <td>{fmtKwh((cli.ref * h) / 1000)}</td>
+    <td>{fmtKwh(kwhMes(cli.ref, h))}</td>
+    <td><strong>{fmtReais(kwhMes(cli.ref, h) * TARIFA_EXEMPLO)}</strong></td>
+  </tr>
+))}
+</tbody>
+</table></div>
+
+## Comparação com ventilador e ar-condicionado (8 h por dia)
+
+<div class="tabela-wrap"><table>
+<thead><tr><th>Aparelho</th><th>Potência de referência</th><th>Por mês</th><th>Custo por mês</th></tr></thead>
+<tbody>
+{comparar.map((c) => (
+  <tr>
+    <td>{c.nome}</td>
+    <td>{c.ref} W</td>
+    <td>{fmtKwh(kwhMes(c.ref, 8))}</td>
+    <td>{fmtReais(kwhMes(c.ref, 8) * TARIFA_EXEMPLO)}</td>
+  </tr>
+))}
+</tbody>
+</table></div>
+
+O consumo do ar-condicionado varia muito com o modelo, a temperatura escolhida e o isolamento do cômodo. Comparação completa em [ventilador ou ar-condicionado: qual gasta mais](/energia/ventilador-ou-ar-condicionado-qual-gasta-mais/).
+
+## Por modelo: o que dizem as fichas
+
+| Modelo (levantamento 22/12/2026) | Potência na ficha | Reservatório | 8 h/dia por mês |
+|---|---|---|---|
+| Midea AKAF1 | 60 W | 4,5 L | 14,4 kWh |
+| Britânia BCL08A | 80 W | 8 L | 19,2 kWh |
+| Oster OCLI100 | 80 W | 5,3 L | 19,2 kWh |
+| Ventisol CLIN16L | 130 W | 16 L | 31,2 kWh |
+| Midea 76 L | 210 W | 76 L | 50,4 kWh |
+
+Potências conforme a ficha dos anúncios no Mercado Livre. Os grandes, com reservatório maior, empurram mais ar e servem para áreas maiores; por isso consomem mais.
+
+<Callout tipo="atencao" titulo="Quente e frio: outra conta">
+  <p>Climatizadores quente e frio, como o Philco PCL10QF, usam uma resistência no modo aquecimento. Nesse modo o consumo fica bem acima dos números desta página. A ficha desse modelo no levantamento não informava a potência: confira na etiqueta ou no manual antes de deixar no modo quente por horas.</p>
+</Callout>
+
+## Como gastar menos (e refrescar mais)
+
+- **Use em ambiente ventilado:** o climatizador funciona melhor com uma janela entreaberta. Em cômodo fechado e úmido, ele refresca pouco e você tende a deixar mais tempo ligado.
+- **Prefira a velocidade média:** o consumo cai e o painel fica úmido por mais tempo.
+- **Desligue a bomba quando o ar estiver úmido:** em dias abafados, use só como ventilador.
+- **Timer:** vários modelos com controle remoto têm desligamento programado.
+- **Limpeza:** painel com limo reduz o resfriamento. Veja [climatizador faz mal à saúde?](/saude/climatizador-faz-mal/) para a limpeza do reservatório.
+
+## Mais vendidos e consumo
+
+<ProdutoRanking posicao={1} id="v38" selo="Mais avaliado" resumo="Ventisol CLIN16L: 130 W na ficha e reservatório de 16 L, com mais de 33 mil avaliações." pros={["Reservatório grande", "Muitas avaliações"]} contras={["Sem controle remoto, segundo a ficha"]} paraQuem="Salas e quartos grandes." />
+
+<ProdutoRanking posicao={2} id="v39" selo="Menor consumo" resumo="Midea AKAF1: 60 W na ficha, controle remoto e reservatório de 4,5 L." pros={["60 W na ficha", "Controle remoto", "Nota 4,8"]} contras={["Reservatório pequeno"]} paraQuem="Quarto ou escritório, uso pessoal." />
+
+Ranking completo em [melhor climatizador de ar](/comparativos/melhor-climatizador-de-ar/). Ainda em dúvida se precisa de um? Veja [climatizador vale a pena?](/climatizadores/climatizador-vale-a-pena/).
