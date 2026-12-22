@@ -1,15 +1,15 @@
 """Monta src/data/produtos.json a partir do levantamento bruto do Mercado Livre e dos links de afiliado (mesma ordem).
-Formato do bruto: id~tipo~marca~modelo~diametro~potencia~pas~velocidades~controle~eficiencia~oscilacao~agua~nota~avaliacoes~preco~img~titulo[~industrial~largura]"""
+Formato do bruto: id~tipo~marca~modelo~diametro~potencia~pas~velocidades~controle~eficiencia~oscilacao~agua~nota~avaliacoes~preco~img~titulo[~industrial~largura~luz~retratil~cat]"""
 import json, re
-raw=[l.rstrip('\n').split('~') for f in ('raw-ml-2026-12-22.txt','raw-ml-lote3.txt') for l in open(f,encoding='utf8') if l.strip()]
-links=[l.strip() for f in ('links1.txt','links2.txt','links3.txt') for l in open(f) if l.strip()]
+raw=[l.rstrip('\n').split('~') for f in ('raw-ml-2026-12-22.txt','raw-ml-lote3.txt','raw-ml-lote4.txt') for l in open(f,encoding='utf8') if l.strip()]
+links=[l.strip() for f in ('links1.txt','links2.txt','links3.txt','links4.txt') for l in open(f) if l.strip()]
 assert len(raw)==len(links),(len(raw),len(links))
 def num(s):
     m=re.search(r'[\d\.,]+',s or ''); return float(m.group().replace('.','').replace(',','.')) if m and m.group().strip('.,') else None
 out=[]
 for i,(r,link) in enumerate(zip(raw,links)):
     mlb,tipo,marca,modelo,diam,pot,pas,vel,ctrl,efic,osc,agua,nota,aval,preco,img,tit=r[:17]
-    ind,larg=(r[17:19]+['',''])[:2]
+    ind,larg,luz,ret,catx=(r[17:22]+['']*5)[:5]
     p={'id':f'v{i}','cat':tipo,'titulo':tit,'marca':marca,'img':'https://http2.mlstatic.com/D_NQ_NP_'+img,
        'link':link if link.startswith('https') else '','url':'https://www.mercadolivre.com.br/p/'+mlb,
        'nota':float(nota) if nota else None,'avaliacoes':int(aval) if aval else None,
@@ -21,7 +21,11 @@ for i,(r,link) in enumerate(zip(raw,links)):
         p['industrial']=True
         p['cat']={'parede':'industrial-parede','coluna':'industrial-coluna','mesa':'industrial-chao','climatizador':'climatizador-industrial'}.get(tipo,tipo)
     if larg: p['largura']=num(larg)
+    if luz=='Sim': p['luz']=True
+    if ret=='Sim': p['retratil']=True
+    if catx: p['cat']=catx
     if p['diametro'] and p['diametro']<=2: p['diametro']=p['diametro']*100  # 1 m -> 100 cm
+    if p['diametro']: p['diametro']=round(p['diametro'],2)
     out.append(p)
 json.dump(out,open('../src/data/produtos.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
 from collections import Counter; print(Counter(p['cat'] for p in out))

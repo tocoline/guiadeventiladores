@@ -1,0 +1,37 @@
+MLB18932156~mesa~Mondial~VSP-30~30 cm~60 W~6~3~Não~C~Sim~~4.8~188228~142.90~620576-MLA99958768953_112025-O.webp~Ventilador De Mesa 30cm Super Power 60w Preto 127v 6 Pás~~~~~
+MLB28516136~mesa~Mondial~VT-30-NB~30 cm~60 W~6~3~Não~A~Sim~~4.7~8236~174.45~860969-MLA99501291808_112025-O.webp~Ventilador de Mesa 30cm Turbo, Mondial, 60W - VT-30-NB~~~~~
+MLB18141383~coluna~Mondial~VTX-50C-8P~50 cm~150 W~8~3~Não~A~Sim~~4.6~4965~409.19~987332-MLA99851551293_112025-O.webp~Ventilador Coluna 50cm Super Turbo 8 Pás, Mondial, 150W - VTX-50C-8P~~~~~
+MLB76923498~mesa~Mondial~V-30-6P~30 cm~50 W~6~3~Não~A~Sim~~4.7~2398~149.99~602313-MLA114625505602_082026-O.webp~Ventilador De Mesa Ou Parede Ultra Mondial 6 Pás 50w V-30-6p~~~~~
+MLB19518479~coluna~Mondial~VTX-40C-8P Super Turbo~40 cm~140 W~8~3~Não~~Sim~~4.8~12911~327.51~914106-MLA99926992593_112025-O.webp~Ventilador Coluna 40cm Super Turbo 8 Pás, Mondial, 140W - VTX-40C-8P~~~~~
+MLB23370534~mesa~Wap~Flow Turbo~50 cm~180 W~8~3~Não~A~Sim~~4.8~66654~198.90~849279-MLA114543888838_082026-O.webp~Ventilador de Mesa e Parede Wap Flow Turbo 50 cm 180W com 3 Velocidades~~~~~
+MLB77867409~coluna~Wap~Flow Turbo Coluna~50 cm~180 W~8~3~Não~A~Sim~~4.8~23735~314.37~844943-MLA115107303476_082026-O.webp~Ventilador Coluna Silencioso 180W 50 cm WAP FLOW TURBO~~~~~
+MLB6080711~teto~Ventisol~Fênix E-27~96 cm~130 W~3~3~Não~A~~~4.6~49981~219~955140-MLA96134764725_102025-O.webp~Ventilador De Teto Ventisol Fênix E-27 Branco 130w Com 3 Pás De Plástico, 960 mm De Diâmetro~~~Sim~~
+MLB73112805~teto~Ventisol~Legacy Inverter~1 m~30 W~3~6~Sim~A~~~4.6~4987~299~741727-MLA111928201698_062026-O.webp~Ventilador De Teto Ventisol Legacy Led Inverter Com Controle 1 M 60 Hz Preto Tabaco Mdf 3~~~~~
+MLB15296102~teto~Ventisol~Wind Light~96 cm~130 W~3~3~Não~A~~~4.5~2242~179~816374-MLA40338554864_012020-O.webp~Ventilador Wind Light Ventisol Preto Mogno Mdf~~~Sim~~
+MLB30139954~teto~Ventisol~Flow~1,1 m~30 W~3~6~Sim~A~~~4.7~1288~389.90~743860-MLA95522947854_102025-O.webp~Ventilador de teto Ventisol Flow com 3 pás de Plástico branco estrutura branco, 1.1m de diâmetro~~~Sim~~
+MLB22780612~teto~Tron~Marbella~96 cm~130 W~3~3~Não~A~~~4.8~1221~199~860316-MLA117154106047_092026-O.webp~Ventilador Teto Tron Marbella 3 Pas MDF Branco Parede~~~Sim~~
+MLB19646649~teto~Tron~Búzios Max~1 m~130 W~3~3~Não~A~~~4.7~1107~318.40~968244-MLA80229397485_102024-O.webp~Ventilador de Teto Tron Búzios Max LED 3 Pás Silencioso Branco~~~Sim~~
+MLB71607825~teto~Loren Sid~Lyon~98 cm~130 W~3~3~Não~~~~4.8~497~208.04~729149-MLA111573398510_062026-O.webp~Ventilador de Teto Loren Sid Di Lorena Lyon Branco Com Luminária 130W e Controle de Parede~~~Sim~~
+MLB28116466~teto~Spirit~202~1,11 m~135 W~2~3~Não~~~~4.8~337~554.31~897554-MLA117758447304_102026-O.webp~Ventilador De Teto Spirit 202 Branco Lustre Globo 127v~~~Sim~~
+MLB64027035~teto~Ouhai~Ventilador de bocal LED~42 cm~~6~3~Sim~A~~~4.7~3587~40.99~661199-MLA103644431748_012026-O.webp~Ventilador Teto Com Lâmpada 60w Silencioso Controle Remoto 42 Cm Branco Plástico 6~~~Sim~~teto-bocal
+MLB44412180~teto~Kaprot~Luminária Ventilador LED~42 cm~30 W~6~3~Sim~A~~~4.7~1724~57.75~756722-MLA99948352887_112025-O.webp~Ventilador de Teto Kaprot Silencioso 6 Pás LED Controle Remoto Diâmetro 42cm~~~Sim~~teto-bocal
+MLB24035079~teto~Ventisol~Wind Inverter~90 cm~30 W~3~~Sim~A~~~4.8~19301~216.50~762175-MLA117034356223_092026-O.webp~Ventilador Teto Wind Ventisol controle remoto Inverter Bivolt 90 Cm Branco Plástico 3 pás~~~Sim~~
+MLB23873735~teto~Ventisol~Mistral LED Inverter~96 cm~30 W~3~6~Sim~A~~~4.8~6132~228.45~771802-MLA95697986066_102025-O.webp~Ventilador De Teto Inverter Mistral Led 3 Pás Com Controle Remoto Ventisol Branco~~~Sim~~
+MLB58459425~teto~Ventisol~Ciclo Inverter~96 cm~30 W~3~6~Sim~A~~~4.8~1107~304.90~964362-MLA100359399416_122025-O.webp~Ventilador de Teto Ventisol Ciclo Inverter Branco com Controle Remoto Bivolt~~~Sim~~
+MLB67490678~teto~Genérica~42 pol. LED~1,1 m~50 W~5~6~Sim~~~~4.7~1838~237.17~682514-MLA109160110978_042026-O.webp~Ventilador de Teto com Controle, 42" e Luz LED para Ambientes Internos~~~Sim~~
+MLB57905697~teto~Fansvento~70002~91,44 cm~49 W~3~6~Sim~A~~~4.8~1259~281.10~918041-MLA100037904061_122025-O.webp~Ventilador de Teto Moderno 36" com Luz LED e Controle Remoto, Reversível, 3cct, Dimerizável, Silencioso~~~Sim~~
+MLB62058576~teto~Nepul~Turbo~1,07 m~~3~6~Sim~A~~~4.8~1210~439~663893-MLA97611338464_112025-O.webp~Ventilador de Teto LED Silencioso Nepul Turbo com 3 Pás Retráteis e Controle Remoto Branco 42"~~~Sim~Sim~
+MLB61666409~teto~Elgin~Silence Air Pro~80 cm~~4~6~Sim~A~~~4.8~536~453.05~600582-MLA96893057052_112025-O.webp~Elgin Silence Air Pro Ventilador Retrátil 4 Pás Led Branco 80 Cm~~~Sim~Sim~
+MLB70213577~teto~Hilife~Air Blow~1,06 m~~4~6~Sim~A~~~4.7~445~497.25~637021-MLA111154054282_052026-O.webp~Ventilador De Teto Retrátil Com Luz Led Controle Air Blow Estrutura Branco~~~Sim~Sim~
+MLB53341007~teto~Tualux~Riviera~1,15 m~96 W~4~6~Sim~A~~~4.8~373~565.99~774599-MLA105689548355_012026-O.webp~Ventilador de Teto Retrátil Tualux Riviera com LED Dimerizável e Controle Remoto~~~Sim~Sim~
+MLB42336924~teto~Embuled~Flesh Wind~107 cm~36 W~4~6~Sim~~~~4.8~265~410.85~684728-MLA95706634050_102025-O.webp~Ventilador Teto Retrátil Led Flesh Wind 42'' Controle 4 Pás Transparente 6 Velocidades 36w 3 em 1 Estrutura Preto~~~Sim~Sim~
+MLB45577771~teto~Aliseu~Retrátil Pro~~~3~6~Sim~A~~~4.9~229~606.32~726157-MLA110941373638_052026-O.webp~Ventilador De Teto Aliseu Retrátil Pro Branco - Bivolt~~~Sim~Sim~
+MLB47635630~teto~Fansvento~60011~1,07 m~33 W~3~6~Sim~A~~~4.8~165~499.99~609502-MLA97769113008_112025-O.webp~Ventilador de Teto Fansvento com Luz LED Retrátil 106cm Controle Remoto Silencioso~~~Sim~Sim~
+MLB22548833~exaustor~Ventisol~EXB 100 mm~10 cm~4 W~~~~C~~~4.8~6150~81.83~795850-MLA120424457438_112026-O.webp~Exaustor De Banheiro Ventilador Ventisol 100mm Branco~~~~~exaustor-residencial
+MLB22901286~exaustor~Ventisol~EXB 150 mm~15 cm~5 W~~~~A~~~4.8~5986~113~789039-MLA95935200119_102025-O.webp~Exaustor Banheiro 150mm Ventisol~~~~~exaustor-residencial
+MLB22548825~exaustor~Sicflux~Sonora 10~10 cm~22 W~~~~A~~~4.8~2111~129.20~714164-MLA122485437350_122026-O.webp~Exaustor Banheiro Sicflux Sonora 10 Silencioso 100mm Bivolt~~~~~exaustor-residencial
+MLB55941518~exaustor~Sicflux~Mega 10~10 cm~13 W~~~~~~~4.7~1547~78.90~832311-MLA95369549532_102025-O.webp~Exaustor Sicflux Mega 10 Bivolt 100mm Parede Teto Silencioso~~~~~exaustor-residencial
+MLB23586607~exaustor~Ventokit~New Classic M80~10 cm~20 W~~~~~~~4.8~585~179.52~665106-MLA92578072918_092025-O.webp~Exaustor Ventokit New Classic M80 100mm Branco Silencioso Bivolt 20W~~~~~exaustor-residencial
+MLB23487441~exaustor~Ventokit~New Classic M150~~20 W~~~~~~~4.9~528~203.28~986065-MLA115939655285_082026-O.webp~Exaustor Para Banheiro Ventokit M 150 New Classic C/ Reg~~~~~exaustor-residencial
+MLB23527210~exaustor~Tramontina~Silencioso 100 mm~10 cm~15 W~~~~~~~4.6~102~124~970755-MLU72631949332_112023-O.webp~Exaustor De Banheiro Ventilador Tramontina 100mm Silencioso~~~~~exaustor-residencial
+MLB32042968~exaustor~ITC~Cozinha 25 cm~25 cm~55 W~~~~A~~~4.7~457~184.29~811512-MLA99985255769_112025-O.webp~ITC Exaustor para Cozinha com Motor Blindado 55W 570m³/h 25cm~~~~~exaustor-residencial

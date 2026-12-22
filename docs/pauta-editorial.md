@@ -21,7 +21,13 @@ Links entre guias: só contextuais, dentro do texto, quando ajudam o leitor (nad
 Levantamento de 48 produtos (v47–v94): ventiladores industriais de parede, de pé e de chão, climatizadores industriais e de parede com água, cortinas de ar e exaustores. Produtos industriais ficam em `cat` própria (industrial-parede, industrial-coluna, industrial-chao, climatizador-industrial, cortina, exaustor) e com `industrial: true`, para não alterar as vitrines e rankings residenciais.
 Artigos: melhor-ventilador-industrial, melhor-ventilador-industrial-de-parede, melhor-ventilador-industrial-de-coluna, ventilador-para-galpao, ventilador-para-comercio, melhor-climatizador-industrial, ventilador-industrial-com-agua, cortina-de-ar-para-que-serve, melhor-exaustor-industrial; energia: ventilador-industrial-gasta-muita-energia.
 
+## Lote 4 (22/12/2026)
+Levantamento de 37 produtos (v95–v131): Mondial Super Power 30 cm (188 mil avaliações) e Wap Flow Turbo (66 mil), que faltavam; teto com luminária, inverter com controle, retráteis e de bocal E-27 (cat teto-bocal); exaustores de banheiro (cat exaustor-residencial).
+Artigos: melhor-ventilador-mondial, melhor-ventilador-ventisol, ventilador-wap-flow-turbo-e-bom, ventilador-de-teto-com-luminaria, ventilador-de-teto-retratil-vale-a-pena, ventilador-de-teto-com-controle-remoto, como-instalar-ventilador-de-teto, como-montar-ventilador, melhor-ventilador-para-quarto, exaustor-para-banheiro.
+Rankings atualizados com os novos líderes: melhor-ventilador-de-mesa, melhor-ventilador-2027, melhor-ventilador-custo-beneficio, melhor-ventilador-de-coluna, melhor-ventilador-de-teto, ventilador-de-teto-inverter-vale-a-pena, ventilador-arno-ou-mondial e caixas de produto que diziam "mais avaliado".
+
 ## Próximos temas (autocomplete)
+- quarto: ventilador para quarto sem janela; ventilador bom e barato; ventilador bom e potente; exaustor para churrasqueira e para fogão
 - industrial: ventilador industrial de teto (HVLS); ventilador industrial tufão; exaustor para cozinha residencial; cortina de ar quente e frio; climatizador industrial para 300 m²
 - ventilador de teto com luminária; ventilador de teto retrátil
 - como limpar ventilador de torre

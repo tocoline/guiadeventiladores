@@ -47,6 +47,9 @@ const exaustor = (x, y, r = 170) => `<g transform="translate(${x} ${y})"><rect x
 const porta = (x) => `<g transform="translate(${x} 0)"><rect x="-190" y="300" width="380" height="508" fill="#0E3B38" stroke="#D8E6E4" stroke-width="14"/><rect x="-215" y="230" width="430" height="60" rx="16" fill="url(#corpo)"/><g stroke="#BFF5EC" stroke-width="10" stroke-linecap="round" opacity=".8">${[-150, -75, 0, 75, 150].map((d) => `<path d="M${d} 310 v380 M${d - 18} 670 l18 22 l18 -22" fill="none"/>`).join('')}</g></g>`;
 const galpao = (x) => `<g transform="translate(${x} 0)"><path d="M-330 420 L0 230 L330 420 V808 H-330 Z" fill="#0E3B38" stroke="#D8E6E4" stroke-width="12" stroke-linejoin="round"/><rect x="-90" y="600" width="180" height="208" fill="#123532" stroke="#D8E6E4" stroke-width="8"/></g>`;
 const loja = (x) => `<g transform="translate(${x} 0)"><rect x="-300" y="300" width="600" height="508" fill="#0E3B38" stroke="#D8E6E4" stroke-width="12"/><path d="M-320 300 h640 l-40 -80 h-560 Z" fill="#FDBA74"/>${[-240, -120, 0, 120, 240].map((d) => `<path d="M${d - 60} 300 q60 50 120 0" fill="#FB923C"/>`).join('')}<rect x="-80" y="560" width="160" height="248" fill="#123532" stroke="#D8E6E4" stroke-width="8"/></g>`;
+const controle = (x, y) => `<g transform="translate(${x} ${y}) rotate(-12)"><rect x="-55" y="-120" width="110" height="240" rx="28" fill="#F0FBF9"/><circle cy="-70" r="18" fill="#EF4444"/>${[-15, 30, 75].map((d) => `<rect x="-30" y="${d}" width="22" height="22" rx="6" fill="#0E8C83"/><rect x="8" y="${d}" width="22" height="22" rx="6" fill="#0E8C83"/>`).join('')}</g>`;
+const escada = (x) => `<g transform="translate(${x} 0)" stroke="#D8E6E4" stroke-width="14" stroke-linecap="round"><path d="M-90 808 L-20 420 M90 808 L20 420"/>${[0, 1, 2, 3].map((i) => `<path d="M${-80 + i * 17} ${750 - i * 95} H${80 - i * 17}"/>`).join('')}</g>`;
+const luzTeto = (x, y) => `<ellipse cx="${x}" cy="${y + 160}" rx="260" ry="70" fill="#FDE68A" opacity=".18"/>`;
 
 function arte(slug, cat) {
   const s = slug;
@@ -60,6 +63,16 @@ function arte(slug, cat) {
   if (s === 'cortina-de-ar-para-que-serve') return porta(1140);
   if (s === 'melhor-exaustor-industrial') return exaustor(1100, 430) + setas(1100, 160) + trofeu(1460, 640);
   if (s === 'ventilador-para-comercio') return loja(1130) + `<g transform="translate(1130 460)">${cabeca(80)}</g>`;
+  if (s === 'melhor-ventilador-mondial') return mesa(980, 520, 120) + coluna(1300, 1, 190) + trofeu(1470, 600);
+  if (s === 'melhor-ventilador-ventisol') return teto(1100, 260, 0.85) + parede(1420, 420, 130) + trofeu(1000, 640);
+  if (s === 'ventilador-wap-flow-turbo-e-bom') return mesa(1150, 420, 220) + ventos(900, 340);
+  if (s === 'ventilador-de-teto-com-luminaria') return luzTeto(1150, 300) + teto(1150, 300, 0.95);
+  if (s === 'ventilador-de-teto-retratil-vale-a-pena') return luzTeto(1150, 300) + `<g transform="translate(1150 300)"><rect x="-10" y="-260" width="20" height="200" fill="url(#corpo)"/><ellipse cx="0" cy="-30" rx="150" ry="50" fill="#D8E6E4"/><ellipse cx="0" cy="0" rx="170" ry="40" fill="#FDE68A"/><g fill="#BFE9FF" opacity=".6"><path d="M-160 0 l-200 30 l10 20 l200 -30 Z"/><path d="M160 0 l200 30 l-10 20 l-200 -30 Z"/></g></g>` + setas(1150, 560);
+  if (s === 'ventilador-de-teto-com-controle-remoto') return teto(1080, 300, 0.85) + controle(1420, 600);
+  if (s === 'como-instalar-ventilador-de-teto') return teto(1150, 280, 0.85) + escada(1150);
+  if (s === 'como-montar-ventilador') return coluna(1080) + setas(1080, 120) + `<g transform="translate(1420 300)">${helice(0.6)}<circle r="26" fill="#E9F4F2"/></g>`;
+  if (s === 'melhor-ventilador-para-quarto') return torre(1060) + lua(1420, 230) + trofeu(1420, 620);
+  if (s === 'exaustor-para-banheiro') return exaustor(1100, 400, 150) + gota(1440, 300, 0.7) + gota(1380, 620, 0.5);
   if (s === 'quanto-gasta-um-climatizador') return climatizador(1080) + raio(1420, 260);
   if (s === 'climatizador-faz-mal') return climatizador(1080) + gota(1420, 300, 0.9);
   if (s === 'ventilador-de-teto-inverter-vale-a-pena') return teto(1150, 300, 0.95) + raio(1420, 600, 0.8);

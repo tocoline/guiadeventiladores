@@ -197,6 +197,21 @@ export const VITRINES: Vitrine[] = [
     ],
     artigos: ['/industrial-e-comercial/melhor-exaustor-industrial/'],
   },
+  {
+    slug: 'exaustor-de-banheiro',
+    nome: 'Exaustor de banheiro',
+    titulo: 'Exaustores de banheiro e residenciais',
+    icone: '🚿',
+    cats: ['exaustor-residencial'],
+    meta: 'Exaustores de banheiro de 100 e 150 mm mais vendidos no Mercado Livre: Ventisol, Sicflux, Ventokit e Tramontina, com preço, nota e avaliações.',
+    intro: 'O exaustor de banheiro tira o vapor e o cheiro e ajuda a evitar mofo, principalmente em banheiros sem janela.',
+    dicas: [
+      '100 mm atende a maioria dos banheiros; 150 mm para banheiros maiores ou com duto longo.',
+      'Modelos silenciosos informam o ruído em decibéis (dB) na ficha.',
+      'Com duto, confira se o exaustor tem pressão suficiente para o comprimento.',
+    ],
+    artigos: ['/dicas/exaustor-para-banheiro/'],
+  },
 ];
 
 // Quais vitrines aparecem em cada categoria de artigo (a primeira é a principal).

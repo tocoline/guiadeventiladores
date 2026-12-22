@@ -28,6 +28,8 @@ export type ProdutoML = {
   eficiencia?: string | null; // selo Inmetro (A, B...)
   industrial?: boolean; // linha industrial/comercial (galpão, comércio, academia)
   largura?: number | null; // cm (cortina de ar)
+  luz?: boolean; // ventilador de teto com luminária ou LED
+  retratil?: boolean; // pás retráteis
 };
 
 // Só entram produtos que já têm link de afiliado.
@@ -78,7 +80,7 @@ export const fmtData = (iso?: string) => (iso ? new Date(iso + 'T12:00:00Z').toL
 export const NOMES_TIPO: Record<string, string> = { coluna: 'Coluna', mesa: 'Mesa', parede: 'Parede', teto: 'Teto', torre: 'Torre', circulador: 'Circulador', climatizador: 'Climatizador', mini: 'Mini / portátil', cortina: 'Cortina de ar', exaustor: 'Exaustor' };
 export const nomeTipo = (t?: string) => NOMES_TIPO[t ?? ''] ?? '';
 /** Recursos de destaque, para chips e tabelas. */
-export const recursos = (p: ProdutoML) => [p.industrial && p.tipo !== 'cortina' && p.tipo !== 'exaustor' ? 'Industrial' : '', p.controle ? 'Controle remoto' : '', p.oscilacao && p.tipo !== 'teto' ? 'Oscila' : '', p.agua ? `Reservatório ${fmtNum(p.agua)} L` : ''].filter(Boolean);
+export const recursos = (p: ProdutoML) => [p.industrial && p.tipo !== 'cortina' && p.tipo !== 'exaustor' ? 'Industrial' : '', p.controle ? 'Controle remoto' : '', p.oscilacao && p.tipo !== 'teto' ? 'Oscila' : '', p.agua ? `Reservatório ${fmtNum(p.agua)} L` : '', p.luz ? 'Luminária' : '', p.retratil ? 'Pás retráteis' : ''].filter(Boolean);
 /** Tamanho em texto: diâmetro (cm) ou reservatório. */
 export const tamanho = (p: ProdutoML) => (p.largura ? `${fmtNum(p.largura)} cm (largura)` : p.diametro ? `${fmtNum(p.diametro)} cm` : p.agua ? `${fmtNum(p.agua)} L` : '—');
 
@@ -92,6 +94,7 @@ export function nomeCurto(p: ProdutoML): string {
 // Escolhe a vitrine mais relacionada a um texto (nome de produto, palavra-chave ou tags do artigo).
 const REGRAS: [RegExp, string][] = [
   [/cortina de ar/i, 'cortina-de-ar'],
+  [/exaustor (de|para) banheiro|exaustor residencial|banheiro/i, 'exaustor-de-banheiro'],
   [/exaustor/i, 'exaustor'],
   [/climatizador industrial|climatizador para galp|climatizador para com/i, 'climatizador-industrial'],
   [/climatizador|umidific|evapora/i, 'climatizador'],
