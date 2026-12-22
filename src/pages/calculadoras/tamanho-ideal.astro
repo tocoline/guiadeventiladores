@@ -61,6 +61,6 @@ const faq = [
     </tbody>
   </table>
   <h2>Os ventiladores de coluna mais vendidos</h2>
-  <TabelaComparativa filtro={(p) => p.tipo === 'coluna'} limite={6} />
+  <TabelaComparativa filtro={(p) => p.tipo === 'coluna' && !p.industrial} limite={6} />
   <p>Guia completo: <a href="/dicas/tamanho-ideal-de-ventilador/">tamanho ideal de ventilador</a>.</p>
 </Calc>

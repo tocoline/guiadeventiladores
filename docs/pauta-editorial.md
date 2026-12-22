@@ -17,7 +17,12 @@ Problemas: como-lubrificar-ventilador, ventilador-fraco-girando-devagar, ventila
 Energia: quanto-gasta-um-climatizador. Saúde: climatizador-faz-mal. Marcas: melhor-ventilador-arno.
 Links entre guias: só contextuais, dentro do texto, quando ajudam o leitor (nada de links fixos no rodapé).
 
+## Lote 3 (22/12/2026) — Industrial e comercial (categoria nova)
+Levantamento de 48 produtos (v47–v94): ventiladores industriais de parede, de pé e de chão, climatizadores industriais e de parede com água, cortinas de ar e exaustores. Produtos industriais ficam em `cat` própria (industrial-parede, industrial-coluna, industrial-chao, climatizador-industrial, cortina, exaustor) e com `industrial: true`, para não alterar as vitrines e rankings residenciais.
+Artigos: melhor-ventilador-industrial, melhor-ventilador-industrial-de-parede, melhor-ventilador-industrial-de-coluna, ventilador-para-galpao, ventilador-para-comercio, melhor-climatizador-industrial, ventilador-industrial-com-agua, cortina-de-ar-para-que-serve, melhor-exaustor-industrial; energia: ventilador-industrial-gasta-muita-energia.
+
 ## Próximos temas (autocomplete)
+- industrial: ventilador industrial de teto (HVLS); ventilador industrial tufão; exaustor para cozinha residencial; cortina de ar quente e frio; climatizador industrial para 300 m²
 - ventilador de teto com luminária; ventilador de teto retrátil
 - como limpar ventilador de torre
 - climatizador Ventisol, Midea, Wap

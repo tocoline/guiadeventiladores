@@ -20,8 +20,8 @@ const ultimos = [...artigos].sort((a, b) => b.data.publicado.getTime() - a.data.
 // Melhor de cada tipo: o mais popular (avaliações x nota).
 const melhor = (f: (p: (typeof VENTILADORES)[number]) => boolean) => [...VENTILADORES].filter(f).sort(porPopularidade)[0];
 const picks = [
-  { k: 'Coluna', p: melhor((p) => p.tipo === 'coluna'), href: '/comparar/?tipo=coluna' },
-  { k: 'Mesa', p: melhor((p) => p.tipo === 'mesa'), href: '/comparar/?tipo=mesa' },
+  { k: 'Coluna', p: melhor((p) => p.tipo === 'coluna' && !p.industrial), href: '/comparar/?tipo=coluna' },
+  { k: 'Mesa', p: melhor((p) => p.tipo === 'mesa' && !p.industrial), href: '/comparar/?tipo=mesa' },
   { k: 'Teto', p: melhor((p) => p.tipo === 'teto'), href: '/comparar/?tipo=teto' },
   { k: 'Torre (silencioso)', p: melhor((p) => p.tipo === 'torre'), href: '/comparar/?tipo=torre' },
 ].filter((x) => x.p);

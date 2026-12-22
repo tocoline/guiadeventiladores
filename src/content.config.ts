@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const categorias = ['comparativos', 'marcas-e-modelos', 'tipos-de-ventilador', 'climatizadores', 'energia', 'limpeza', 'problemas', 'saude', 'dicas'] as const;
+const categorias = ['comparativos', 'marcas-e-modelos', 'tipos-de-ventilador', 'climatizadores', 'energia', 'limpeza', 'problemas', 'saude', 'industrial-e-comercial', 'dicas'] as const;
 
 const artigos = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/artigos' }),

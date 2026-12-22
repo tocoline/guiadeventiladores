@@ -1,0 +1,128 @@
+---
+title: "Ventilador industrial gasta muita energia? Conta por hora, por dia e por mês"
+seoTitle: "Ventilador industrial gasta muita energia? Veja a conta"
+description: "Quanto gasta um ventilador industrial de 50 cm a 1 metro? Conta em kWh e em reais por mês, comparação com ar-condicionado e como economizar no comércio."
+categoria: energia
+subcategoria: "Consumo"
+palavraChave: "ventilador industrial gasta muita energia"
+palavrasSecundarias: ["quanto gasta um ventilador industrial", "ventilador industrial consumo", "quanto gasta um ventilador industrial por mês", "ventilador de parede 60cm gasta quanto", "ventilador industrial ou ar condicionado"]
+tags: ["energia", "industrial", "consumo", "comércio", "conta de luz"]
+imagem: "/img/capas/ventilador-industrial-gasta-muita-energia.webp"
+imagemAlt: "Ilustração de um ventilador industrial com um raio ao lado"
+tipo: guia
+popular: 85
+destaque: false
+respostaCurta: "Gasta mais que um ventilador comum, mas bem menos que um ar-condicionado. Os industriais de 50 a 70 cm do levantamento informam de 135 a 270 W; na nossa referência de 200 W, ligado 8 horas por dia por 30 dias, são 48 kWh por mês, cerca de R$ 43 com tarifa de R$ 0,90/kWh. O de 1 m (367 W na ficha) gasta quase o dobro."
+publicado: 2026-12-22
+atualizado: 2026-12-22
+resumo:
+  - "<strong>Referência:</strong> 200 W (fichas de 135 a 270 W)."
+  - "<strong>8 h por dia:</strong> cerca de 48 kWh e R$ 43 por mês."
+  - "<strong>1 metro:</strong> 367 W na ficha, quase o dobro."
+  - "<strong>Ar-condicionado:</strong> gasta várias vezes mais."
+faq:
+  - q: "Quanto gasta um ventilador industrial por hora?"
+    a: "Um ventilador de 200 W gasta 0,2 kWh por hora na velocidade máxima, cerca de R$ 0,18 com tarifa de R$ 0,90/kWh. Em velocidades menores, gasta menos."
+  - q: "Ventilador de parede de 60 cm gasta quanto?"
+    a: "Os de 60 cm do levantamento informam de 147 a 200 W na ficha. Com 200 W por 8 horas, são 1,6 kWh por dia; em 30 dias, 48 kWh."
+  - q: "Ventilador industrial gasta mais que ar-condicionado?"
+    a: "Não. Um ar-condicionado split de 12.000 BTU inverter tem referência de 950 W no nosso quadro, quase cinco vezes um ventilador industrial de 200 W. Mas o ar-condicionado resfria o ar de um ambiente fechado, e o ventilador só movimenta o ar."
+  - q: "Velocidade mínima economiza?"
+    a: "Sim. A potência da ficha é a máxima; nas velocidades menores o motor consome menos. Quanto exatamente, depende do modelo."
+  - q: "Ventilador industrial consome mais na partida?"
+    a: "Motores elétricos puxam mais corrente por alguns instantes ao ligar, mas isso pesa muito pouco na conta. O que importa é a potência e as horas de uso."
+relacionados:
+  - quanto-gasta-um-ventilador
+  - melhor-ventilador-industrial
+  - ventilador-para-galpao
+---
+import Callout from '../../components/Callout.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, fmtW, TARIFA_EXEMPLO } from '../../data/consumo';
+export const ind = CONSUMO.find((c) => c.slug === 'industrial');
+export const horas = [4, 8, 10, 12];
+export const comparar = ['coluna-40', 'parede-60', 'industrial', 'exaustor', 'climatizador-industrial', 'cortina', 'ar-12000'].map((s) => CONSUMO.find((c) => c.slug === s));
+export const modelos = [['Ventisol Monta Fácil 50 cm (parede)', 135], ['Ventisol New 60 cm (de pé)', 147], ['Loren Sid Tufão 60 cm (parede)', 160], ['Goar V60C 60 cm (de pé)', 180], ['Vitalex OC60F 60 cm (de pé)', 200], ['Refriforte RF-750 76 cm (parede)', 230], ['Goar V70P 70 cm (parede)', 270], ['Goar V100NFM 1 m (parede)', 367]];
+
+Ventilador industrial tem motor maior que o de um ventilador de 40 cm, mas continua sendo um dos jeitos mais baratos de refrescar um comércio ou galpão. A conta é simples: **potência × horas de uso**. Veja os números.
+
+## A fórmula
+
+Consumo (kWh) = potência (W) × horas ÷ 1.000. Custo = kWh × tarifa. Usamos a tarifa de exemplo de R$ {TARIFA_EXEMPLO.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/kWh, mas ela varia por distribuidora, bandeira e tipo de ligação (residencial ou comercial). Confira na sua conta.
+
+## Quanto gasta na referência de {ind.ref} W (30 dias)
+
+Os ventiladores industriais de 50 a 70 cm do levantamento informam de {fmtW(ind.watts)} na ficha.
+
+<div class="tabela-wrap"><table>
+<thead><tr><th>Uso por dia</th><th>Por dia</th><th>Por mês</th><th>Custo por mês</th></tr></thead>
+<tbody>
+{horas.map((h) => (
+  <tr>
+    <td>{h} h</td>
+    <td>{fmtKwh((ind.ref * h) / 1000)}</td>
+    <td>{fmtKwh(kwhMes(ind.ref, h))}</td>
+    <td><strong>{fmtReais(kwhMes(ind.ref, h) * TARIFA_EXEMPLO)}</strong></td>
+  </tr>
+))}
+</tbody>
+</table></div>
+
+## Por modelo (8 h por dia, 30 dias)
+
+<div class="tabela-wrap"><table>
+<thead><tr><th>Modelo (levantamento 22/12/2026)</th><th>Potência na ficha</th><th>Por mês</th><th>Custo por mês</th></tr></thead>
+<tbody>
+{modelos.map(([n, w]) => (
+  <tr>
+    <td>{n}</td>
+    <td>{w} W</td>
+    <td>{fmtKwh(kwhMes(w, 8))}</td>
+    <td>{fmtReais(kwhMes(w, 8) * TARIFA_EXEMPLO)}</td>
+  </tr>
+))}
+</tbody>
+</table></div>
+
+A potência é a informada pelo vendedor na ficha, na velocidade máxima.
+
+## Exemplo: uma loja ou academia
+
+Uma loja com **4 ventiladores de parede de 60 cm** (200 W cada), ligados **10 horas por dia, 26 dias por mês**:
+
+- 4 × 200 W × 10 h × 26 dias = **208 kWh por mês**
+- com R$ 0,90/kWh: cerca de **R$ 187 por mês**
+
+Um galpão com **10 ventiladores de 200 W**, 9 horas por dia, 22 dias úteis: **396 kWh**, cerca de **R$ 356 por mês**.
+
+## Comparação com outros aparelhos (8 h por dia, 30 dias)
+
+<div class="tabela-wrap"><table>
+<thead><tr><th>Aparelho</th><th>Referência</th><th>Por mês</th><th>Custo por mês</th></tr></thead>
+<tbody>
+{comparar.map((c) => (
+  <tr>
+    <td>{c.nome}</td>
+    <td>{c.ref} W</td>
+    <td>{fmtKwh(kwhMes(c.ref, 8))}</td>
+    <td>{fmtReais(kwhMes(c.ref, 8) * TARIFA_EXEMPLO)}</td>
+  </tr>
+))}
+</tbody>
+</table></div>
+
+O ar-condicionado tem consumo muito variável, que depende do modelo, da temperatura escolhida, do isolamento e de portas abertas. Em comércio de porta aberta, ele gasta muito mais para manter a temperatura; uma [cortina de ar](/industrial-e-comercial/cortina-de-ar-para-que-serve/) ajuda a segurar o ar frio.
+
+## Como gastar menos
+
+- **Velocidade média** sempre que der: a potência da ficha é a máxima.
+- **Vários médios em vez de um gigante:** o vento chega às pessoas e você pode desligar os das áreas vazias.
+- **Desligue fora do expediente** ou use timer e tomadas programáveis.
+- **Tire o ar quente** com exaustores: com o galpão menos quente, os ventiladores podem ficar mais baixos. Veja [melhor exaustor industrial](/industrial-e-comercial/melhor-exaustor-industrial/).
+- **Mantenha limpo:** pás sujas movem menos ar.
+- **Confira a tensão** certa: ventilador ligado na tensão errada perde rendimento e esquenta.
+
+<Callout tipo="atencao" titulo="Circuito elétrico">
+  <p>O consumo de cada ventilador é baixo, mas vários aparelhos grandes no mesmo circuito somam corrente. Em comércios e galpões, peça a um eletricista para conferir os circuitos antes de instalar muitos ventiladores.</p>
+</Callout>
+
+Para ventiladores residenciais, veja [quanto gasta um ventilador](/energia/quanto-gasta-um-ventilador/). Para escolher o modelo, veja [melhor ventilador industrial](/industrial-e-comercial/melhor-ventilador-industrial/).

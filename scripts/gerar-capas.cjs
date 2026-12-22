@@ -12,11 +12,11 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const NOMES = {
   comparativos: 'Comparativo', 'marcas-e-modelos': 'Marcas e modelos', 'tipos-de-ventilador': 'Tipos de ventilador', climatizadores: 'Climatizadores',
-  energia: 'Consumo de energia', limpeza: 'Limpeza', problemas: 'Problemas e soluções', saude: 'Saúde e sono', dicas: 'Dicas',
+  energia: 'Consumo de energia', limpeza: 'Limpeza', problemas: 'Problemas e soluções', saude: 'Saúde e sono', dicas: 'Dicas', 'industrial-e-comercial': 'Industrial e comercial',
 };
 const COR = {
   comparativos: '#FACC15', 'marcas-e-modelos': '#7DD3FC', 'tipos-de-ventilador': '#5EEAD4', climatizadores: '#93C5FD', energia: '#FDE047',
-  limpeza: '#A5F3FC', problemas: '#FCA5A5', saude: '#C4B5FD', dicas: '#FDE68A',
+  limpeza: '#A5F3FC', problemas: '#FCA5A5', saude: '#C4B5FD', dicas: '#FDE68A', 'industrial-e-comercial': '#FDBA74',
 };
 const PA = 'M0 -12 C -30 -60 -10 -150 50 -150 C 95 -150 90 -90 40 -40 Z';
 const helice = (r = 1, cor = '#2DD4BF') => `<g transform="scale(${r})" fill="${cor}"><path d="${PA}"/><path d="${PA}" transform="rotate(120)"/><path d="${PA}" transform="rotate(240)"/></g>`;
@@ -43,9 +43,23 @@ const setas = (x, y) => `<g transform="translate(${x} ${y})" fill="none" stroke=
 const gota = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -110 C 40 -50 70 -10 70 30 A70 70 0 0 1 -70 30 C -70 -10 -40 -50 0 -110 Z" fill="#38BDF8" stroke="#E0F2FE" stroke-width="6"/><path d="M-30 20 q0 30 25 40" stroke="#E0F2FE" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
 const termometro = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-26" y="-130" width="52" height="190" rx="26" fill="#F0FBF9"/><circle cy="80" r="48" fill="#EF4444"/><rect x="-12" y="-80" width="24" height="150" rx="12" fill="#EF4444"/></g>`;
 const sol = (x, y) => `<g transform="translate(${x} ${y})"><circle r="60" fill="#FACC15"/>${Array.from({ length: 8 }, (_, i) => `<rect x="-8" y="-110" width="16" height="34" rx="8" fill="#FACC15" transform="rotate(${i * 45})"/>`).join('')}</g>`;
+const exaustor = (x, y, r = 170) => `<g transform="translate(${x} ${y})"><rect x="${-r - 40}" y="${-r - 40}" width="${2 * r + 80}" height="${2 * r + 80}" rx="24" fill="url(#corpo)"/><circle r="${r}" fill="#0E3B38"/>${helice(r / 170)}<circle r="${r * 0.16}" fill="#E9F4F2"/>${grade(r)}</g>`;
+const porta = (x) => `<g transform="translate(${x} 0)"><rect x="-190" y="300" width="380" height="508" fill="#0E3B38" stroke="#D8E6E4" stroke-width="14"/><rect x="-215" y="230" width="430" height="60" rx="16" fill="url(#corpo)"/><g stroke="#BFF5EC" stroke-width="10" stroke-linecap="round" opacity=".8">${[-150, -75, 0, 75, 150].map((d) => `<path d="M${d} 310 v380 M${d - 18} 670 l18 22 l18 -22" fill="none"/>`).join('')}</g></g>`;
+const galpao = (x) => `<g transform="translate(${x} 0)"><path d="M-330 420 L0 230 L330 420 V808 H-330 Z" fill="#0E3B38" stroke="#D8E6E4" stroke-width="12" stroke-linejoin="round"/><rect x="-90" y="600" width="180" height="208" fill="#123532" stroke="#D8E6E4" stroke-width="8"/></g>`;
+const loja = (x) => `<g transform="translate(${x} 0)"><rect x="-300" y="300" width="600" height="508" fill="#0E3B38" stroke="#D8E6E4" stroke-width="12"/><path d="M-320 300 h640 l-40 -80 h-560 Z" fill="#FDBA74"/>${[-240, -120, 0, 120, 240].map((d) => `<path d="M${d - 60} 300 q60 50 120 0" fill="#FB923C"/>`).join('')}<rect x="-80" y="560" width="160" height="248" fill="#123532" stroke="#D8E6E4" stroke-width="8"/></g>`;
 
 function arte(slug, cat) {
   const s = slug;
+  if (s === 'melhor-ventilador-industrial') return parede(1000, 330, 190) + coluna(1420, 0.85, 150) + trofeu(1180, 660);
+  if (s === 'melhor-ventilador-industrial-de-parede') return parede(1120, 340, 230) + trofeu(1450, 620);
+  if (s === 'melhor-ventilador-industrial-de-coluna') return coluna(1120, 1.1, 230) + trofeu(1450, 240);
+  if (s === 'ventilador-para-galpao') return galpao(1140) + `<g transform="translate(1140 470)">${cabeca(110)}</g>` + ventos(800, 640);
+  if (s === 'ventilador-industrial-gasta-muita-energia') return parede(1080, 340, 220) + raio(1430, 600, 0.9);
+  if (s === 'melhor-climatizador-industrial') return climatizador(1050) + climatizador(1360) + trofeu(1470, 200);
+  if (s === 'ventilador-industrial-com-agua') return parede(1080, 340, 210) + gota(1420, 600, 0.9);
+  if (s === 'cortina-de-ar-para-que-serve') return porta(1140);
+  if (s === 'melhor-exaustor-industrial') return exaustor(1100, 430) + setas(1100, 160) + trofeu(1460, 640);
+  if (s === 'ventilador-para-comercio') return loja(1130) + `<g transform="translate(1130 460)">${cabeca(80)}</g>`;
   if (s === 'quanto-gasta-um-climatizador') return climatizador(1080) + raio(1420, 260);
   if (s === 'climatizador-faz-mal') return climatizador(1080) + gota(1420, 300, 0.9);
   if (s === 'ventilador-de-teto-inverter-vale-a-pena') return teto(1150, 300, 0.95) + raio(1420, 600, 0.8);

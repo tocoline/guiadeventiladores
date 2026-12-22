@@ -39,7 +39,7 @@ relacionados:
 ---
 import Callout from '../../components/Callout.astro';
 import { CONSUMO, kwhMes, fmtKwh, fmtReais, fmtW, TARIFA_EXEMPLO } from '../../data/consumo';
-export const vent = CONSUMO.filter((c) => c.grupo !== 'Ar-condicionado');
+export const vent = CONSUMO.filter((c) => c.grupo === 'Ventiladores' || c.grupo === 'Climatizadores');
 
 Ventilador é um dos aparelhos mais baratos de usar contra o calor. Mesmo ligado a noite toda, ele pesa pouco na conta, especialmente os de teto com motor inverter. Veja a conta para o seu caso.
 

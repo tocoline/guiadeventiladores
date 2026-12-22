@@ -37,3 +37,7 @@ data de atualização e data do levantamento de preços visíveis, páginas inst
 
 ## Deploy (Cloudflare Workers com assets estáticos)
 Build: `npm run build` · Deploy: `npx wrangler deploy` (configuração em `wrangler.jsonc`). Conectado ao GitHub: cada push na `main` publica.
+
+
+## Produtos industriais e comerciais
+O bruto `scripts/raw-ml-lote3.txt` tem duas colunas extras (`industrial`, `largura`). `montar-produtos.py` lê os dois brutos e os três arquivos de links na mesma ordem. Produtos com `industrial: true` ficam em categorias próprias (`industrial-parede`, `industrial-coluna`, `industrial-chao`, `climatizador-industrial`), e as tabelas residenciais filtram `!p.industrial`.

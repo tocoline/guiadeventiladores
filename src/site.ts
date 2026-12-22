@@ -89,6 +89,14 @@ export const CATEGORIAS = {
     descricao: 'Dormir com ventilador faz mal? Garganta, rinite, bebês e como usar melhor à noite.',
     intro: 'O ventilador ajuda a dormir no calor, mas vento direto e poeira podem incomodar. Explicamos o que é mito, o que tem base e como usar melhor, sem substituir orientação médica.',
   },
+  'industrial-e-comercial': {
+    meta: 'Ventiladores industriais, climatizadores industriais, cortinas de ar e exaustores para galpão, comércio, academia e igreja: como escolher e os mais vendidos.',
+    nome: 'Industrial e comercial',
+    titulo: 'Ventilação industrial e comercial',
+    icone: '🏭',
+    descricao: 'Ventiladores industriais de parede e de pé, climatizadores industriais, cortinas de ar e exaustores para negócios e galpões.',
+    intro: 'Para galpão, loja, academia, igreja, oficina ou restaurante, os aparelhos residenciais não dão conta. Aqui comparamos os industriais e comerciais mais vendidos e explicamos como dimensionar, instalar e gastar menos energia.',
+  },
   dicas: {
     meta: 'Dicas de ventilador: tamanho ideal, posição certa, como deixar o vento mais frio, voltagem, ruído e escolha para cada cômodo.',
     nome: 'Dicas',
@@ -110,6 +118,7 @@ export const MENU: { nome: string; href: string }[] = [
   { nome: 'Marcas', href: '/marcas-e-modelos/' },
   { nome: 'Tipos', href: '/tipos-de-ventilador/' },
   { nome: 'Climatizadores', href: '/climatizadores/' },
+  { nome: 'Industrial', href: '/industrial-e-comercial/' },
   { nome: 'Energia', href: '/energia/' },
   { nome: 'Limpeza', href: '/limpeza/' },
   { nome: 'Problemas', href: '/problemas/' },
