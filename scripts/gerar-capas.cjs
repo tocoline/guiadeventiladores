@@ -55,6 +55,16 @@ const arJanela = (x, y = 430, e = 1) => `<g transform="translate(${x} ${y}) scal
 const arPortatil = (x, e = 1) => `<g transform="translate(${x} 0)"><g transform="translate(0 812) scale(${e}) translate(0 -812)"><ellipse cx="0" cy="812" rx="170" ry="18" fill="#000" opacity=".35"/><rect x="-150" y="280" width="300" height="520" rx="36" fill="url(#corpo)"/><rect x="-110" y="320" width="220" height="70" rx="14" fill="#0E3B38"/>${[0, 1, 2, 3].map((i) => `<rect x="-100" y="${335 + i * 14}" width="200" height="6" rx="3" fill="#7DD3FC"/>`).join('')}<path d="M150 600 C 260 600 260 420 360 400" stroke="#D8E6E4" stroke-width="40" fill="none" stroke-linecap="round"/></g></g>`;
 function arte(slug, cat) {
   const s = slug;
+  if (s === 'melhor-marca-de-ventilador') return mesa(960, 520, 120) + coluna(1220, 0.85, 150) + teto(1420, 220, 0.55) + trofeu(1470, 640);
+  if (s === 'melhor-ventilador-de-coluna-com-controle-remoto') return coluna(1080) + controle(1430, 560);
+  if (s === 'ventilador-turbo-vale-a-pena') return mesa(1120, 420, 230) + ventos(860, 560) + raio(1470, 640, 0.7);
+  if (s === 'ventilador-de-teto-para-quarto') return teto(1120, 280, 0.9) + lua(1440, 560) + controle(1300, 640);
+  if (s === 'ventilador-de-teto-para-sala') return luzTeto(1150, 300) + teto(1150, 300, 1.05);
+  if (s === 'quanto-tempo-o-ventilador-pode-ficar-ligado') return coluna(1060) + lua(1430, 230) + termometro(1430, 600);
+  if (s === 'ventilador-para-cachorro') return mesa(1000, 520, 150) + `<g transform="translate(1380 640)"><ellipse cx="0" cy="40" rx="150" ry="70" fill="#E8C39E"/><circle cx="120" cy="-30" r="70" fill="#E8C39E"/><ellipse cx="160" cy="-90" rx="22" ry="45" fill="#B7895F" transform="rotate(25 160 -90)"/><ellipse cx="80" cy="-90" rx="22" ry="45" fill="#B7895F" transform="rotate(-25 80 -90)"/><circle cx="145" cy="-35" r="8" fill="#0A2B2E"/><circle cx="180" cy="-15" r="10" fill="#0A2B2E"/><path d="M-150 40 q-60 -40 -40 -90" stroke="#E8C39E" stroke-width="22" fill="none" stroke-linecap="round"/></g>`;
+  if (s === 'ventilador-de-coluna-ou-de-mesa') return coluna(1020, 0.95, 180) + mesa(1380, 520, 140);
+  if (s === 'ventilador-para-escritorio') return `<g transform="translate(1260 600)"><rect x="-330" y="0" width="660" height="30" rx="8" fill="#D8E6E4"/><rect x="-300" y="30" width="24" height="200" fill="#9DB5B1"/><rect x="276" y="30" width="24" height="200" fill="#9DB5B1"/><rect x="-60" y="-230" width="300" height="190" rx="14" fill="#0E3B38" stroke="#D8E6E4" stroke-width="12"/><rect x="70" y="-40" width="40" height="40" fill="#D8E6E4"/></g>` + mesa(860, 520, 110);
+  if (s === 'ventilador-de-teto-silencioso') return teto(1120, 300, 0.95) + lua(1440, 560);
   if (s === 'ventilador-de-teto-gasta-muita-energia') return teto(1120, 300, 0.95) + raio(1440, 620, 0.85);
   if (s === 'qual-ventilador-gasta-menos-energia') return torre(980) + mesa(1300, 520, 120) + raio(1470, 220, 0.7);
   if (s === 'ventilador-mondial-ou-britania') return coluna(1000, 0.9, 170) + coluna(1380, 0.9, 170);

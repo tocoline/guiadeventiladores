@@ -1,0 +1,10 @@
+MLB15749217~coluna~Mondial~VTX-40C-8P-CR Super Turbo~40 cm~140 W~8~3~Sim~B~Sim~~4.8~8029~419.9~615401-MLA100053866073_122025-O.webp~Ventilador de Coluna Mondial Super Turbo Tech 40cm 8 Pás 140W com Controle Remoto VTX-40C-8P-CR~~~~~~~~
+MLB73865096~coluna~Philips Walita~CX1525~~130 W~~3~Sim~~~~5.0~166~442~660020-MLA113357701923_062026-O.webp~Ventilador de Coluna Digital com Controle Remoto Philips Walita CX1525~~~~~~~~
+MLB65146197~coluna~Ventisol~Turbo 10 pás~40 cm~~10~3~Sim~C~Sim~~4.5~344~294.8~781336-MLA105690002330_012026-O.webp~Ventilador de Coluna Ventisol Turbo 10 Pás 40cm com Controle Remoto Bivolt~~~~~~~~
+MLB63431631~torre~Ventisol~Fênix torre~~~~3~Sim~A~Sim~~4.8~1514~309~801174-MLA101717349988_122025-O.webp~Ventilador de Torre Ventisol Fênix Preto com Controle Remoto e Oscilação~~~~~~~~
+MLB54523528~torre~Hivento~HT-1106~~45 W~~3~Sim~A~Sim~~4.7~629~342~812573-MLA117943793331_092026-O.webp~Ventilador de Torre Hivento Silencioso 45W com Controle Remoto e Oscilação 70°~~~~~~~~
+MLB17846989~teto~Ventex~Valen LED~1,1 m~150 W~3~3~Não~C~Não~~4.8~8590~208.99~773043-MLA96155484003_102025-O.webp~Ventilador de Teto Ventex Valen LED 3 Pás MDF Preto 1,1 m~~~Sim~~~~~
+MLB69743232~teto~Hilife~Air Wind 132 cm~1,32 m~46 W~3~6~Sim~A~Não~~4.8~649~404.19~639719-MLA111759526471_052026-O.webp~Ventilador de Teto Hilife Air Wind 132cm com LED Dimerizável e Controle Remoto~~~Sim~~~~~
+MLB51696093~teto~Fansvento~107 cm LED~1,07 m~48 W~3~6~Sim~A~Não~~4.8~451~315.35~850435-MLA120379915216_112026-O.webp~Ventilador de Teto Fansvento 106,7 cm com Luz LED Regulável e Controle Remoto~~~Sim~~~~~
+MLB66772165~teto~Hilife~Air Prius 86 cm~86 cm~30 W~3~6~Sim~A~Não~~4.7~1193~279.36~636178-MLA116363181468_092026-O.webp~Ventilador de Teto Hilife Air Prius 86 cm com Luz LED Silencioso e Controle Remoto~~~Sim~~~~~
+MLB62262627~teto~Ventilow~Luna~96 cm~130 W~3~3~Não~~Não~~4.8~1495~246~857157-MLA114202210198_082026-O.webp~Ventilador de Teto Ventilow Luna 3 Pás Mogno Estrutura Preta 130W~~~Sim~~~~~

@@ -40,6 +40,11 @@ Linha editorial do ar-condicionado: só o que conversa com ventilador e climatiz
 Levantamento de 13 produtos (v192–v204): portáteis quente e frio (Philco PAC12000QF5 e PAC12QN, Rheem), Arno Ultimate VX15, VX21, VX25 e VX26, exaustores de churrasqueira (Ventisol 20 cm x2, Ventimais 22 cm) e Philco PCL05A, PCL14F e PCL22A. Preços de 35 produtos antigos reconferidos em scripts/precos-2026-12-23.txt.
 Artigos: ventilador-de-teto-gasta-muita-energia, qual-ventilador-gasta-menos-energia, ventilador-mondial-ou-britania, melhor-marca-de-climatizador, ventilador-de-teto-arno-e-bom, ar-condicionado-portatil-quente-e-frio, exaustor-para-churrasqueira, ventilador-faz-mal-para-rinite, ventilador-queimou-o-que-fazer, ventilador-que-gela. Correção: Ventisol Wind (v112) tem soquete para lâmpada.
 
+## Lote 8 (23/12/2026): marcas, teto por cômodo e dúvidas de uso
+Levantamento de 10 produtos (v205–v214): Mondial Super Turbo com controle, Philips Walita CX1525, Ventisol Turbo 10 pás com controle, torres Ventisol Fênix e Hivento, tetos Ventex Valen, Hilife Air Wind e Air Prius, Fansvento 107 cm e Ventilow Luna. Mais 41 preços reconferidos.
+Artigos: melhor-marca-de-ventilador, melhor-ventilador-de-coluna-com-controle-remoto, ventilador-turbo-vale-a-pena, ventilador-de-teto-para-quarto, ventilador-de-teto-para-sala, ventilador-de-teto-silencioso, quanto-tempo-o-ventilador-pode-ficar-ligado, ventilador-para-cachorro, ventilador-de-coluna-ou-de-mesa, ventilador-para-escritorio.
+Ventilador para caminhão (24 V) ficou de fora: poucos produtos de catálogo com avaliações.
+
 ## Próximos temas (autocomplete)
 - ventilador para cachorro (faz mal?); exaustor para churrasqueira; ventilador de pescoço (quando houver produtos de catálogo); ar-condicionado portátil quente e frio; ar de janela 220 V x 110 V; climatizador barulhento; ventilador para caminhão (24 V); ventilador mondial ou arno/wap/ventisol; ventilador de coluna com controle remoto; climatizador Elgin/Britânia é bom; ventilador de teto para quarto pequeno
 - quarto: ventilador para quarto sem janela; ventilador bom e barato; ventilador bom e potente; exaustor para churrasqueira e para fogão
