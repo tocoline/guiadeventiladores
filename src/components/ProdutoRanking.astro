@@ -18,6 +18,9 @@ const p = produto(id);
 if (!p) throw new Error(`ProdutoRanking: produto ${id} não encontrado em produtos.json`);
 const specs: [string, string][] = [
   ...(p.tipo ? [['Tipo', nomeTipo(p.tipo)] as [string, string]] : []),
+  ...(p.btu ? [['Capacidade', `${p.btu.toLocaleString('pt-BR')} BTU`] as [string, string]] : []),
+  ...(p.inverter ? [['Compressor', 'Inverter'] as [string, string]] : []),
+  ...(p.quenteFrio ? [['Função', 'Quente e frio'] as [string, string]] : []),
   ...(p.diametro ? [[p.tipo === 'teto' ? 'Diâmetro (envergadura)' : 'Diâmetro', `${fmtNum(p.diametro)} cm`] as [string, string]] : []),
   ...(p.potencia ? [['Potência (ficha)', `${fmtNum(p.potencia)} W`] as [string, string]] : []),
   ...(p.pas ? [['Pás', String(p.pas)] as [string, string]] : []),

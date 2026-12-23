@@ -1,0 +1,141 @@
+---
+title: "Climatizador ou ar-condicionado: qual escolher, qual gasta menos e qual gela mais"
+seoTitle: "Climatizador ou ar-condicionado: qual escolher e qual gasta menos"
+description: "Climatizador ou ar-condicionado? Entenda a diferença, quanto cada um gela, gasta e custa, em que clima o climatizador funciona e quando vale o ar."
+categoria: climatizadores
+subcategoria: "Climatizador x ar-condicionado"
+palavraChave: "climatizador ou ar condicionado"
+palavrasSecundarias: ["climatizador substitui ar condicionado", "diferença entre climatizador e ar condicionado", "climatizador gasta menos que ar condicionado", "climatizador ou ar condicionado portátil", "climatizador gela igual ar condicionado"]
+tags: ["climatizador", "ar-condicionado", "comparativo", "energia", "umidade"]
+imagem: "/img/capas/climatizador-ou-ar-condicionado.webp"
+imagemAlt: "Ilustração comparando um climatizador evaporativo com reservatório de água e um ar-condicionado"
+tipo: comparativo
+popular: 85
+destaque: false
+respostaCurta: "Climatizador não substitui ar-condicionado. O ar-condicionado tem compressor, tira o calor do cômodo e baixa a temperatura de verdade, em qualquer clima; o climatizador só passa o ar por água e refresca melhor em clima seco, aumentando a umidade. Em troca, o climatizador gasta muito menos (60 a 220 W nas fichas, contra mais de 1.000 W de um ar de janela ou portátil) e custa a partir de cerca de R$ 400. Em cidade úmida e muito quente, prefira ar-condicionado; em região seca ou para refrescar uma pessoa, o climatizador resolve."
+publicado: 2026-12-23
+atualizado: 2026-12-23
+resumo:
+  - "<strong>Ar-condicionado:</strong> baixa a temperatura e seca o ar."
+  - "<strong>Climatizador:</strong> refresca com água; rende em clima seco."
+  - "<strong>Consumo:</strong> climatizador gasta cerca de 10 vezes menos."
+  - "<strong>Clima úmido:</strong> climatizador rende pouco."
+faq:
+  - q: "Climatizador substitui ar-condicionado?"
+    a: "Não. Ele não tem compressor nem gás refrigerante e não retira o calor do cômodo; só resfria o ar que passa pela água, por evaporação. Refresca bem em clima seco e de perto, mas não deixa o cômodo frio como um ar-condicionado."
+  - q: "Climatizador gasta menos que ar-condicionado?"
+    a: "Muito menos. As fichas do levantamento informam de 60 a 250 W nos climatizadores domésticos, contra 1.000 a 1.960 W nos ar de janela e portáteis. Com as referências do guia, 8 horas por dia, o climatizador fica em torno de 24 kWh por mês e o ar de janela em 264 kWh no pior caso."
+  - q: "Climatizador funciona em lugar úmido?"
+    a: "Funciona pouco. A evaporação, que é o que resfria o ar, fica fraca quando o ar já está úmido. Em cidades litorâneas e no Norte, em dias abafados, o climatizador vira quase um ventilador que ainda aumenta a umidade."
+  - q: "Qual é melhor para quarto?"
+    a: "Para dormir em cidade úmida e muito quente, o ar-condicionado. Em região seca, um climatizador perto da cama, com a janela entreaberta, costuma bastar e ainda alivia o ar seco."
+  - q: "Posso usar climatizador e ar-condicionado juntos?"
+    a: "Não faz sentido no mesmo cômodo: o climatizador joga umidade no ar que o ar-condicionado está secando, e um atrapalha o outro. Com o ar-condicionado, o melhor parceiro é o ventilador de teto."
+relacionados:
+  - ventilador-ou-climatizador
+  - climatizador-vale-a-pena
+  - ar-condicionado-de-janela-vale-a-pena
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
+export const linhas = ['climatizador', 'ar-9000', 'ar-janela', 'ar-portatil'].map((s) => CONSUMO.find((c) => c.slug === s));
+
+"Climatizador é um ar-condicionado mais barato?" Não, e essa confusão é a maior fonte de arrependimento entre quem compra um para fugir do calor. Os dois aparelhos refrescam de formas diferentes, servem para climas diferentes e têm custos muito diferentes, na loja e na conta de luz. Veja a comparação completa e descubra qual faz sentido para a sua cidade e o seu cômodo.
+
+## A diferença em uma imagem
+
+**Ar-condicionado:** tem **compressor e gás refrigerante**. Ele tira o calor de dentro do cômodo e joga para fora (pela unidade externa, pela parte de trás do ar de janela ou pela mangueira do portátil). Por isso baixa a temperatura de verdade e, de quebra, seca o ar.
+
+**Climatizador:** é um ventilador que passa o ar por um painel **molhado com água**. Parte da água evapora e, ao evaporar, absorve calor: o ar que sai fica mais fresco e **mais úmido**. Nenhum calor sai do cômodo. É o mesmo princípio de sentir frio ao sair da piscina com vento.
+
+## Comparação ponto a ponto
+
+| | Climatizador | Ar-condicionado |
+|---|---|---|
+| Baixa a temperatura do cômodo | Pouco | Sim |
+| Funciona em clima úmido | Rende pouco | Sim |
+| Umidade do ar | Aumenta | Diminui |
+| Potência nas fichas do levantamento | 60 a 250 W | 1.000 a 1.960 W (janela e portátil) |
+| Preço no levantamento | Cerca de R$ 400 a R$ 1.600 | A partir de cerca de R$ 1.660 (janela) |
+| Instalação | Nenhuma | Vão (janela), mangueira (portátil) ou técnico (split) |
+| Janela aberta | Precisa de ventilação | Precisa de tudo fechado |
+| Manutenção | Trocar e limpar a água | Limpar filtro |
+
+## Quanto cada um gasta
+
+Referências do guia, 8 horas por dia, 30 dias, tarifa de exemplo de R$ 0,90/kWh (a sua varia por distribuidora):
+
+<div class="tabela-wrap"><table>
+<thead><tr><th>Aparelho</th><th>Referência</th><th>Por mês</th><th>Custo por mês</th></tr></thead>
+<tbody>
+{linhas.map((c) => (
+  <tr><td>{c.nome}</td><td>{c.ref.toLocaleString('pt-BR')} W</td><td>{fmtKwh(kwhMes(c.ref, 8))}</td><td>{fmtReais(kwhMes(c.ref, 8) * TARIFA_EXEMPLO)}</td></tr>
+))}
+</tbody>
+</table></div>
+
+Para o ar-condicionado, a referência considera o compressor ligado o tempo todo (pior caso). Mesmo assim, a diferença é grande: o climatizador gasta uma fração. Detalhes em [quanto gasta um climatizador](/energia/quanto-gasta-um-climatizador/).
+
+## O fator que decide: a umidade da sua cidade
+
+O resfriamento por evaporação depende de quanta água o ar ainda consegue absorver. Em **clima seco** (Centro-Oeste, interior do Sudeste e Nordeste no período seco), a água evapora fácil e o climatizador refresca bem. Em **clima úmido** (litoral, Norte, dias abafados de chuva), a evaporação é fraca e o aparelho entrega pouco frescor, além de deixar o ar ainda mais pesado.
+
+| Onde você mora | Melhor escolha |
+|---|---|
+| Região seca, calor forte de dia | Climatizador resolve bem |
+| Região seca, quer dormir fresco | Climatizador perto da cama, janela entreaberta |
+| Litoral ou Norte, calor úmido | Ar-condicionado |
+| Calor acima de 35 °C com umidade alta | Ar-condicionado |
+| Comércio aberto, varanda, garagem | Climatizador (ar-condicionado não funciona com tudo aberto) |
+
+<Callout tipo="atencao" titulo="Climatizador precisa de ar novo">
+  <p>Em quarto fechado, o climatizador vai umedecendo o ar até parar de refrescar. Deixe uma janela ou porta entreaberta para o ar úmido sair. O ar-condicionado é o contrário: precisa de tudo fechado.</p>
+</Callout>
+
+## Quando escolher cada um
+
+**Escolha o climatizador se:**
+
+- você mora em região seca ou o calor é seco;
+- quer refrescar uma pessoa ou um canto (mesa, sofá, cama);
+- o orçamento é de até cerca de R$ 800;
+- precisa refrescar área aberta, como varanda, comércio ou garagem;
+- quer gastar pouco de energia.
+
+**Escolha o ar-condicionado se:**
+
+- mora em cidade úmida e muito quente;
+- quer o cômodo inteiro frio, para dormir ou trabalhar;
+- alguém da casa sofre muito com o calor;
+- pode fechar o cômodo.
+
+E se o orçamento não chega a um ar-condicionado e o clima é úmido? Um bom ventilador de teto ou de coluna costuma entregar mais conforto que um climatizador. Compare em [ventilador ou climatizador](/climatizadores/ventilador-ou-climatizador/).
+
+## Climatizadores mais avaliados
+
+Levantamento no Mercado Livre em 23/12/2026; podemos receber comissão, sem custo extra para você. Não testamos os aparelhos.
+
+<ProdutoRanking posicao={1} id="v38" selo="Mais avaliado" resumo="Ventisol CLIN16L: reservatório de 16 L e 130 W na ficha, com quase 34 mil avaliações." pros={["O climatizador mais avaliado", "Reservatório grande", "Preço baixo no levantamento"]} contras={["Sem controle remoto, segundo a ficha"]} paraQuem="Salas e quartos em região seca." />
+
+<ProdutoRanking posicao={2} id="v184" selo="Torre" resumo="Wap Air Fresh 4 em 1 de torre, 127 V, 90 W, reservatório de 3 L, timer e bolsas de gel, segundo o anúncio. Nota 4,8." pros={["Nota 4,8 com quase 7,5 mil avaliações", "Ocupa pouco espaço"]} contras={["Reservatório pequeno", "Sem controle remoto, segundo a ficha"]} paraQuem="Quartos e escritórios." />
+
+<ProdutoRanking posicao={3} id="v186" selo="Com controle" resumo="Midea AKAF2 com controle remoto, 60 W na ficha e selo A. Nota 4,8." pros={["60 W", "Controle remoto"]} contras={["Mais caro que o Ventisol"]} paraQuem="Uso perto da cama." />
+
+<ProdutoRanking posicao={4} id="v188" selo="Área grande" resumo="Ventisol CLIN35 Pro: reservatório de 35 L e 150 W na ficha." pros={["Reservatório de 35 L: horas sem reabastecer", "Para áreas maiores"]} contras={["Sem controle remoto, segundo a ficha", "Ocupa espaço"]} paraQuem="Salas grandes, varandas e comércio." />
+
+Mais modelos em [melhor climatizador de ar](/comparativos/melhor-climatizador-de-ar/).
+
+## Ar-condicionado sem obra
+
+Se a conclusão foi ar-condicionado e você não pode instalar split, as opções são o de janela e o portátil:
+
+<ProdutoRanking posicao={1} id="v176" selo="Janela" resumo="Consul de janela 7.500 BTU mecânico, 49 dB e selo A na ficha, o mais avaliado do tipo." pros={["O ar-condicionado mais barato por BTU", "Rende o BTU da ficha"]} contras={["Precisa de vão na parede", "Sem controle remoto"]} paraQuem="Quartos de até 12 m²." />
+
+<ProdutoRanking posicao={2} id="v147" selo="Portátil" resumo="Hisense portátil 12.000 BTU com Wi-Fi, 1.150 W e selo A na ficha, o portátil mais avaliado." pros={["Sem obra", "Muda de cômodo"]} contras={["Mais caro e mais barulhento que o de janela"]} paraQuem="Quem mora de aluguel." />
+
+Compare os dois em [ar-condicionado portátil ou de janela](/comparativos/ar-condicionado-portatil-ou-de-janela/) e escolha o tamanho em [quantos BTUs preciso](/climatizadores/quantos-btus-preciso/).
+
+<Callout tipo="perigo" titulo="Água e eletricidade">
+  <p>Climatizador junta água e tomada: abasteça com o aparelho desligado, não deixe transbordar e mantenha o fio longe do chão molhado. Ar-condicionado de janela e portátil puxam mais de 1.000 W: use tomada adequada, sem benjamim nem extensão.</p>
+</Callout>

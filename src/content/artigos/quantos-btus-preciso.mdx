@@ -1,0 +1,148 @@
+---
+title: "Quantos BTUs preciso? Tabela por m², quarto, sala e cálculo passo a passo"
+seoTitle: "Quantos BTUs preciso? Tabela por m² e cálculo do ar-condicionado"
+description: "Quantos BTUs para o seu quarto ou sala? Veja a conta de 600 BTU por m², o que somar por pessoa, sol e eletrônicos, e a tabela pronta de 9 a 25 m²."
+categoria: climatizadores
+subcategoria: "Ar-condicionado"
+palavraChave: "quantos btus preciso"
+palavrasSecundarias: ["quantos btus para 12m2", "quantos btus para quarto", "btu por metro quadrado", "quantos btus para sala", "como calcular btu", "9000 btus é para quantos metros"]
+tags: ["ar-condicionado", "BTU", "tabela", "quarto", "sala"]
+imagem: "/img/capas/quantos-btus-preciso.webp"
+imagemAlt: "Ilustração de uma planta de quarto com a área em metros quadrados e um ar-condicionado com a capacidade em BTU"
+tipo: tabela
+popular: 88
+destaque: false
+respostaCurta: "A conta mais usada é 600 BTU por m² para até 2 pessoas, somando 600 BTU para cada pessoa a mais e para cada eletrônico que esquenta (TV, computador). Se o cômodo pega sol da tarde, use 800 BTU por m². Na prática: até 12 m², 7.500 a 9.000 BTU; 15 m², 9.000 a 10.000; 20 m², 12.000; acima disso, 18.000 BTU. Arredonde sempre para o tamanho de aparelho acima."
+publicado: 2026-12-23
+atualizado: 2026-12-23
+resumo:
+  - "<strong>Regra base:</strong> 600 BTU por m² (até 2 pessoas)."
+  - "<strong>Sol da tarde:</strong> 800 BTU por m²."
+  - "<strong>Some 600 BTU</strong> por pessoa extra e por eletrônico que esquenta."
+  - "<strong>Arredonde para cima</strong> até o tamanho de aparelho vendido."
+faq:
+  - q: "9.000 BTUs é para quantos metros?"
+    a: "Pela conta de 600 BTU por m², 9.000 BTU atendem cerca de 15 m² com até 2 pessoas e sem sol forte. Se o cômodo pega sol da tarde (800 BTU por m²), o limite cai para cerca de 11 m²."
+  - q: "Quantos BTUs para um quarto de 12 m²?"
+    a: "12 m² × 600 = 7.200 BTU, então um aparelho de 7.500 BTU resolve para até 2 pessoas sem sol forte. Com sol da tarde, 12 × 800 = 9.600 BTU: escolha 10.000 ou 12.000 BTU."
+  - q: "Quantos BTUs para uma sala de 20 m²?"
+    a: "20 × 600 = 12.000 BTU para até 2 pessoas. Como sala costuma ter TV e mais gente, some 600 BTU por pessoa extra e por eletrônico: com 4 pessoas e uma TV, a conta vai a 13.800 BTU, e o tamanho comercial acima é 18.000 BTU."
+  - q: "Ar-condicionado com BTU a mais gasta mais?"
+    a: "Um aparelho maior tem potência maior, mas atinge a temperatura mais rápido. O problema é o exagero: um ar muito grande para o cômodo liga e desliga demais (nos modelos sem inverter) e tira menos umidade, o que pode deixar o ar frio e abafado. O certo é escolher pelo cálculo."
+  - q: "E se eu comprar menos BTU do que preciso?"
+    a: "O aparelho fica ligado no máximo o tempo todo, não chega à temperatura escolhida nos dias mais quentes e gasta mais. É o erro mais comum."
+  - q: "Ar portátil segue a mesma conta?"
+    a: "A conta do cômodo é a mesma, mas o portátil costuma render menos que o número sugere, principalmente se a vedação da janela da mangueira for ruim. Na dúvida, escolha o tamanho acima."
+relacionados:
+  - ar-condicionado-portatil-vale-a-pena
+  - ar-condicionado-de-janela-vale-a-pena
+  - temperatura-ideal-do-ar-condicionado
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
+export const linhas = ['ar-janela', 'ar-portatil', 'ar-9000', 'ar-12000'].map((s) => CONSUMO.find((c) => c.slug === s));
+
+BTU (British Thermal Unit) é a medida de quanto calor um ar-condicionado consegue tirar do cômodo por hora. Escolher errado custa caro dos dois lados: com BTU de menos, o aparelho trabalha no limite e não gela; com BTU demais, você paga mais caro e o ar fica frio, mas abafado. A boa notícia é que a conta é simples e cabe num papel. Abaixo estão a regra, a tabela pronta e três exemplos resolvidos.
+
+## A regra dos 600 BTU por m²
+
+A referência mais usada no Brasil, adotada por fabricantes e lojas, é esta:
+
+1. **Meça a área** do cômodo: comprimento × largura, em metros. Um quarto de 3 × 4 m tem 12 m².
+2. **Multiplique por 600** se o cômodo não pega sol forte, ou **por 800** se pega sol da tarde (paredes ou janelas viradas para o oeste).
+3. **Some 600 BTU para cada pessoa além de 2** que costuma ficar no cômodo.
+4. **Some 600 BTU para cada eletrônico que esquenta**: TV, computador, videogame, geladeira de quarto.
+5. **Arredonde para cima** até o tamanho de aparelho que existe no mercado: 7.000/7.500, 9.000, 10.000, 12.000, 18.000, 24.000 BTU.
+
+<Callout tipo="dica" titulo="Por que a conta é só uma referência">
+  <p>Ela não considera pé-direito alto, laje sem forro, telhado de fibrocimento, janelas grandes sem cortina, cozinha aberta ou isolamento ruim. Se o seu cômodo tem algum desses pontos, escolha o tamanho acima. Para salas grandes, lojas e escritórios, o ideal é o cálculo de carga térmica feito por um técnico.</p>
+</Callout>
+
+## Tabela pronta por m²
+
+Para até 2 pessoas e sem eletrônicos que esquentam (some os extras do passo 3 e 4):
+
+| Área do cômodo | Sem sol forte (600 BTU/m²) | Com sol da tarde (800 BTU/m²) |
+|---|---|---|
+| 6 m² | 3.600 → 7.000/7.500 BTU | 4.800 → 7.000/7.500 BTU |
+| 9 m² | 5.400 → 7.000/7.500 BTU | 7.200 → 7.500 BTU |
+| 10 m² | 6.000 → 7.000/7.500 BTU | 8.000 → 9.000 BTU |
+| 12 m² | 7.200 → 7.500 BTU | 9.600 → 10.000 BTU |
+| 15 m² | 9.000 → 9.000 BTU | 12.000 → 12.000 BTU |
+| 18 m² | 10.800 → 12.000 BTU | 14.400 → 18.000 BTU |
+| 20 m² | 12.000 → 12.000 BTU | 16.000 → 18.000 BTU |
+| 25 m² | 15.000 → 18.000 BTU | 20.000 → 24.000 BTU |
+| 30 m² | 18.000 → 18.000 BTU | 24.000 → 24.000 BTU |
+
+O número antes da seta é o resultado da conta; depois da seta, o tamanho comercial que atende.
+
+## Três exemplos resolvidos
+
+**Quarto de casal, 3 × 4 m, sem sol forte, com TV:**
+12 m² × 600 = 7.200 + 600 (TV) = **7.800 BTU → 9.000 BTU**.
+
+**Quarto de 3 × 3 m que pega sol da tarde, com computador:**
+9 m² × 800 = 7.200 + 600 (computador) = **7.800 BTU → 9.000 BTU**.
+
+**Sala de 4 × 5 m, 4 pessoas, TV, sem sol forte:**
+20 m² × 600 = 12.000 + 1.200 (2 pessoas extras) + 600 (TV) = **13.800 BTU → 18.000 BTU**.
+
+## Errar para mais ou para menos?
+
+| | BTU de menos | BTU demais |
+|---|---|---|
+| Gela o cômodo? | Não nos dias mais quentes | Sim, rápido |
+| Consumo | Alto: compressor no máximo o tempo todo | Potência maior; nos sem inverter, liga e desliga demais |
+| Conforto | Calor e barulho constante | Ar frio, mas pode ficar úmido e abafado |
+| Preço | Mais barato na compra | Mais caro na compra |
+
+Entre os dois erros, o de **BTU de menos** é o pior: você paga a energia e continua com calor. Se a conta deu exatamente no limite de um tamanho e o cômodo tem algum ponto ruim (sol, telhado, janela grande), suba um degrau.
+
+## Quanto gasta cada tamanho
+
+Referência de consumo do guia, ligado 8 horas por dia durante 30 dias, com tarifa de exemplo de R$ 0,90/kWh (a sua varia por distribuidora):
+
+<div class="tabela-wrap"><table>
+<thead><tr><th>Aparelho</th><th>Referência</th><th>Por mês (8 h/dia)</th><th>Custo por mês</th></tr></thead>
+<tbody>
+{linhas.map((c) => (
+  <tr><td>{c.nome}</td><td>{c.ref.toLocaleString('pt-BR')} W</td><td>{fmtKwh(kwhMes(c.ref, 8))}</td><td>{fmtReais(kwhMes(c.ref, 8) * TARIFA_EXEMPLO)}</td></tr>
+))}
+</tbody>
+</table></div>
+
+A referência considera o compressor ligado o tempo todo; na prática ele liga e desliga (ou reduz a rotação, nos inverter) e o gasto real tende a ser menor. Veja a comparação com ventilador e climatizador em [ventilador ou ar-condicionado: qual gasta mais](/energia/ventilador-ou-ar-condicionado-qual-gasta-mais/) e dicas para a conta em [conta de luz no verão](/energia/conta-de-luz-no-verao/).
+
+## Ar de janela e portátil: a mesma conta, com ressalvas
+
+Se você não pode instalar um split, as opções sem obra grande são o **ar de janela** e o **portátil**. A conta de BTU vale para os dois, mas:
+
+- O **ar de janela** rende bem o que promete, porque o calor sai direto pela parte de trás, fora do cômodo. Saiba mais em [ar-condicionado de janela vale a pena?](/climatizadores/ar-condicionado-de-janela-vale-a-pena/).
+- O **portátil** perde rendimento quando a vedação em volta da mangueira deixa ar quente voltar. Na dúvida, escolha um tamanho acima. Veja [ar-condicionado portátil vale a pena?](/climatizadores/ar-condicionado-portatil-vale-a-pena/).
+- **Climatizador e "mini ar" USB não têm BTU de refrigeração**: eles não resfriam o cômodo como um ar-condicionado. Entenda em [climatizador ou ar-condicionado](/climatizadores/climatizador-ou-ar-condicionado/).
+
+## Aparelhos do levantamento por tamanho
+
+Modelos de janela e portáteis mais avaliados no Mercado Livre em 23/12/2026, um por faixa de tamanho. Não testamos os aparelhos; a ordem cruza avaliações, nota e preço. Podemos receber comissão pelas compras, sem custo extra para você.
+
+<ProdutoRanking posicao={1} id="v176" selo="Até 12 m²" resumo="Consul de janela, 7.500 BTU, controle mecânico, 49 dB e selo A na ficha. O ar de janela mais avaliado do levantamento." pros={["Quase 4,9 mil avaliações", "O menor ruído informado entre os de janela", "Simples, sem eletrônica"]} contras={["Sem controle remoto", "Gás R-22, segundo a ficha"]} paraQuem="Quartos de até cerca de 12 m² sem sol forte." />
+
+<ProdutoRanking posicao={2} id="v181" selo="Até 14 m²" resumo="Hisense de janela, 8.500 BTU, eletrônico com controle remoto, 1.150 W e 56 dB na ficha." pros={["Preço baixo para o tamanho", "Controle remoto e timer"]} contras={["Menos avaliações"]} paraQuem="Quartos um pouco maiores ou com TV." />
+
+<ProdutoRanking posicao={3} id="v178" selo="Até 16 m²" resumo="Hisense de janela 10.000 BTU com Wi-Fi, gás R-32, 1.150 W e 56 dB na ficha." pros={["Wi-Fi e controle remoto", "Gás R-32"]} contras={["Mais caro que os mecânicos"]} paraQuem="Quartos grandes e quartos com sol." />
+
+<ProdutoRanking posicao={4} id="v147" selo="Portátil 12.000" resumo="Hisense portátil de 12.000 BTU com Wi-Fi, 1.150 W e selo A, segundo a ficha. O portátil mais avaliado do levantamento." pros={["Sem obra: só janela para a mangueira", "Muito avaliado"]} contras={["Mais barulhento que o de janela", "Precisa de boa vedação"]} paraQuem="Quem não pode abrir vão na parede." />
+
+## Erros comuns
+
+- **Contar só a área** e esquecer sol, pessoas e TV.
+- **Comprar pelo preço** e ficar com BTU de menos.
+- **Esquecer a tomada**: aparelhos acima de 1.000 W pedem tomada adequada e circuito que aguente a corrente.
+- **Escolher 220 V sem ter 220 V** no ponto, ou o contrário: confira a voltagem antes.
+
+<Callout tipo="perigo" titulo="Instalação elétrica">
+  <p>Ar-condicionado não deve ser ligado em benjamim, extensão fina ou tomada que esquenta. Se o circuito já tem chuveiro, forno ou outros aparelhos pesados, peça a um eletricista para avaliar se precisa de circuito exclusivo e disjuntor adequado.</p>
+</Callout>
+
+Depois de escolher o tamanho, ajuste bem a temperatura: cada grau a menos aumenta a conta. Veja [qual a temperatura ideal do ar-condicionado](/energia/temperatura-ideal-do-ar-condicionado/) e como [usar o ventilador junto com o ar](/energia/ventilador-com-ar-condicionado/) para gastar menos.

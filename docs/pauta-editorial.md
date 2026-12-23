@@ -31,8 +31,13 @@ Levantamento de 42 produtos (v132–v173): Britânia (BVT400 33 mil e BVT301 31 
 Artigos: melhor-ventilador-recarregavel, ar-condicionado-portatil-vale-a-pena, mini-ar-condicionado-funciona, ventilador-de-teto-balancando, ventilador-de-teto-nao-liga, ventilador-sem-helice-e-bom, ventilador-para-carro, melhor-ventilador-britania, ventilador-mallory-e-bom, melhor-ventilador-potente. Britânia BVT400 e BVT450 entraram nos rankings de mesa e coluna.
 Ventilador de pescoço ficou de fora: poucos anúncios de catálogo com avaliações.
 
+## Lote 6 (23/12/2026): cluster "refrescar a casa" com ar-condicionado sem obra
+Levantamento de 18 produtos (v174–v191): ar de janela (tipo novo `ar-janela`, vitrine ar-condicionado-de-janela, consumo `ar-janela` em consumo.ts), 2 portáteis (Midea Springer, Gallant) e 8 climatizadores (Wap Air Fresh e Clima Control, Midea AKAF2 e ACCM341, Britânia BCL70, Ventisol CLIN35 Pro, Elgin Big Air, Symphony Ventus 7i). Campos novos: inverter, quenteFrio, indisponivel; `scripts/precos-AAAA-MM-DD.txt` reconfere preço/nota sem mexer nos ids. O "Midea AI Ecomaster" do anúncio de janela é split segundo a ficha: ficou de fora. EOS Inverter 14k (v159) sem oferta: marcado indisponível e retirado do ranking.
+Artigos: quantos-btus-preciso, ar-condicionado-de-janela-vale-a-pena, ar-condicionado-portatil-ou-de-janela, melhor-ar-condicionado-portatil, temperatura-ideal-do-ar-condicionado, ventilador-com-ar-condicionado, climatizador-ou-ar-condicionado, climatizador-com-gelo-funciona, climatizador-nao-gela, como-dormir-no-calor (link para micro-ondas como-cozinhar-sem-fogao).
+Linha editorial do ar-condicionado: só o que conversa com ventilador e climatizador (BTU, janela, portátil, temperatura, uso combinado, conta). Fora: instalação e manutenção de split, gás, ranking de splits.
+
 ## Próximos temas (autocomplete)
-- ventilador para cachorro (faz mal?); exaustor para churrasqueira; ventilador de pescoço (quando houver produtos de catálogo); ar-condicionado portátil quente e frio
+- ventilador para cachorro (faz mal?); exaustor para churrasqueira; ventilador de pescoço (quando houver produtos de catálogo); ar-condicionado portátil quente e frio; ar de janela 220 V x 110 V; climatizador barulhento; ventilador de teto para quarto pequeno
 - quarto: ventilador para quarto sem janela; ventilador bom e barato; ventilador bom e potente; exaustor para churrasqueira e para fogão
 - industrial: ventilador industrial de teto (HVLS); ventilador industrial tufão; exaustor para cozinha residencial; cortina de ar quente e frio; climatizador industrial para 300 m²
 - ventilador de teto com luminária; ventilador de teto retrátil

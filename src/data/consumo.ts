@@ -24,6 +24,7 @@ export const CONSUMO: Consumo[] = [
   { slug: 'cortina', nome: 'Cortina de ar (90 cm a 2 m)', grupo: 'Industriais e comerciais', watts: [105, 370], ref: 170, dica: 'Liga só nas horas de porta aberta ou de movimento; as mais largas consomem mais.' },
   { slug: 'exaustor', nome: 'Exaustor axial (25 a 50 cm)', grupo: 'Industriais e comerciais', watts: [97, 210], ref: 140, dica: 'Tira ar quente, fumaça e vapor; consome como um ventilador médio.' },
   { slug: 'ar-portatil', nome: 'Ar-condicionado portátil 10.000 a 12.000 BTU', grupo: 'Ar-condicionado', watts: [1150, 1960], ref: 1500, dica: 'Potência nominal das fichas; com o compressor ligando e desligando, o consumo médio real costuma ser menor.' },
+  { slug: 'ar-janela', nome: 'Ar-condicionado de janela 7.500 a 10.000 BTU', grupo: 'Ar-condicionado', watts: [1000, 1150], ref: 1100, dica: 'Potência das fichas técnicas de modelos de 7.500 e 10.000 BTU; modelos inverter tendem a gastar menos no uso real porque não ficam ligando e desligando o compressor.' },
   { slug: 'ar-9000', nome: 'Ar-condicionado split 9.000 BTU (inverter)', grupo: 'Ar-condicionado', watts: [500, 900], ref: 700, dica: 'Consumo médio varia muito com o modelo, a temperatura escolhida e o isolamento do cômodo.' },
   { slug: 'ar-12000', nome: 'Ar-condicionado split 12.000 BTU (inverter)', grupo: 'Ar-condicionado', watts: [700, 1200], ref: 950, dica: 'Para cômodos maiores; o inverter reduz a potência depois de atingir a temperatura.' },
 ];

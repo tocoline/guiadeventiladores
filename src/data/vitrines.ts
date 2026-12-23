@@ -228,6 +228,21 @@ export const VITRINES: Vitrine[] = [
     artigos: ['/comparativos/melhor-ventilador-recarregavel/'],
   },
   {
+    slug: 'ar-condicionado-de-janela',
+    nome: 'Ar-condicionado de janela',
+    titulo: 'Ar-condicionado de janela',
+    icone: '🪟',
+    cats: ['ar-janela'],
+    meta: 'Ar-condicionado de janela de 7.000 a 12.000 BTU mais vendidos no Mercado Livre: Consul, Midea, Hisense e Kian, mecânicos, eletrônicos e inverter, com preço e avaliações.',
+    intro: 'O ar de janela é o ar-condicionado mais simples de instalar: uma peça só, encaixada num vão da parede ou da janela, sem unidade externa separada.',
+    dicas: [
+      'Precisa de um vão na parede ou na janela com a medida do aparelho e de tomada exclusiva.',
+      'Modelos inverter gastam menos; os mecânicos são os mais baratos.',
+      'Confira os BTU para o tamanho do cômodo e a voltagem (110 V ou 220 V).',
+    ],
+    artigos: ['/climatizadores/ar-condicionado-de-janela-vale-a-pena/'],
+  },
+  {
     slug: 'ar-condicionado-portatil',
     nome: 'Ar-condicionado portátil',
     titulo: 'Ar-condicionado portátil',

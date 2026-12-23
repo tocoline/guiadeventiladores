@@ -51,8 +51,20 @@ const controle = (x, y) => `<g transform="translate(${x} ${y}) rotate(-12)"><rec
 const escada = (x) => `<g transform="translate(${x} 0)" stroke="#D8E6E4" stroke-width="14" stroke-linecap="round"><path d="M-90 808 L-20 420 M90 808 L20 420"/>${[0, 1, 2, 3].map((i) => `<path d="M${-80 + i * 17} ${750 - i * 95} H${80 - i * 17}"/>`).join('')}</g>`;
 const luzTeto = (x, y) => `<ellipse cx="${x}" cy="${y + 160}" rx="260" ry="70" fill="#FDE68A" opacity=".18"/>`;
 
+const arJanela = (x, y = 430, e = 1) => `<g transform="translate(${x} ${y}) scale(${e})"><rect x="-260" y="-230" width="520" height="460" rx="12" fill="#0E3B38" opacity=".55"/><rect x="-190" y="-120" width="380" height="240" rx="22" fill="url(#corpo)"/><rect x="-160" y="-90" width="190" height="180" rx="12" fill="#0E3B38"/>${[0, 1, 2, 3, 4, 5, 6].map((i) => `<rect x="-150" y="${-78 + i * 24}" width="170" height="8" rx="4" fill="#7DD3FC"/>`).join('')}<circle cx="110" cy="-40" r="26" fill="#0E3B38"/><circle cx="110" cy="40" r="26" fill="#0E3B38"/></g>`;
+const arPortatil = (x, e = 1) => `<g transform="translate(${x} 0)"><g transform="translate(0 812) scale(${e}) translate(0 -812)"><ellipse cx="0" cy="812" rx="170" ry="18" fill="#000" opacity=".35"/><rect x="-150" y="280" width="300" height="520" rx="36" fill="url(#corpo)"/><rect x="-110" y="320" width="220" height="70" rx="14" fill="#0E3B38"/>${[0, 1, 2, 3].map((i) => `<rect x="-100" y="${335 + i * 14}" width="200" height="6" rx="3" fill="#7DD3FC"/>`).join('')}<path d="M150 600 C 260 600 260 420 360 400" stroke="#D8E6E4" stroke-width="40" fill="none" stroke-linecap="round"/></g></g>`;
 function arte(slug, cat) {
   const s = slug;
+  if (s === 'quantos-btus-preciso') return arJanela(1100, 360, 0.9) + termometro(1450, 640);
+  if (s === 'ar-condicionado-de-janela-vale-a-pena') return arJanela(1120, 420) + gelo(1450, 180);
+  if (s === 'ar-condicionado-portatil-ou-de-janela') return arPortatil(960, 0.85) + arJanela(1390, 360, 0.6);
+  if (s === 'melhor-ar-condicionado-portatil') return arPortatil(1080) + trofeu(1460, 640);
+  if (s === 'temperatura-ideal-do-ar-condicionado') return controle(1080, 460) + termometro(1400, 420);
+  if (s === 'ventilador-com-ar-condicionado') return teto(1020, 280, 0.75) + arJanela(1400, 560, 0.55);
+  if (s === 'climatizador-ou-ar-condicionado') return climatizador(980) + arJanela(1400, 360, 0.55);
+  if (s === 'climatizador-com-gelo-funciona') return climatizador(1080) + gelo(1430, 240);
+  if (s === 'climatizador-nao-gela') return climatizador(1080) + placa(1430, 600, false);
+  if (s === 'como-dormir-no-calor') return coluna(1060) + lua(1420, 230) + termometro(1430, 600);
   if (s === 'melhor-ventilador-industrial') return parede(1000, 330, 190) + coluna(1420, 0.85, 150) + trofeu(1180, 660);
   if (s === 'melhor-ventilador-industrial-de-parede') return parede(1120, 340, 230) + trofeu(1450, 620);
   if (s === 'melhor-ventilador-industrial-de-coluna') return coluna(1120, 1.1, 230) + trofeu(1450, 240);

@@ -1,0 +1,116 @@
+---
+title: "Ventilador junto com ar-condicionado economiza? Como usar os dois e quanto se poupa"
+seoTitle: "Ventilador junto com ar-condicionado economiza? Como usar"
+description: "Usar ventilador com ar-condicionado economiza se você subir a temperatura do ar. Veja a conta, onde posicionar, o sentido das pás no verão e os erros comuns."
+categoria: energia
+subcategoria: "Ar-condicionado"
+palavraChave: "ventilador junto com ar condicionado"
+palavrasSecundarias: ["ventilador de teto com ar condicionado economiza", "usar ventilador e ar condicionado ao mesmo tempo", "ventilador ajuda o ar condicionado", "ventilador de teto sentido verão", "onde colocar ventilador com ar condicionado"]
+tags: ["ar-condicionado", "ventilador de teto", "economia", "conta de luz", "dicas"]
+imagem: "/img/capas/ventilador-com-ar-condicionado.webp"
+imagemAlt: "Ilustração de um quarto com ventilador de teto girando e ar-condicionado ligado"
+tipo: guia
+popular: 84
+destaque: false
+respostaCurta: "Economiza, desde que você suba a temperatura do ar-condicionado. O ventilador não esfria o ar, mas o vento na pele dá sensação de frescor, e o Departamento de Energia dos EUA estima que, com um ventilador de teto, dá para subir o ar em cerca de 2 °C sem perder conforto. Como o ventilador gasta muito pouco (cerca de 30 W num teto inverter), a troca compensa. Se você ligar os dois e deixar o ar na mesma temperatura, só soma consumo."
+publicado: 2026-12-23
+atualizado: 2026-12-23
+resumo:
+  - "<strong>Economiza só se</strong> você subir a temperatura do ar."
+  - "<strong>Quanto subir:</strong> cerca de 2 °C, de 23 para 25 °C."
+  - "<strong>Melhor par:</strong> ventilador de teto em velocidade baixa."
+  - "<strong>Pás no verão:</strong> sentido que empurra o ar para baixo."
+faq:
+  - q: "Ligar ventilador e ar-condicionado juntos gasta mais?"
+    a: "Só se você deixar o ar na mesma temperatura de antes. O ganho vem de subir o termostato: o ventilador gasta pouco e o ar, um pouco mais quente, gasta menos."
+  - q: "Ventilador de teto ou de coluna junto com o ar?"
+    a: "O de teto é o melhor par: espalha o ar frio de forma uniforme e não ocupa espaço. Um ventilador de coluna, torre ou circulador também ajuda, de preferência em velocidade baixa e apontado para onde as pessoas estão, não para o aparelho de ar."
+  - q: "Para que lado o ventilador de teto deve girar no verão?"
+    a: "No sentido que empurra o ar para baixo. Na maioria dos modelos é o anti-horário, olhando de baixo para cima; muitos controles chamam de modo verão. Fique embaixo dele: se sentir a brisa, está certo."
+  - q: "Ventilador ajuda o ar-condicionado a gelar mais rápido?"
+    a: "Ajuda a espalhar o ar frio e a sentir o frescor antes, mas não aumenta a capacidade do ar. Se o ar-condicionado não dá conta do cômodo, o problema é BTU de menos, não falta de ventilador."
+  - q: "Ventilador com ar-condicionado faz mal?"
+    a: "Não por si. O que incomoda é vento frio forte direto no corpo, principalmente ao dormir, e ar muito seco. Use velocidade baixa, não aponte para o rosto e mantenha os filtros limpos."
+relacionados:
+  - temperatura-ideal-do-ar-condicionado
+  - ventilador-ou-ar-condicionado-qual-gasta-mais
+  - ventilador-de-teto-inverter-vale-a-pena
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
+export const ar = CONSUMO.find((c) => c.slug === 'ar-12000');
+export const teto = CONSUMO.find((c) => c.slug === 'teto-inverter');
+export const coluna = CONSUMO.find((c) => c.slug === 'coluna-40');
+export const arSo = kwhMes(ar.ref, 8);
+export const arMais2 = arSo * (1 - 0.035 * 2);
+export const comTeto = arMais2 + kwhMes(teto.ref, 8);
+export const comColuna = arMais2 + kwhMes(coluna.ref, 8);
+
+Ligar o ventilador com o ar-condicionado parece desperdício: dois aparelhos fazendo a mesma coisa. Mas eles fazem coisas diferentes. O ar-condicionado tira calor do cômodo; o ventilador move o ar, e o vento sobre a pele acelera a evaporação do suor e dá sensação de frescor. Juntos, permitem deixar o ar numa temperatura um pouco mais alta com o mesmo conforto, e aí está a economia. Veja a conta, como posicionar e os erros que anulam o ganho.
+
+## Como funciona a economia
+
+1. **O ventilador gasta pouco:** {teto.ref} W num ventilador de teto inverter, segundo a referência do guia, contra {ar.ref.toLocaleString('pt-BR')} W de um split inverter de 12.000 BTU.
+2. **O vento dá sensação de frescor**, sem baixar a temperatura do cômodo.
+3. **Com essa sensação extra, você sobe o ar** de 23 °C para 25 °C, por exemplo. O Departamento de Energia dos Estados Unidos estima que um ventilador de teto permite subir o termostato em cerca de 2 °C sem perder conforto.
+4. **Cada grau a mais no ar reduz o consumo**: estimativas do setor falam em cerca de 3,5% por grau.
+
+## A conta, com números do guia
+
+Ar-condicionado split inverter de 12.000 BTU ({ar.ref.toLocaleString('pt-BR')} W de referência), 8 horas por dia, 30 dias, no pior caso (compressor sempre ligado), tarifa de exemplo de R$ 0,90/kWh, que varia por distribuidora:
+
+| Cenário | Consumo por mês | Custo por mês |
+|---|---|---|
+| Só o ar, em 23 °C | {fmtKwh(arSo)} | {fmtReais(arSo * TARIFA_EXEMPLO)} |
+| Ar em 25 °C + ventilador de teto inverter | {fmtKwh(comTeto)} | {fmtReais(comTeto * TARIFA_EXEMPLO)} |
+| Ar em 25 °C + ventilador de coluna 40 cm | {fmtKwh(comColuna)} | {fmtReais(comColuna * TARIFA_EXEMPLO)} |
+| Ar e ventilador ligados, ar ainda em 23 °C | {fmtKwh(arSo + kwhMes(teto.ref, 8))} | {fmtReais((arSo + kwhMes(teto.ref, 8)) * TARIFA_EXEMPLO)} |
+
+A economia é real, mas moderada: o maior ganho aparece quando o ventilador permite **desligar o ar parte da noite** ou usar o ar só para "tirar o calor" no começo e deixar o ventilador manter o conforto. Repare também na terceira linha: com um ventilador de coluna de 140 W no máximo, a conta pode até ficar maior que a do ar sozinho. Por isso o ventilador de teto inverter, de cerca de 30 W, é o par ideal; se for usar um de coluna, deixe na velocidade 1, que gasta menos que a potência máxima da ficha.
+
+<Callout tipo="dica" titulo="O jeito que mais economiza">
+  <p>Ligue o ar uma hora antes de dormir, com portas e cortinas fechadas. Quando o quarto estiver fresco, suba para 25 ou 26 °C ou programe o timer para desligar de madrugada, e deixe o ventilador de teto em velocidade baixa a noite toda.</p>
+</Callout>
+
+## Onde posicionar
+
+**Ventilador de teto**
+
+- Velocidade baixa ou média: o objetivo é uma brisa leve, não vento forte.
+- **Sentido verão**, que empurra o ar para baixo (na maioria dos modelos, anti-horário olhando de baixo).
+- Funciona melhor no centro do cômodo, acima da cama ou do sofá.
+
+**Ventilador de coluna, torre ou circulador**
+
+- Aponte para **onde as pessoas estão**, não para o aparelho de ar.
+- Não coloque bem na frente da saída do ar: ele sopra o ar frio para longe antes de ele circular.
+- Em cômodos compridos, um circulador no chão ajuda a levar o ar frio até o outro lado.
+
+## Quando não compensa
+
+- **Cômodo vazio:** o ventilador só refresca quem está nele. Saiu do quarto, desligue.
+- **Ar na mesma temperatura:** ligar os dois sem subir o ar é só somar consumo.
+- **Ventilador potente no máximo:** um de coluna de 140 W pode gastar mais do que a economia que gera no ar.
+- **Ar subdimensionado:** se o aparelho não dá conta do cômodo, o ventilador não resolve. Confira em [quantos BTUs preciso](/climatizadores/quantos-btus-preciso/).
+- **Vento forte frio direto no corpo:** incomoda e resseca. Use velocidade baixa.
+
+## E com climatizador?
+
+Climatizador com ar-condicionado no mesmo cômodo não faz sentido: o climatizador joga umidade no ar que o ar-condicionado acabou de secar. Com ventilador, sim. Veja as diferenças em [climatizador ou ar-condicionado](/climatizadores/climatizador-ou-ar-condicionado/).
+
+## Ventiladores para usar junto com o ar
+
+Os mais avaliados do levantamento no Mercado Livre (podemos receber comissão, sem custo extra para você). Não testamos os aparelhos.
+
+<ProdutoRanking posicao={1} id="v112" selo="Teto inverter" resumo="Ventisol Wind Inverter de 90 cm, bivolt, com controle remoto e 30 W na ficha. Mais de 19 mil avaliações." pros={["Gasta muito pouco", "Controle remoto: troca velocidade da cama"]} contras={["Sem luminária"]} paraQuem="Quarto com ar-condicionado." />
+
+<ProdutoRanking posicao={2} id="v113" resumo="Ventisol Mistral Inverter com LED e controle remoto, 30 W na ficha e 96 cm de diâmetro." pros={["Luminária LED", "30 W"]} contras={["Mais caro que o Wind"]} paraQuem="Quem quer trocar o lustre por ventilador." />
+
+<ProdutoRanking posicao={3} id="v31" selo="Sem furar o teto" resumo="Wap Air Silence de torre, oscilante, com controle remoto e 70 W na ficha." pros={["Não precisa de instalação", "Vento suave"]} contras={["Gasta mais que um teto inverter"]} paraQuem="Quem mora de aluguel e não pode instalar ventilador de teto." />
+
+Mais opções em [melhor ventilador de teto](/comparativos/melhor-ventilador-de-teto/) e [ventilador de teto inverter vale a pena?](/tipos-de-ventilador/ventilador-de-teto-inverter-vale-a-pena/). Para a temperatura certa do ar, veja [qual a temperatura ideal do ar-condicionado](/energia/temperatura-ideal-do-ar-condicionado/).
+
+<Callout tipo="perigo" titulo="Instalação do ventilador de teto">
+  <p>Ventilador de teto precisa de fixação firme na laje ou em caixa própria, com o disjuntor desligado durante a instalação. Se não tiver experiência com eletricidade, chame um profissional. Veja o passo a passo em <a href="/dicas/como-instalar-ventilador-de-teto/">como instalar ventilador de teto</a>.</p>
+</Callout>

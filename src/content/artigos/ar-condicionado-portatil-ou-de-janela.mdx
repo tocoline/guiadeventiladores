@@ -1,0 +1,117 @@
+---
+title: "Ar-condicionado portátil ou de janela: qual é melhor, gasta menos e gela mais?"
+seoTitle: "Ar-condicionado portátil ou de janela: qual é melhor?"
+description: "Portátil ou de janela? Compare preço, instalação, barulho, consumo e quanto cada um gela de verdade, com os modelos mais vendidos e quando escolher cada um."
+categoria: comparativos
+subcategoria: "Ar-condicionado"
+palavraChave: "ar condicionado portátil ou de janela"
+palavrasSecundarias: ["ar condicionado portátil ou janela qual o melhor", "portátil ou janela gasta menos", "ar portátil vs ar de janela", "qual ar condicionado não precisa de instalação", "ar condicionado para apartamento alugado"]
+tags: ["ar-condicionado", "portátil", "janela", "comparativo", "aluguel"]
+imagem: "/img/capas/ar-condicionado-portatil-ou-de-janela.webp"
+imagemAlt: "Ilustração comparando um ar-condicionado portátil com mangueira e um ar-condicionado de janela na parede"
+tipo: comparativo
+popular: 82
+destaque: false
+respostaCurta: "Se você pode abrir ou já tem um vão na parede, o ar de janela é melhor: é mais barato, rende o BTU da ficha e costuma fazer menos barulho que o portátil. O portátil vale quando não dá para mexer na parede (aluguel, condomínio que não permite) ou quando você quer levar o aparelho de um cômodo para outro. No levantamento de 23/12/2026, um de janela de 10.000 BTU sai por cerca de R$ 1.930 e um portátil de 10.000 BTU por cerca de R$ 2.000 a R$ 3.000."
+publicado: 2026-12-23
+atualizado: 2026-12-23
+resumo:
+  - "<strong>Janela:</strong> mais barato, rende mais, precisa de vão."
+  - "<strong>Portátil:</strong> sem obra, muda de cômodo, rende menos."
+  - "<strong>Barulho:</strong> os dois são mais altos que um split."
+  - "<strong>Aluguel:</strong> portátil, se não puder abrir vão."
+faq:
+  - q: "Qual gela mais, portátil ou de janela?"
+    a: "Com o mesmo BTU, o de janela tende a gelar mais, porque o calor sai direto pela parte de trás, fora do cômodo. No portátil, o calor sai por uma mangueira, e frestas na vedação da janela deixam parte do ar quente voltar."
+  - q: "Qual gasta menos energia?"
+    a: "As potências das fichas são parecidas: cerca de 1.000 a 1.150 W nos de janela de 7.500 a 10.000 BTU e de 1.150 a 1.960 W nos portáteis de 10.000 a 12.000 BTU. Como o de janela rende mais com o mesmo BTU, ele costuma atingir a temperatura antes e desligar o compressor mais cedo."
+  - q: "Qual faz menos barulho?"
+    a: "Depende do modelo. No levantamento, os de janela vão de 49 a 63 dB nas fichas e os portáteis informados de 52 a 56 dB. O de janela tem a vantagem de a parte mais barulhenta (ventilador do condensador) ficar do lado de fora."
+  - q: "Posso usar ar portátil em apartamento alugado?"
+    a: "Sim, é a principal vantagem dele. Basta uma janela ou basculante para a mangueira e o kit de vedação. Confira só se a tomada aguenta a potência do aparelho."
+  - q: "E se eu puder instalar um split?"
+    a: "Se o imóvel permite, o split inverter costuma ser a melhor opção para uso diário: mais silencioso e econômico. Janela e portátil fazem mais sentido quando o split não é possível ou quando o orçamento não cobre aparelho mais instalação."
+relacionados:
+  - ar-condicionado-de-janela-vale-a-pena
+  - melhor-ar-condicionado-portatil
+  - quantos-btus-preciso
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
+export const janela = CONSUMO.find((c) => c.slug === 'ar-janela');
+export const portatil = CONSUMO.find((c) => c.slug === 'ar-portatil');
+
+Quem não pode (ou não quer) instalar um split acaba nesta dúvida: ar de janela ou portátil? Os dois são ar-condicionado de verdade, com compressor e gás, e os dois dispensam a unidade externa. Mas funcionam de jeitos diferentes, e isso muda quanto gelam, quanto custam e onde podem ser usados. Abaixo está a comparação ponto a ponto, com os modelos mais avaliados do Mercado Livre em 23/12/2026. Não testamos os aparelhos.
+
+## A diferença em uma frase
+
+- **Janela:** uma caixa atravessada na parede; a frente esfria o cômodo e a parte de trás joga o calor para fora.
+- **Portátil:** uma caixa com rodinhas dentro do cômodo; o calor sai por uma **mangueira** que precisa passar por uma janela.
+
+## Comparação ponto a ponto
+
+| | Ar de janela | Ar portátil |
+|---|---|---|
+| Instalação | Vão na parede ou janela, com apoio | Só passar a mangueira pela janela |
+| Mexe na parede | Sim (ou numa janela adaptada) | Não |
+| Rende o BTU da ficha | Sim | Menos, se a vedação deixa ar quente voltar |
+| Ruído informado no levantamento | 49 a 63 dB | 52 a 56 dB |
+| Potência nas fichas | 1.000 a 1.150 W (7.500 a 10.000 BTU) | 1.150 a 1.960 W (10.000 a 12.000 BTU) |
+| Preço no levantamento | Cerca de R$ 1.660 a R$ 2.970 | Cerca de R$ 2.000 a R$ 4.000 |
+| Muda de cômodo | Não, na prática | Sim |
+| Ocupa espaço no chão | Não | Sim |
+| Aluguel e condomínio | Muitas vezes proibido | Costuma ser aceito |
+
+## Quanto cada um gasta
+
+Referências do guia, 8 horas por dia, 30 dias, tarifa de exemplo de R$ 0,90/kWh (varia por distribuidora):
+
+| Aparelho | Referência | Por mês | Custo por mês |
+|---|---|---|---|
+| {janela.nome} | {janela.ref.toLocaleString('pt-BR')} W | {fmtKwh(kwhMes(janela.ref, 8))} | {fmtReais(kwhMes(janela.ref, 8) * TARIFA_EXEMPLO)} |
+| {portatil.nome} | {portatil.ref.toLocaleString('pt-BR')} W | {fmtKwh(kwhMes(portatil.ref, 8))} | {fmtReais(kwhMes(portatil.ref, 8) * TARIFA_EXEMPLO)} |
+
+Os valores consideram o compressor ligado o tempo todo, o pior caso. A diferença real está no rendimento: o de janela costuma chegar à temperatura antes e desligar o compressor mais cedo.
+
+## Quando escolher o ar de janela
+
+- Já existe um **vão de ar** na parede (comum em prédios e casas antigas).
+- Você é dono do imóvel ou o condomínio permite.
+- O cômodo é um **quarto ou escritório** de até cerca de 16 m².
+- Você quer **pagar menos** por BTU.
+
+Mais detalhes em [ar-condicionado de janela vale a pena?](/climatizadores/ar-condicionado-de-janela-vale-a-pena/).
+
+## Quando escolher o portátil
+
+- Você **mora de aluguel** e não pode furar a parede.
+- O condomínio **não permite** mexer na fachada.
+- Você quer **levar o aparelho** da sala para o quarto à noite.
+- A janela é de correr ou basculante e não dá para encaixar um ar de janela.
+
+Veja os modelos em [melhor ar-condicionado portátil](/comparativos/melhor-ar-condicionado-portatil/).
+
+<Callout tipo="dica" titulo="O segredo do portátil é a vedação">
+  <p>Use o kit de vedação que vem com o aparelho e feche bem a fresta da janela em volta da mangueira. Mantenha a mangueira curta, reta e sem dobras. Uma vedação ruim faz o portátil render bem menos do que o BTU sugere.</p>
+</Callout>
+
+## Os mais avaliados de cada tipo
+
+Ranking do levantamento no Mercado Livre em 23/12/2026. Podemos receber comissão pelas compras, sem custo extra para você.
+
+<ProdutoRanking posicao={1} id="v176" selo="Janela mais avaliado" resumo="Consul de janela 7.500 BTU mecânico, 49 dB e selo A na ficha, com quase 4,9 mil avaliações." pros={["Muito avaliado", "Baixo ruído informado"]} contras={["Sem controle remoto"]} paraQuem="Quartos de até 12 m² com vão na parede." />
+
+<ProdutoRanking posicao={2} id="v177" selo="Janela 10.000 BTU" resumo="Kian de janela 10.000 BTU eletrônico, 110 V, com controle remoto, timer e função dormir." pros={["Preço baixo para 10.000 BTU", "Controle remoto"]} contras={["63 dB na ficha"]} paraQuem="Quartos maiores ou com sol." />
+
+<ProdutoRanking posicao={3} id="v147" selo="Portátil mais avaliado" resumo="Hisense portátil 12.000 BTU com Wi-Fi, 1.150 W, 56 dB e selo A, segundo a ficha." pros={["Mais de 1,2 mil avaliações", "Wi-Fi", "Menor potência entre os de 12.000"]} contras={["Só frio"]} paraQuem="Quem mora de aluguel." />
+
+<ProdutoRanking posicao={4} id="v175" selo="Portátil barato" resumo="Gallant portátil 10.000 BTU, 127 V, gás R32, controle remoto, timer, função dormir e desumidificação, segundo o anúncio." pros={["Um dos portáteis mais baratos", "Nota 4,7"]} contras={["Poucas informações de consumo na ficha"]} paraQuem="Quartos de até cerca de 15 m²." />
+
+## E o climatizador?
+
+Climatizador não é ar-condicionado: não tem compressor e não baixa a temperatura do cômodo da mesma forma. Ele refresca bem em clima seco e gasta muito menos. Se o orçamento não cobre um ar-condicionado, compare em [climatizador ou ar-condicionado](/climatizadores/climatizador-ou-ar-condicionado/).
+
+<Callout tipo="perigo" titulo="Tomada e circuito">
+  <p>Ar de janela e portátil puxam mais de 1.000 W. Ligue direto em tomada adequada, sem benjamim nem extensão, e confira a voltagem antes de comprar. Se a tomada esquenta ou o disjuntor desarma, pare de usar e chame um eletricista.</p>
+</Callout>

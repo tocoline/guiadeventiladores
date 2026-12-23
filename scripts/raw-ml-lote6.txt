@@ -1,0 +1,18 @@
+MLB16034084~ar-portatil~Midea~Springer MPH-12CRV~~1500 W~~~Sim~A~~~4.6~266~3270.98~714444-MLA99508300712_112025-O.webp~Ar Condicionado Portátil Springer Midea 12.000 Btus Frio Cor Branco~~~~~ar-portatil~12000~Não~
+MLB62843601~ar-portatil~Gallant~GAP10PCCA~~~~~Sim~~~~4.7~150~1999~647675-MLA99908701974_122025-O.webp~Ar Condicionado Portátil Gallant 10000 Btus Frio R32 127v~~~~~ar-portatil~10000~~
+MLB28639385~ar-janela~Consul~CCB07FB mecânico~~1000 W~~~Não~A~~~4.8~4888~2229.9~712967-MLA99388471618_112025-O.webp~Ar Condicionado Janela Consul 7500btus Frio Mecânico CCB07FB Branco~~~~~ar-janela~7500~Não~
+MLB62330282~ar-janela~Kian~KV-ACJ eletrônico~~~~~Sim~A~~~4.8~1555~1927~898724-MLA98407962152_112025-O.webp~Ar Condicionado De Janela Eletrônico Frio Com Controle Remoto 10000 Btu 110v - Kian~~~~~ar-janela~10000~Não~
+MLB29726139~ar-janela~Hisense~Janela Wi-Fi 10.000~~1150 W~~~Sim~A~~~4.8~690~2777~767008-MLA100070014641_122025-O.webp~Ar Condicionado De Janela Wi-fi Hisense 10.000 Btus Frio Branco~~~~~ar-janela~10000~Não~
+MLB69001738~ar-janela~Consul~CCK07CB Inverter~~~~~Não~A~~~4.7~306~2969.9~885441-MLA110194609082_052026-O.webp~Ar Condicionado Janela Consul 7k Frio Inverter CCK07CB Bivolt Branco~~~~~ar-janela~7000~Sim~
+MLB69238649~ar-janela~Consul~CCN10GB eletrônico~~~~~Sim~A~~~4.8~236~2909.9~996036-MLA110356285492_052026-O.webp~Ar Condicionado Janela Consul 10k Frio Eletrônico CCN10GB 110v~~~~~ar-janela~10000~Não~
+MLB50563522~ar-janela~Hisense~Janela eletrônico 8.500~~1150 W~~~Sim~A~~~4.7~122~1659~885947-MLA85310866879_052025-O.webp~Ar Condicionado Janela Eletrônico Hisense 8500 Btus Branco~~~~~ar-janela~8500~Não~
+MLB48726680~ar-janela~Hisense~AW-12CR2~~~~~Sim~A~~~4.8~107~1999~694916-MLA117270107870_102026-O.webp~Ar Condicionado Janela Hisense 12.000 Btus Frio AW12CR2 Branco~~~~~ar-janela~12000~Não~
+MLB67625920~ar-janela~Midea~Janela mecânico 10.000~~~~~Não~~~~4.9~102~2072.74~627592-MLA118274403870_102026-O.webp~Ar Condicionado Janela Midea 10.000 BTU/h Frio 220V Manual~~~~~ar-janela~10000~Não~
+MLB39766331~climatizador~Wap~Air Fresh torre~~90 W~~~Não~A~~3~4.8~7467~569~878415-MLA96100900769_102025-O.webp~Climatizador De Ar Wap Air Fresh 4 Em 1 De Torre 127V Cinza 90W 3L Bolsas De Gel~~~~~~~~
+MLB43402012~climatizador~Wap~Clima Control Digital~~100 W~~~Sim~A~~~4.6~4062~504~727030-MLA99925692399_112025-O.webp~Climatizador de Ar Wap Clima Control Digital Com 3 Velocidades e Painel Digital Touch~~~~~~~~
+MLB19768081~climatizador~Midea~AKAF2~~60 W~~~Sim~A~~~4.8~3560~654.15~671917-MLA99442019644_112025-O.webp~Climatizador De Ar Midea Akaf2 Com Controle Remoto Branco~~~~~~~~
+MLB41268469~climatizador~Britânia~BCL70~~250 W~~~~A~~70~4.8~2260~1399.9~997965-MLA99985120117_112025-O.webp~Climatizador De Ar Britânia Bcl70 70 Litros 4 Em 1 Cinza~~~~~~~~
+MLB19678141~climatizador~Ventisol~CLIN35 Pro~~150 W~~~Não~~~35~4.6~2050~819~739266-MLA99963019293_112025-O.webp~Climatizador Ventisol 35 L Clin 35 Pro~~~~~~~~
+MLB21003965~climatizador~Elgin~Big Air 65 L~~182 W~~~Não~A~~65~4.8~1175~1299~926495-MLU70045057404_062023-O.webp~Climatizador De Ar Big Air 65 Litros Elgin Cinza~~~~~~~~
+MLB63138902~climatizador~Symphony~Ventus 7i~~80 W~~~Sim~A~~7~4.6~434~414~766506-MLA101263098913_122025-O.webp~Climatizador Portátil Symphony Ventus 7i Branco de 7 Litros~~~~~~~~
+MLB62151784~climatizador~Midea~ACCM341~~220 W~~~Não~A~~34,5~4.8~296~899.9~624078-MLA98375848073_112025-O.webp~Climatizador De Ar 34,5l Midea Cinza~~~~~~~~

@@ -1,7 +1,7 @@
 import dados from '../data/produtos.json';
 import { VITRINES, VITRINE_POR_CATEGORIA, type Vitrine } from '../data/vitrines';
 
-export type TipoVentilador = 'coluna' | 'mesa' | 'parede' | 'teto' | 'torre' | 'circulador' | 'climatizador' | 'mini' | 'cortina' | 'exaustor' | 'ar-portatil';
+export type TipoVentilador = 'coluna' | 'mesa' | 'parede' | 'teto' | 'torre' | 'circulador' | 'climatizador' | 'mini' | 'cortina' | 'exaustor' | 'ar-portatil' | 'ar-janela';
 
 export type ProdutoML = {
   id: string;
@@ -30,11 +30,16 @@ export type ProdutoML = {
   largura?: number | null; // cm (cortina de ar)
   luz?: boolean; // ventilador de teto com luminária ou LED
   retratil?: boolean; // pás retráteis
-  btu?: number | null; // capacidade (ar-condicionado portátil)
+  btu?: number | null; // capacidade (ar-condicionado portátil ou de janela)
+  inverter?: boolean;
+  quenteFrio?: boolean;
+  indisponivel?: boolean;
 };
 
 // Só entram produtos que já têm link de afiliado.
-export const PRODUTOS: ProdutoML[] = (dados as ProdutoML[]).filter((p) => p.link && p.img);
+export const PRODUTOS: ProdutoML[] = (dados as ProdutoML[]).filter((p) => p.link && p.img && !p.indisponivel);
+/** Inclui os indisponíveis (para artigos antigos que ainda citam o id). */
+export const TODOS: ProdutoML[] = (dados as ProdutoML[]).filter((p) => p.link && p.img);
 /** Todos os aparelhos (ventiladores, circuladores, climatizadores e minis) com link. */
 export const VENTILADORES = PRODUTOS.filter((p) => p.tipo);
 export const produto = (id: string) => PRODUTOS.find((p) => p.id === id);
@@ -78,7 +83,7 @@ export const fmtAval = (n: number | null | undefined) => (n == null ? '' : n >= 
 export const fmtPreco = (n: number | null | undefined) => (n == null ? '' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }));
 export const fmtNum = (n: number | null | undefined, d = 1) => (n == null ? '—' : n.toLocaleString('pt-BR', { maximumFractionDigits: d }));
 export const fmtData = (iso?: string) => (iso ? new Date(iso + 'T12:00:00Z').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }) : '');
-export const NOMES_TIPO: Record<string, string> = { coluna: 'Coluna', mesa: 'Mesa', parede: 'Parede', teto: 'Teto', torre: 'Torre', circulador: 'Circulador', climatizador: 'Climatizador', mini: 'Mini / portátil', cortina: 'Cortina de ar', exaustor: 'Exaustor', 'ar-portatil': 'Ar-condicionado portátil' };
+export const NOMES_TIPO: Record<string, string> = { coluna: 'Coluna', mesa: 'Mesa', parede: 'Parede', teto: 'Teto', torre: 'Torre', circulador: 'Circulador', climatizador: 'Climatizador', mini: 'Mini / portátil', cortina: 'Cortina de ar', exaustor: 'Exaustor', 'ar-portatil': 'Ar-condicionado portátil', 'ar-janela': 'Ar-condicionado de janela' };
 export const nomeTipo = (t?: string) => NOMES_TIPO[t ?? ''] ?? '';
 /** Recursos de destaque, para chips e tabelas. */
 export const recursos = (p: ProdutoML) => [p.industrial && p.tipo !== 'cortina' && p.tipo !== 'exaustor' ? 'Industrial' : '', p.controle ? 'Controle remoto' : '', p.oscilacao && p.tipo !== 'teto' ? 'Oscila' : '', p.agua ? `Reservatório ${fmtNum(p.agua)} L` : '', p.luz ? 'Luminária' : '', p.retratil ? 'Pás retráteis' : ''].filter(Boolean);
@@ -94,6 +99,7 @@ export function nomeCurto(p: ProdutoML): string {
 
 // Escolhe a vitrine mais relacionada a um texto (nome de produto, palavra-chave ou tags do artigo).
 const REGRAS: [RegExp, string][] = [
+  [/ar-condicionado de janela|ar condicionado de janela|ar de janela/i, 'ar-condicionado-de-janela'],
   [/ar-condicionado port|ar condicionado port|ar port[aá]til/i, 'ar-condicionado-portatil'],
   [/recarreg|bateria|camping|acampamento|falta de (luz|energia)|solar/i, 'ventilador-recarregavel'],
   [/para carro|automotivo|12 ?v\b/i, 'ventilador-para-carro'],

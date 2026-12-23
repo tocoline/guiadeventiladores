@@ -1,0 +1,115 @@
+---
+title: "Qual a temperatura ideal do ar-condicionado? Para economizar, dormir e no calor forte"
+seoTitle: "Temperatura ideal do ar-condicionado: economia, dormir e verão"
+description: "Qual a temperatura ideal do ar-condicionado? Por que 23 °C é a recomendação, quanto cada grau a menos pesa na conta e o ajuste para dormir, bebê e dias de 40 °C."
+categoria: energia
+subcategoria: "Ar-condicionado"
+palavraChave: "temperatura ideal do ar condicionado"
+palavrasSecundarias: ["temperatura ideal do ar condicionado para economizar", "temperatura ideal do ar condicionado para dormir", "ar condicionado 17 graus gela mais rápido", "temperatura ar condicionado bebê", "ar condicionado em 23 graus gasta muito"]
+tags: ["ar-condicionado", "temperatura", "economia", "conta de luz", "sono"]
+imagem: "/img/capas/temperatura-ideal-do-ar-condicionado.webp"
+imagemAlt: "Ilustração de um controle remoto de ar-condicionado marcando 23 graus"
+tipo: guia
+popular: 87
+destaque: false
+respostaCurta: "Para conforto e economia, a recomendação mais usada no Brasil, inclusive pelo Procel, é deixar o ar-condicionado em torno de 23 °C no verão, numa faixa de 23 a 25 °C. Cada grau a menos aumenta o consumo; estimativas do setor falam em cerca de 3,5% por grau. Colocar em 17 ou 18 °C não gela mais rápido: o aparelho só demora mais para desligar o compressor. Para dormir, 23 a 25 °C com o modo dormir costuma funcionar bem."
+publicado: 2026-12-23
+atualizado: 2026-12-23
+resumo:
+  - "<strong>Verão:</strong> 23 a 25 °C."
+  - "<strong>17 °C não gela mais rápido:</strong> só gasta mais."
+  - "<strong>Cada grau a menos:</strong> cerca de 3,5% a mais de consumo."
+  - "<strong>Com ventilador de teto:</strong> dá para subir uns 2 °C."
+faq:
+  - q: "Ar-condicionado em 17 graus gela mais rápido?"
+    a: "Não. O compressor trabalha na mesma potência até atingir a temperatura escolhida; em 17 °C ele só demora muito mais para chegar lá e desligar (ou reduzir, no inverter). O resultado é mais consumo e ar frio demais."
+  - q: "Ar-condicionado em 23 graus gasta muito?"
+    a: "Gasta menos que em temperaturas mais baixas. O consumo depende da potência do aparelho, do tamanho e do isolamento do cômodo e de quantas horas fica ligado. Com a referência do guia de 950 W para um split inverter de 12.000 BTU, 8 horas por dia dariam cerca de 228 kWh por mês no pior caso, com o compressor sempre ligado."
+  - q: "Qual a temperatura ideal do ar para dormir?"
+    a: "Muita gente dorme bem entre 23 e 25 °C, com o modo dormir (que sobe a temperatura aos poucos durante a noite). Um estudo com idosos em Boston, citado por especialistas em sono, encontrou sono mais eficiente com o quarto entre 20 e 25 °C. O mais importante é evitar o vento frio direto no corpo."
+  - q: "Qual a temperatura do ar-condicionado para bebê?"
+    a: "Siga a orientação do pediatra. Em geral, recomenda-se temperatura amena (sem frio excessivo), roupa adequada, filtro limpo e vento que não bata direto no berço. Veja também o nosso guia de ventilador para quarto de bebê."
+  - q: "E quando faz 40 °C lá fora?"
+    a: "Uma diferença muito grande entre dentro e fora causa choque térmico ao sair e faz o aparelho trabalhar no limite. Em dias extremos, 24 a 25 °C já dão alívio. Feche cortinas e ligue o ar antes de o cômodo esquentar demais."
+  - q: "Ar-condicionado no modo ventilar gasta?"
+    a: "Bem menos, porque o compressor fica desligado e só o ventilador interno funciona. Mas nesse modo ele não resfria: só movimenta o ar, como um ventilador."
+relacionados:
+  - ventilador-com-ar-condicionado
+  - quantos-btus-preciso
+  - ventilador-ou-ar-condicionado-qual-gasta-mais
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
+export const ar = CONSUMO.find((c) => c.slug === 'ar-12000');
+export const teto = CONSUMO.find((c) => c.slug === 'teto-inverter');
+
+O controle remoto do ar-condicionado vira motivo de briga em muitas casas no verão: uns querem 18 °C, outros reclamam do frio e da conta. A boa notícia é que existe uma faixa que equilibra conforto e economia, e ela não é a mais baixa do controle. Abaixo você vê de onde vem a recomendação de 23 °C, quanto cada grau pesa na conta e o ajuste certo para dormir, para bebês e para os dias de calor extremo.
+
+## A resposta curta: 23 °C
+
+A recomendação mais repetida no Brasil, inclusive em campanhas do Procel (programa de eficiência energética do governo federal), é **23 °C no verão**. A faixa de **23 a 25 °C** atende a maioria das pessoas com roupa leve. Abaixo disso, o conforto quase não aumenta, mas o consumo sobe a cada grau.
+
+| Situação | Temperatura sugerida |
+|---|---|
+| Dia comum de verão | 23 a 24 °C |
+| Dormir (com modo dormir) | 23 a 25 °C |
+| Calor extremo lá fora (35 a 40 °C) | 24 a 25 °C |
+| Com ventilador de teto ligado junto | 25 a 26 °C |
+| Escritório com muita gente | 23 a 24 °C |
+
+## O mito do 17 °C
+
+Colocar o ar no mínimo **não gela o cômodo mais rápido**. O ar-condicionado retira calor sempre no mesmo ritmo máximo até chegar à temperatura escolhida. A diferença é que:
+
+- em **23 °C**, ele chega lá e desliga o compressor (convencional) ou reduz a rotação (inverter);
+- em **17 °C**, ele continua trabalhando no máximo por muito mais tempo, às vezes sem nunca chegar lá.
+
+Resultado: mais consumo, ar frio demais, garganta seca e choque térmico ao sair do cômodo.
+
+## Quanto cada grau pesa na conta
+
+Estimativas do setor de climatização indicam algo em torno de **3,5% a mais de consumo para cada grau a menos**. Em números redondos, passar de 23 °C para 18 °C pode aumentar o gasto em cerca de 15% a 20%, dependendo do aparelho e do cômodo.
+
+Para ter uma ideia do tamanho da conta, a referência do guia para um split inverter de 12.000 BTU é de {ar.ref.toLocaleString('pt-BR')} W. Ligado 8 horas por dia, no pior caso (compressor sempre ligado), seriam {fmtKwh(kwhMes(ar.ref, 8))} por mês, ou {fmtReais(kwhMes(ar.ref, 8) * TARIFA_EXEMPLO)} com a tarifa de exemplo de R$ 0,90/kWh (a sua varia por distribuidora). Um ventilador de teto inverter, para comparar, fica em {fmtKwh(kwhMes(teto.ref, 8))} por mês nas mesmas 8 horas.
+
+## O truque do ventilador de teto
+
+O ventilador não esfria o ar, mas o vento sobre a pele aumenta a sensação de frescor. O Departamento de Energia dos Estados Unidos estima que, com um ventilador de teto ligado, dá para subir o termostato do ar em cerca de 2 °C sem perder conforto. Na prática: em vez de 23 °C sozinho, **25 °C com o ventilador de teto em velocidade baixa**. O ventilador gasta uma fração do ar-condicionado. Veja como fazer em [ventilador com ar-condicionado](/energia/ventilador-com-ar-condicionado/).
+
+## Temperatura para dormir
+
+O corpo precisa perder um pouco de calor para pegar no sono, e quarto quente aumenta os despertares. Mas frio demais também atrapalha. Um estudo feito em Boston com idosos encontrou sono mais eficiente com o quarto entre 20 e 25 °C. Para a maioria, funciona assim:
+
+1. Ligue o ar **meia hora antes de deitar**, em 23 °C.
+2. Ative o **modo dormir** (sleep), que sobe a temperatura aos poucos durante a noite.
+3. **Direcione a aleta** para não soprar direto na cama.
+4. Use o **timer** para desligar de madrugada, quando a temperatura de fora cai.
+
+Sem ar-condicionado no quarto, veja [como dormir no calor](/saude/como-dormir-no-calor/).
+
+<Callout tipo="atencao" titulo="Bebês, idosos e pessoas com doenças respiratórias">
+  <p>Siga a orientação do médico. Em geral, evite frio excessivo e vento direto, mantenha o filtro limpo e vista a criança de acordo com a temperatura do quarto. Veja também <a href="/saude/ventilador-para-quarto-de-bebe/">ventilador para quarto de bebê</a>.</p>
+</Callout>
+
+## Erros que aumentam a conta
+
+- **Deixar porta ou janela aberta** com o ar ligado.
+- **Filtro sujo:** o aparelho força mais para fazer o mesmo frio.
+- **Sol batendo no cômodo** sem cortina ou persiana.
+- **Aparelho subdimensionado:** se o BTU é pequeno para o cômodo, ele trabalha no máximo o tempo todo, em qualquer temperatura. Confira em [quantos BTUs preciso](/climatizadores/quantos-btus-preciso/).
+- **Ligar e desligar toda hora** nos modelos inverter: eles economizam justamente quando ficam ligados em rotação baixa.
+
+## Mecânico não tem graus: e agora?
+
+Aparelhos de janela mecânicos têm um botão de 1 a 7 (ou parecido), sem indicar °C. Comece no meio da escala e ajuste até ficar confortável; se o compressor nunca desliga, a temperatura escolhida está baixa demais para o cômodo. Saiba mais em [ar-condicionado de janela vale a pena?](/climatizadores/ar-condicionado-de-janela-vale-a-pena/).
+
+## Ventilador de teto para usar junto
+
+Ventiladores de teto inverter gastam pouco e permitem subir a temperatura do ar. Opções do levantamento (podemos receber comissão, sem custo extra para você):
+
+<ProdutoRanking posicao={1} id="v112" selo="Mais avaliado" resumo="Ventisol Wind Inverter: 90 cm, bivolt, controle remoto e 30 W na ficha, com mais de 19 mil avaliações." pros={["30 W: gasta muito pouco", "Muito avaliado", "Controle remoto"]} contras={["Sem luminária"]} paraQuem="Quarto com ar-condicionado." />
+
+<ProdutoRanking posicao={2} id="v25" resumo="Ventisol Aires Inverter com controle remoto e 30 W na ficha, nota 4,8 com mais de 11 mil avaliações." pros={["30 W", "Controle remoto"]} contras={["Confira o diâmetro para o tamanho do cômodo"]} paraQuem="Quartos e salas pequenas." />
+
+Mais modelos em [melhor ventilador de teto](/comparativos/melhor-ventilador-de-teto/) e em [ventilador de teto inverter vale a pena?](/tipos-de-ventilador/ventilador-de-teto-inverter-vale-a-pena/).
