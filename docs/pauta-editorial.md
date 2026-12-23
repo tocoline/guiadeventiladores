@@ -39,3 +39,6 @@ Ventilador de pescoço ficou de fora: poucos anúncios de catálogo com avaliaç
 - como limpar ventilador de torre
 - climatizador Ventisol, Midea, Wap
 - melhor ventilador Mondial / Ventisol; ventilador industrial
+
+## Links entre guias (23/12/2026)
+Artigos-ponte: ventiladores conta-de-luz-no-verao e ventilador-para-cozinha; micro-ondas como-cozinhar-sem-fogao; airfryers eletrodomesticos-para-kitnet; piscinas petiscos-para-piscina. Links de volta em artigos relacionados de cada guia.
