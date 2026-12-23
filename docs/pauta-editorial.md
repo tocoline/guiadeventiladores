@@ -43,7 +43,7 @@ Artigos: ventilador-de-teto-gasta-muita-energia, qual-ventilador-gasta-menos-ene
 ## Lote 8 (23/12/2026): marcas, teto por cômodo e dúvidas de uso
 Levantamento de 10 produtos (v205–v214): Mondial Super Turbo com controle, Philips Walita CX1525, Ventisol Turbo 10 pás com controle, torres Ventisol Fênix e Hivento, tetos Ventex Valen, Hilife Air Wind e Air Prius, Fansvento 107 cm e Ventilow Luna. Mais 41 preços reconferidos.
 Artigos: melhor-marca-de-ventilador, melhor-ventilador-de-coluna-com-controle-remoto, ventilador-turbo-vale-a-pena, ventilador-de-teto-para-quarto, ventilador-de-teto-para-sala, ventilador-de-teto-silencioso, quanto-tempo-o-ventilador-pode-ficar-ligado, ventilador-para-cachorro, ventilador-de-coluna-ou-de-mesa, ventilador-para-escritorio.
-Ventilador para caminhão (24 V) ficou de fora: poucos produtos de catálogo com avaliações.
+Ventilador para caminhão (24 V) publicado com anúncios de vendedores (links /up/ e produto.mercadolivre), não só catálogo: v215–v221. montar-produtos.py aceita URL completa no primeiro campo do bruto.
 
 ## Próximos temas (autocomplete)
 - ventilador para cachorro (faz mal?); exaustor para churrasqueira; ventilador de pescoço (quando houver produtos de catálogo); ar-condicionado portátil quente e frio; ar de janela 220 V x 110 V; climatizador barulhento; ventilador para caminhão (24 V); ventilador mondial ou arno/wap/ventisol; ventilador de coluna com controle remoto; climatizador Elgin/Britânia é bom; ventilador de teto para quarto pequeno
