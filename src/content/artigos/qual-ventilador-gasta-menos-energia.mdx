@@ -1,0 +1,105 @@
+---
+title: "Qual ventilador gasta menos energia? Ranking de consumo por tipo e os mais econômicos"
+seoTitle: "Qual ventilador gasta menos energia? Ranking por tipo e modelos"
+description: "Qual ventilador gasta menos energia: teto inverter, torre, mesa ou coluna? Ranking por consumo em watts, custo por mês e modelos bons e econômicos."
+categoria: energia
+subcategoria: "Consumo"
+palavraChave: "qual ventilador gasta menos energia"
+palavrasSecundarias: ["ventilador bom e econômico", "ventilador mais econômico", "ventilador que gasta pouca energia", "ventilador econômico e potente", "ventilador de 30 cm gasta menos", "selo procel ventilador"]
+tags: ["consumo", "economia", "ranking", "conta de luz", "energia"]
+imagem: "/img/capas/qual-ventilador-gasta-menos-energia.webp"
+imagemAlt: "Ilustração de três ventiladores lado a lado com um medidor de energia"
+tipo: tabela
+popular: 85
+destaque: false
+respostaCurta: "O ventilador que menos gasta é o de teto inverter (cerca de 30 W), seguido do de torre (35 a 70 W) e dos de mesa ou coluna de 30 cm (50 a 80 W). Os de 40 cm, os mais vendidos, ficam em 120 a 160 W. Para economizar sem perder vento, escolha o menor tamanho que atende o cômodo, use a velocidade mais baixa confortável e prefira teto inverter se puder instalar."
+publicado: 2026-12-23
+atualizado: 2026-12-23
+resumo:
+  - "<strong>Mais econômico:</strong> teto inverter, cerca de 30 W."
+  - "<strong>Sem instalação:</strong> torre ou mesa/coluna de 30 cm."
+  - "<strong>40 cm:</strong> 120 a 160 W, ainda barato de usar."
+  - "<strong>Velocidade 1</strong> gasta menos que a potência da ficha."
+faq:
+  - q: "Ventilador de 30 cm gasta menos que o de 40 cm?"
+    a: "Sim, bem menos. As fichas do levantamento mostram cerca de 50 a 80 W nos de 30 cm e 120 a 160 W nos de 40 cm. Mas o de 30 cm também venta menos: para um quarto médio, o de 40 cm em velocidade baixa pode ser mais confortável."
+  - q: "Ventilador com mais pás gasta mais?"
+    a: "Não necessariamente. O consumo depende do motor; mais pás mudam o tipo de vento e o ruído. No levantamento, ventiladores de 6 e 8 pás de 40 cm da mesma marca informam a mesma potência (140 W)."
+  - q: "Ventilador de torre é econômico?"
+    a: "É. As fichas do levantamento vão de cerca de 35 a 70 W, menos que um de coluna de 40 cm. O vento é mais suave e concentrado."
+  - q: "Existe selo Procel em ventilador?"
+    a: "Ventiladores de mesa, coluna e parede e os de teto têm etiqueta do Inmetro, com a eficiência em classes. Prefira classe A, mas compare também a potência em watts: um aparelho pequeno classe B pode gastar menos que um grande classe A."
+  - q: "Ventilador ligado o dia todo gasta muito?"
+    a: "Um de 40 cm (140 W) ligado 24 horas por 30 dias consome cerca de 101 kWh, algo como R$ 91 com tarifa de R$ 0,90/kWh. Um teto inverter (30 W) nas mesmas condições, cerca de 22 kWh, ou R$ 19."
+relacionados:
+  - quanto-gasta-um-ventilador
+  - ventilador-de-teto-gasta-muita-energia
+  - melhor-ventilador-custo-beneficio
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
+export const linhas = CONSUMO.filter((c) => c.grupo === 'Ventiladores').sort((a, b) => a.ref - b.ref);
+
+"Ventilador bom e econômico" é uma das buscas mais feitas no verão, e a resposta passa mais pelo tipo de ventilador do que pela marca. O motor e o tamanho definem a potência, e a potência define o consumo. Abaixo está o ranking por tipo com os números de referência do guia, o custo por mês e os modelos mais avaliados que gastam pouco.
+
+## Ranking de consumo por tipo
+
+Referências do guia, tiradas das fichas de modelos vendidos no Brasil. Uso de 8 horas por dia, 30 dias, velocidade máxima, tarifa de exemplo de R$ 0,90/kWh (a sua varia por distribuidora):
+
+<div class="tabela-wrap"><table>
+<thead><tr><th>#</th><th>Tipo</th><th>Faixa nas fichas</th><th>Por mês</th><th>Custo por mês</th></tr></thead>
+<tbody>
+{linhas.map((c, i) => (
+  <tr><td>{i + 1}</td><td>{c.nome}</td><td>{c.watts[0]} a {c.watts[1]} W</td><td>{fmtKwh(kwhMes(c.ref, 8))}</td><td>{fmtReais(kwhMes(c.ref, 8) * TARIFA_EXEMPLO)}</td></tr>
+))}
+</tbody>
+</table></div>
+
+Mesmo o "mais gastão" da lista custa pouco perto de um ar-condicionado. A diferença entre o primeiro e o último colocado, porém, é de várias vezes, e soma no fim do verão.
+
+## O que faz um ventilador gastar menos
+
+1. **Motor inverter (DC):** é o principal fator. Por enquanto, aparece sobretudo nos de teto; os do levantamento informam 30 W.
+2. **Tamanho:** 30 cm gasta menos que 40 cm, que gasta menos que 50 cm.
+3. **Velocidade:** a potência da ficha é a da velocidade máxima. Na velocidade 1, o consumo cai.
+4. **Eficiência Inmetro:** prefira classe A, comparando também a potência.
+5. **Manutenção:** eixo seco e hélice suja fazem o motor esforçar. Veja [como lubrificar ventilador](/problemas/como-lubrificar-ventilador/).
+
+<Callout tipo="dica" titulo="Econômico não é só watt baixo">
+  <p>Um ventilador fraco demais para o cômodo fica sempre no máximo e ainda assim não refresca. Escolha o menor tamanho que atende o espaço: até 9 m², 30 cm; quartos e salas médias, 40 cm; salas grandes, teto ou 50 cm. Veja <a href="/dicas/tamanho-ideal-de-ventilador/">tamanho ideal de ventilador</a>.</p>
+</Callout>
+
+## Os mais econômicos de cada tipo
+
+Ranking do levantamento no Mercado Livre, preços reconferidos em 23/12/2026, cruzando potência na ficha, avaliações e preço. Podemos receber comissão pelas compras, sem custo extra para você. Não testamos os aparelhos.
+
+<ProdutoRanking posicao={1} id="v112" selo="Teto: 30 W" resumo="Ventisol Wind Inverter: 90 cm, controle remoto e 30 W na ficha. O ventilador de teto inverter mais avaliado do levantamento." pros={["30 W", "Mais de 19 mil avaliações", "Controle remoto"]} contras={["Precisa de instalação no teto"]} paraQuem="Quem pode instalar e quer gastar o mínimo." />
+
+<ProdutoRanking posicao={2} id="v31" selo="Torre: 70 W" resumo="Wap Air Silence de torre, oscilante, com controle remoto e 70 W na ficha." pros={["Vento suave", "Controle remoto", "Mais de 20 mil avaliações"]} contras={["Mais caro que um de coluna"]} paraQuem="Quarto, sem instalação." />
+
+<ProdutoRanking posicao={3} id="v95" selo="Mesa 30 cm: 60 W" resumo="Mondial VSP-30 de mesa, 30 cm, 6 pás e 60 W na ficha. O ventilador com mais avaliações do levantamento: mais de 188 mil." pros={["60 W", "Preço muito baixo", "Muito avaliado"]} contras={["Venta menos que um de 40 cm"]} paraQuem="Uso pessoal, mesa de trabalho, quarto pequeno." />
+
+<ProdutoRanking posicao={4} id="v142" selo="Mesa 30 cm: 60 W" resumo="Britânia Maxx Force BVT301 de mesa, 30 cm, 6 pás e 60 W na ficha." pros={["60 W", "Mais de 32 mil avaliações"]} contras={["Nota 4,6"]} paraQuem="Uso pessoal." />
+
+<ProdutoRanking posicao={5} id="v0" selo="40 cm" resumo="Mondial Super Power VSP-40C de coluna, 40 cm, 6 pás e 140 W na ficha." pros={["Vento forte", "Quase 34 mil avaliações", "Preço baixo"]} contras={["140 W: gasta mais que os de 30 cm"]} paraQuem="Quartos e salas médias, na velocidade baixa." />
+
+## Contas rápidas
+
+- **Mesa de 30 cm (60 W), 8 h por dia:** {fmtKwh(kwhMes(60, 8))} por mês, {fmtReais(kwhMes(60, 8) * TARIFA_EXEMPLO)}.
+- **Coluna de 40 cm (140 W), 8 h por dia:** {fmtKwh(kwhMes(140, 8))} por mês, {fmtReais(kwhMes(140, 8) * TARIFA_EXEMPLO)}.
+- **Teto inverter (30 W), 8 h por dia:** {fmtKwh(kwhMes(30, 8))} por mês, {fmtReais(kwhMes(30, 8) * TARIFA_EXEMPLO)}.
+
+Faça a conta com o seu aparelho e a sua tarifa em [quanto gasta um ventilador](/energia/quanto-gasta-um-ventilador/). Para o verão inteiro, veja [conta de luz no verão](/energia/conta-de-luz-no-verao/).
+
+## Hábitos que economizam
+
+- **Desligue ao sair:** o ventilador refresca pessoas, não o cômodo.
+- **Velocidade baixa à noite**, quando a temperatura cai.
+- **Timer**, nos modelos que têm.
+- **Ventilação cruzada** no fim da tarde, para tirar o calor da casa antes de ligar.
+- **Limpe a hélice e a grade:** veja [como limpar ventilador](/limpeza/como-limpar-ventilador/).
+
+<Callout tipo="perigo" titulo="Tomada e fio">
+  <p>Não use ventilador com fio descascado ou plugue derretido, e não ligue vários aparelhos no mesmo benjamim. Se o ventilador esquentar muito ou tiver cheiro de queimado, desligue da tomada: veja <a href="/problemas/ventilador-queimou-o-que-fazer/">ventilador queimou: o que fazer</a>.</p>
+</Callout>

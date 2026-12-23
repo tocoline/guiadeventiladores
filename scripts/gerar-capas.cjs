@@ -55,6 +55,16 @@ const arJanela = (x, y = 430, e = 1) => `<g transform="translate(${x} ${y}) scal
 const arPortatil = (x, e = 1) => `<g transform="translate(${x} 0)"><g transform="translate(0 812) scale(${e}) translate(0 -812)"><ellipse cx="0" cy="812" rx="170" ry="18" fill="#000" opacity=".35"/><rect x="-150" y="280" width="300" height="520" rx="36" fill="url(#corpo)"/><rect x="-110" y="320" width="220" height="70" rx="14" fill="#0E3B38"/>${[0, 1, 2, 3].map((i) => `<rect x="-100" y="${335 + i * 14}" width="200" height="6" rx="3" fill="#7DD3FC"/>`).join('')}<path d="M150 600 C 260 600 260 420 360 400" stroke="#D8E6E4" stroke-width="40" fill="none" stroke-linecap="round"/></g></g>`;
 function arte(slug, cat) {
   const s = slug;
+  if (s === 'ventilador-de-teto-gasta-muita-energia') return teto(1120, 300, 0.95) + raio(1440, 620, 0.85);
+  if (s === 'qual-ventilador-gasta-menos-energia') return torre(980) + mesa(1300, 520, 120) + raio(1470, 220, 0.7);
+  if (s === 'ventilador-mondial-ou-britania') return coluna(1000, 0.9, 170) + coluna(1380, 0.9, 170);
+  if (s === 'melhor-marca-de-climatizador') return climatizador(1000) + climatizador(1340) + trofeu(1470, 200);
+  if (s === 'ventilador-de-teto-arno-e-bom') return luzTeto(1120, 300) + teto(1120, 300, 0.95) + placa(1450, 640, true);
+  if (s === 'ar-condicionado-portatil-quente-e-frio') return arPortatil(1040) + sol(1450, 220) + gelo(1450, 620);
+  if (s === 'exaustor-para-churrasqueira') return exaustor(1100, 430, 160) + setas(1100, 150);
+  if (s === 'ventilador-faz-mal-para-rinite') return torre(1060) + gota(1420, 300, 0.8) + lua(1430, 620);
+  if (s === 'ventilador-queimou-o-que-fazer') return coluna(1080) + raio(1420, 260, 0.8) + placa(1430, 620, false);
+  if (s === 'ventilador-que-gela') return coluna(1000, 0.9, 170) + gelo(1420, 240) + gota(1420, 600, 0.8);
   if (s === 'quantos-btus-preciso') return arJanela(1100, 360, 0.9) + termometro(1450, 640);
   if (s === 'ar-condicionado-de-janela-vale-a-pena') return arJanela(1120, 420) + gelo(1450, 180);
   if (s === 'ar-condicionado-portatil-ou-de-janela') return arPortatil(960, 0.85) + arJanela(1390, 360, 0.6);

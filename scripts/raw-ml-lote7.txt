@@ -1,0 +1,13 @@
+MLB18950036~ar-portatil~Philco~PAC12000QF5~~1200 W~~~Sim~A~~~4.6~390~4353.81~921105-MLA99544785374_122025-O.webp~Ar-condicionado Portátil 12000 BTUs Philco Quente/Frio PAC12000QF5 220V~~~~~ar-portatil~12000~Não~Sim
+MLB41085642~ar-portatil~Rheem~RB1HP12K220~~1960 W~~~Sim~A~~~4.7~81~2999~867243-MLA99525075268_122025-O.webp~Ar-condicionado Portátil Rheem Quente e Frio 12000 Btu 220V Branco~~~~~ar-portatil~12000~Não~Sim
+MLB76105947~ar-portatil~Philco~PAC12QN~~~~~Sim~~~~4.8~98~4550~718598-MLA114059578898_072026-O.webp~Ar-Condicionado Portátil Philco PAC12QN 12000 BTUs Quente e Frio~~~~~ar-portatil~12000~Não~Sim
+MLB35919206~teto~Arno~Ultimate VX15~1,05 m~150 W~3~6~Sim~A~Não~~4.8~6136~659~627129-MLA99978530947_112025-O.webp~Ventilador Teto Arno Ultimate 3 Pás com Controle Remoto VX15~~~Sim~~~~~
+MLB15279732~teto~Arno~Ultimate VX21~~150 W~3~6~Sim~~Não~~4.6~4272~562.9~613660-MLA84548886800_052025-O.webp~Ventilador De Teto Arno Ultimate VX21 Preto com Controle Remoto~~~Sim~~~~~
+MLB54103534~teto~Arno~Ultimate VX26 6 pás~1,07 m~58 W~6~6~Sim~~Não~~4.9~122~999~914940-MLA95661842168_102025-O.webp~Ventilador De Teto Arno Ultimate 6 Pás 58W VX26 Branco~~~Sim~~~~~
+MLB54103462~teto~Arno~Ultimate VX25 5 pás~1,07 m~34 W~5~6~Sim~A~Não~~4.9~39~1449.99~947813-MLA95658050200_102025-O.webp~Ventilador De Teto Arno Ultimate Bivolt 5 Pás 34W VX25~~~Sim~~~~~
+MLB21525478~exaustor~Ventisol~Extractor Axial EXC-01~20 cm~60 W~5~1~Não~A~Não~~4.7~799~160.51~831481-MLU77092376308_062024-O.webp~Exaustor para Churrasqueira Ventisol Extractor Axial 20 cm 60W~~~~~~~~
+MLB21525675~exaustor~Ventisol~Extractor Axial 10892~20 cm~60 W~5~1~Não~A~Não~~4.7~502~164~675619-MLA122065593904_122026-O.webp~Exaustor Ventilador de Churrasqueira Ventisol 20 cm 60W~~~~~~~~
+MLB41645993~exaustor~Ventimais~Duto quadrado 22 cm~22 cm~44 W~5~1~Não~~Não~~4.6~89~183.38~983422-MLA79804047395_102024-O.webp~Exaustor Churrasqueira Duto Quadrado 22cm Bivolt Ventimais~~~~~~~~
+MLB41582060~climatizador~Philco~PCL05A~~80 W~~3~Sim~A~~5~4.5~3452~540.9~677762-MLA99545212796_122025-O.webp~Climatizador Philco 4 em 1 PCL05A 3 Velocidades Função Timer Branco~~~~~~~~
+MLB21846283~climatizador~Philco~PCL14F~~150 W~~3~Sim~~~14~4.7~1338~975.99~666081-MLA95669941762_102025-O.webp~Climatizador Philco PCL14F 4 em 1 Função Timer 14L Branco~~~~~~~~
+MLB65210534~climatizador~Philco~PCL22A~~100 W~~~Sim~~~22~4.7~127~745.45~838875-MLA105817304482_022026-O.webp~Climatizador de Ar Philco 22L 4 em 1 100W PCL22A~~~~~~~~

@@ -1,9 +1,9 @@
 """Monta src/data/produtos.json a partir do levantamento bruto do Mercado Livre e dos links de afiliado (mesma ordem).
 Formato do bruto: id~tipo~marca~modelo~diametro~potencia~pas~velocidades~controle~eficiencia~oscilacao~agua~nota~avaliacoes~preco~img~titulo[~industrial~largura~luz~retratil~cat~btu]"""
 import json, re
-FONTES={'raw-ml-2026-12-22.txt':'2026-12-22','raw-ml-lote3.txt':'2026-12-22','raw-ml-lote4.txt':'2026-12-22','raw-ml-lote5.txt':'2026-12-22','raw-ml-lote6.txt':'2026-12-23'}
+FONTES={'raw-ml-2026-12-22.txt':'2026-12-22','raw-ml-lote3.txt':'2026-12-22','raw-ml-lote4.txt':'2026-12-22','raw-ml-lote5.txt':'2026-12-22','raw-ml-lote6.txt':'2026-12-23','raw-ml-lote7.txt':'2026-12-23'}
 raw=[l.rstrip('\n').split('~')+['@'+d] for f,d in FONTES.items() for l in open(f,encoding='utf8') if l.strip()]
-links=[l.strip() for f in ('links1.txt','links2.txt','links3.txt','links4.txt','links5.txt','links6.txt') for l in open(f) if l.strip()]
+links=[l.strip() for f in ('links1.txt','links2.txt','links3.txt','links4.txt','links5.txt','links6.txt','links7.txt') for l in open(f) if l.strip()]
 assert len(raw)==len(links),(len(raw),len(links))
 def num(s):
     m=re.search(r'[\d\.,]+',s or ''); return float(m.group().replace('.','').replace(',','.')) if m and m.group().strip('.,') else None

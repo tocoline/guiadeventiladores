@@ -36,8 +36,12 @@ Levantamento de 18 produtos (v174–v191): ar de janela (tipo novo `ar-janela`, 
 Artigos: quantos-btus-preciso, ar-condicionado-de-janela-vale-a-pena, ar-condicionado-portatil-ou-de-janela, melhor-ar-condicionado-portatil, temperatura-ideal-do-ar-condicionado, ventilador-com-ar-condicionado, climatizador-ou-ar-condicionado, climatizador-com-gelo-funciona, climatizador-nao-gela, como-dormir-no-calor (link para micro-ondas como-cozinhar-sem-fogao).
 Linha editorial do ar-condicionado: só o que conversa com ventilador e climatizador (BTU, janela, portátil, temperatura, uso combinado, conta). Fora: instalação e manutenção de split, gás, ranking de splits.
 
+## Lote 7 (23/12/2026): marcas, consumo e dúvidas de verão
+Levantamento de 13 produtos (v192–v204): portáteis quente e frio (Philco PAC12000QF5 e PAC12QN, Rheem), Arno Ultimate VX15, VX21, VX25 e VX26, exaustores de churrasqueira (Ventisol 20 cm x2, Ventimais 22 cm) e Philco PCL05A, PCL14F e PCL22A. Preços de 35 produtos antigos reconferidos em scripts/precos-2026-12-23.txt.
+Artigos: ventilador-de-teto-gasta-muita-energia, qual-ventilador-gasta-menos-energia, ventilador-mondial-ou-britania, melhor-marca-de-climatizador, ventilador-de-teto-arno-e-bom, ar-condicionado-portatil-quente-e-frio, exaustor-para-churrasqueira, ventilador-faz-mal-para-rinite, ventilador-queimou-o-que-fazer, ventilador-que-gela. Correção: Ventisol Wind (v112) tem soquete para lâmpada.
+
 ## Próximos temas (autocomplete)
-- ventilador para cachorro (faz mal?); exaustor para churrasqueira; ventilador de pescoço (quando houver produtos de catálogo); ar-condicionado portátil quente e frio; ar de janela 220 V x 110 V; climatizador barulhento; ventilador de teto para quarto pequeno
+- ventilador para cachorro (faz mal?); exaustor para churrasqueira; ventilador de pescoço (quando houver produtos de catálogo); ar-condicionado portátil quente e frio; ar de janela 220 V x 110 V; climatizador barulhento; ventilador para caminhão (24 V); ventilador mondial ou arno/wap/ventisol; ventilador de coluna com controle remoto; climatizador Elgin/Britânia é bom; ventilador de teto para quarto pequeno
 - quarto: ventilador para quarto sem janela; ventilador bom e barato; ventilador bom e potente; exaustor para churrasqueira e para fogão
 - industrial: ventilador industrial de teto (HVLS); ventilador industrial tufão; exaustor para cozinha residencial; cortina de ar quente e frio; climatizador industrial para 300 m²
 - ventilador de teto com luminária; ventilador de teto retrátil

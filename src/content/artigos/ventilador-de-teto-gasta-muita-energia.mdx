@@ -1,0 +1,127 @@
+---
+title: "Ventilador de teto gasta muita energia? Consumo por hora, por mês e comum x inverter"
+seoTitle: "Ventilador de teto gasta muita energia? Consumo e custo por mês"
+description: "Quanto gasta um ventilador de teto por hora e por mês: comum de 130 W x inverter de 30 W, quanto as lâmpadas pesam e quanto custa ligado a noite toda."
+categoria: energia
+subcategoria: "Ventilador de teto"
+palavraChave: "ventilador de teto gasta muita energia"
+palavrasSecundarias: ["quanto gasta um ventilador de teto", "ventilador de teto gasta mais que ventilador de coluna", "ventilador de teto ligado a noite toda gasta muito", "consumo ventilador de teto por hora", "ventilador de teto inverter economiza"]
+tags: ["ventilador de teto", "consumo", "inverter", "conta de luz", "energia"]
+imagem: "/img/capas/ventilador-de-teto-gasta-muita-energia.webp"
+imagemAlt: "Ilustração de um ventilador de teto com um raio indicando consumo de energia"
+tipo: tabela
+popular: 86
+destaque: false
+respostaCurta: "Não. Um ventilador de teto comum consome cerca de 100 a 150 W na velocidade máxima, e um inverter, cerca de 25 a 40 W, segundo as fichas. Ligado 8 horas por dia durante um mês, isso dá cerca de 31 kWh (comum, 130 W) ou 7 kWh (inverter, 30 W), algo como R$ 28 e R$ 6,50 com tarifa de R$ 0,90/kWh. É muito menos que um ar-condicionado. As lâmpadas, quando acesas, somam ao consumo."
+publicado: 2026-12-23
+atualizado: 2026-12-23
+resumo:
+  - "<strong>Comum:</strong> 100 a 150 W na ficha."
+  - "<strong>Inverter:</strong> 25 a 40 W: cerca de 4 vezes menos."
+  - "<strong>8 h por dia:</strong> R$ 28 (comum) ou R$ 6,50 (inverter) por mês."
+  - "<strong>Lâmpadas acesas</strong> somam ao consumo."
+faq:
+  - q: "Ventilador de teto gasta mais que ventilador de coluna?"
+    a: "Depende do modelo. Um de teto comum (cerca de 130 W) gasta parecido com um de coluna de 40 cm (cerca de 140 W). Um de teto inverter (cerca de 30 W) gasta bem menos que qualquer ventilador de coluna de 40 cm."
+  - q: "Quanto gasta um ventilador de teto ligado a noite toda?"
+    a: "Numa noite de 8 horas, um comum de 130 W gasta cerca de 1 kWh (R$ 0,94 com tarifa de R$ 0,90/kWh) e um inverter de 30 W, cerca de 0,24 kWh (R$ 0,22)."
+  - q: "Velocidade baixa gasta menos?"
+    a: "Sim. A potência da ficha é a da velocidade máxima. Nas velocidades menores o motor consome menos, principalmente nos modelos inverter."
+  - q: "A potência da ficha inclui as lâmpadas?"
+    a: "Às vezes. Em vários anúncios de ventilador de teto com luminária, a potência informada soma motor e lâmpadas. Com lâmpadas LED, o acréscimo é pequeno; com incandescentes, grande."
+  - q: "Vale trocar um ventilador de teto comum por inverter só para economizar?"
+    a: "A economia é de cerca de 24 kWh por mês com 8 horas por dia, ou cerca de R$ 22 por mês na tarifa de exemplo. Em uso diário, o inverter se paga em alguns meses de verão; com uso eventual, compensa mais pelo silêncio e pelo controle remoto do que pela conta."
+relacionados:
+  - ventilador-de-teto-inverter-vale-a-pena
+  - quanto-gasta-um-ventilador
+  - ventilador-com-ar-condicionado
+---
+import Callout from '../../components/Callout.astro';
+import ProdutoRanking from '../../components/ProdutoRanking.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
+export const comum = CONSUMO.find((c) => c.slug === 'teto-comum');
+export const inv = CONSUMO.find((c) => c.slug === 'teto-inverter');
+export const linhas = ['teto-inverter', 'torre', 'mesa-30', 'teto-comum', 'coluna-40', 'climatizador', 'ar-9000'].map((s) => CONSUMO.find((c) => c.slug === s));
+export const horas = [1, 4, 8, 12, 24];
+
+Ventilador de teto tem fama de "gastão" por causa do tamanho, mas é um dos aparelhos que menos pesam na conta de luz no verão. O que mais muda o consumo é o tipo de motor: um ventilador de teto **inverter** gasta cerca de quatro vezes menos que um comum. Veja os números por hora, por noite e por mês, a diferença para outros aparelhos e quanto as lâmpadas acrescentam.
+
+## A conta em uma linha
+
+**Consumo (kWh) = potência (kW) × horas de uso.** Um ventilador de {comum.ref} W ligado por 1 hora consome {(comum.ref / 1000).toLocaleString('pt-BR')} kWh. Multiplique pela tarifa da sua conta de luz (usamos R$ 0,90/kWh como exemplo; a sua varia por distribuidora e bandeira).
+
+As potências de referência deste guia, tiradas das fichas de modelos vendidos no Brasil, são:
+
+- **{comum.nome}:** {comum.watts[0]} a {comum.watts[1]} W (referência {comum.ref} W).
+- **{inv.nome}:** {inv.watts[0]} a {inv.watts[1]} W (referência {inv.ref} W).
+
+## Consumo por tempo de uso
+
+<div class="tabela-wrap"><table>
+<thead><tr><th>Uso por dia</th><th>Comum ({comum.ref} W), por mês</th><th>Custo</th><th>Inverter ({inv.ref} W), por mês</th><th>Custo</th></tr></thead>
+<tbody>
+{horas.map((h) => (
+  <tr><td>{h} h</td><td>{fmtKwh(kwhMes(comum.ref, h))}</td><td>{fmtReais(kwhMes(comum.ref, h) * TARIFA_EXEMPLO)}</td><td>{fmtKwh(kwhMes(inv.ref, h))}</td><td>{fmtReais(kwhMes(inv.ref, h) * TARIFA_EXEMPLO)}</td></tr>
+))}
+</tbody>
+</table></div>
+
+Mês de 30 dias, velocidade máxima. Nas velocidades menores o gasto é menor.
+
+## Comparado a outros aparelhos (8 h por dia)
+
+<div class="tabela-wrap"><table>
+<thead><tr><th>Aparelho</th><th>Referência</th><th>Por mês</th><th>Custo por mês</th></tr></thead>
+<tbody>
+{linhas.map((c) => (
+  <tr><td>{c.nome}</td><td>{c.ref.toLocaleString('pt-BR')} W</td><td>{fmtKwh(kwhMes(c.ref, 8))}</td><td>{fmtReais(kwhMes(c.ref, 8) * TARIFA_EXEMPLO)}</td></tr>
+))}
+</tbody>
+</table></div>
+
+O ventilador de teto inverter é o aparelho de refrescar que menos gasta, depois dos minis USB. O de teto comum fica perto de um ventilador de coluna de 40 cm. Ar-condicionado, mesmo o split inverter, está em outra escala. Compare em [ventilador ou ar-condicionado: qual gasta mais](/energia/ventilador-ou-ar-condicionado-qual-gasta-mais/).
+
+## Por que o inverter gasta tão pouco
+
+O motor do ventilador de teto inverter é de corrente contínua (DC), controlado por uma placa eletrônica. Ele perde menos energia em calor e ajusta a rotação com precisão, por isso entrega vento parecido com potência bem menor. Os modelos do levantamento informam 30 W na ficha, contra 130 W ou mais nos comuns. Detalhes em [ventilador de teto inverter vale a pena?](/tipos-de-ventilador/ventilador-de-teto-inverter-vale-a-pena/).
+
+## E as lâmpadas?
+
+Muitos ventiladores de teto têm luminária, e em vários anúncios a potência da ficha **soma motor e lâmpadas**. O peso delas depende do tipo:
+
+| Lâmpadas acesas | Acréscimo típico |
+|---|---|
+| 2 LED de 9 W | cerca de 18 W |
+| 3 LED de 9 W | cerca de 27 W |
+| 2 incandescentes de 60 W | cerca de 120 W |
+
+Com LED, a luz quase não pesa. Se o seu ventilador ainda usa incandescente ou halógena, trocar por LED é a economia mais fácil da casa. Veja modelos com luz em [ventilador de teto com luminária](/tipos-de-ventilador/ventilador-de-teto-com-luminaria/).
+
+<Callout tipo="dica" titulo="Como gastar menos com o ventilador de teto">
+  <p>Use a velocidade mais baixa que deixa confortável, desligue ao sair do cômodo (ele refresca pessoas, não o ambiente), troque lâmpadas por LED e mantenha as pás limpas e balanceadas. Com ar-condicionado, deixe o ventilador ligado e suba o termostato em uns 2 °C: veja <a href="/energia/ventilador-com-ar-condicionado/">ventilador com ar-condicionado</a>.</p>
+</Callout>
+
+## Erros que fazem parecer que gasta muito
+
+- **Confundir potência com consumo:** 130 W é a potência; o consumo depende das horas ligadas.
+- **Ficha que inclui lâmpadas:** a potência do motor pode ser bem menor que a informada.
+- **Ventilador velho com eixo seco:** o motor esforça, esquenta e rende menos. Veja [ventilador fraco, girando devagar](/problemas/ventilador-fraco-girando-devagar/).
+- **Somar o ventilador ao ar sem subir o termostato:** aí sim são dois aparelhos gastando.
+
+## Os mais econômicos do levantamento
+
+Ventiladores de teto inverter com mais avaliações no Mercado Livre, preços reconferidos em 23/12/2026. Podemos receber comissão pelas compras, sem custo extra para você. Não testamos os aparelhos.
+
+<ProdutoRanking posicao={1} id="v112" selo="Mais avaliado" resumo="Ventisol Wind Inverter: 90 cm, bivolt, 3 pás, controle remoto, soquete para uma lâmpada e 30 W na ficha." pros={["30 W", "Mais de 19 mil avaliações", "Preço baixo para inverter"]} contras={["90 cm: indicado para quartos e salas pequenas"]} paraQuem="Quartos." />
+
+<ProdutoRanking posicao={2} id="v25" resumo="Ventisol Aires Inverter: 105 cm, controle remoto e 30 W na ficha, com mais de 11 mil avaliações." pros={["105 cm por preço de 90 cm", "30 W"]} contras={["Visual simples"]} paraQuem="Quartos grandes e salas." />
+
+<ProdutoRanking posicao={3} id="v113" selo="Com LED" resumo="Ventisol Mistral Inverter: 96 cm, luminária LED, controle remoto e 30 W na ficha." pros={["Luz LED", "30 W"]} contras={["Mais caro que o Wind"]} paraQuem="Quem quer trocar o lustre." />
+
+<ProdutoRanking posicao={4} id="v198" selo="Premium" resumo="Arno Ultimate VX25: 107 cm, 5 pás, luz LED, bivolt, controle remoto, 34 W e 35 dB, segundo a ficha." pros={["34 W com 5 pás", "35 dB: dos mais silenciosos informados"]} contras={["Preço alto", "Poucas avaliações"]} paraQuem="Salas, para quem quer visual premium." />
+
+Mais opções em [melhor ventilador de teto](/comparativos/melhor-ventilador-de-teto/). Para os outros tipos, veja [quanto gasta um ventilador](/energia/quanto-gasta-um-ventilador/) e [qual ventilador gasta menos energia](/energia/qual-ventilador-gasta-menos-energia/).
+
+<Callout tipo="perigo" titulo="Instalação">
+  <p>Ventilador de teto precisa de fixação firme e instalação com o disjuntor desligado. Se não tiver experiência com eletricidade, chame um profissional. Veja <a href="/dicas/como-instalar-ventilador-de-teto/">como instalar ventilador de teto</a>.</p>
+</Callout>
