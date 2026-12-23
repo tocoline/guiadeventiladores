@@ -60,6 +60,7 @@ const jsonld: object[] = [
 ];
 if (d.receita) {
   const r = d.receita;
+  const nomePasso = (t: string) => { const c = t.split(/[.:;]/)[0].trim(); if (c.length <= 60) return c; const w = c.slice(0, 60); return w.slice(0, w.lastIndexOf(' ')) + '…'; };
   const iso = (t: string) => { const h = /(\d+)\s*h/.exec(t)?.[1]; const m = /(\d+)\s*min/.exec(t)?.[1]; const v = `PT${h ? h + 'H' : ''}${m ? m + 'M' : ''}`; return v === 'PT' ? undefined : v; };
   jsonld.push({
     '@context': 'https://schema.org',
@@ -76,7 +77,7 @@ if (d.receita) {
     recipeCuisine: 'Brasileira',
     keywords: [d.palavraChave, ...d.palavrasSecundarias].join(', '),
     recipeIngredient: r.ingredientes,
-    recipeInstructions: r.passos.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })),
+    recipeInstructions: r.passos.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, name: nomePasso(t), text: t, url: `${url}#passo-${i + 1}` })),
     tool: [{ '@type': 'HowToTool', name: 'Ventilador' }],
   });
 }
@@ -133,7 +134,7 @@ if (d.faq.length) {
             </div>
             <div class="rc-cols">
               <div><h2 id="ingredientes">Ingredientes</h2><ul>{d.receita.ingredientes.map((i) => <li>{i}</li>)}</ul></div>
-              <div><h2 id="modo-de-preparo">Modo de preparo</h2><ol>{d.receita.passos.map((t) => <li>{t}</li>)}</ol></div>
+              <div><h2 id="modo-de-preparo">Modo de preparo</h2><ol>{d.receita.passos.map((t, i) => <li id={`passo-${i + 1}`}>{t}</li>)}</ol></div>
             </div>
           </section>
         )}
