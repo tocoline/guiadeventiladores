@@ -56,3 +56,15 @@ Ventilador para caminhão (24 V) publicado com anúncios de vendedores (links /u
 
 ## Links entre guias (23/12/2026)
 Artigos-ponte: ventiladores conta-de-luz-no-verao e ventilador-para-cozinha; micro-ondas como-cozinhar-sem-fogao; airfryers eletrodomesticos-para-kitnet; piscinas petiscos-para-piscina. Links de volta em artigos relacionados de cada guia.
+
+## Lote calor em casa (ondas de calor)
+
+1. ✅ Onda de calor: o que fazer (/saude/onda-de-calor-o-que-fazer/), com link para o Guia de Piscinas.
+2. ✅ Telhado quente: o que fazer (/dicas/telhado-quente-o-que-fazer/)
+3. ✅ Manta térmica no telhado funciona? (/dicas/manta-termica-telhado-funciona/)
+4. ✅ Película para janela reduz calor? (/dicas/pelicula-para-janela-reduz-calor/)
+5. ✅ Cortina blackout reduz calor? (/dicas/cortina-blackout-reduz-calor/)
+6. ✅ Apartamento quente: o que fazer (/dicas/apartamento-quente-o-que-fazer/)
+7. ✅ Casa quente e abafada (/dicas/casa-quente-e-abafada/)
+Produtos novos v222–v235 (película, cortina blackout, manta térmica, tinta térmica). O produto MLB72694014 (manta Bestfoil econômica) não é elegível no programa de afiliados.
+Próximas ideias: toldo e brise reduzem calor, plantas que refrescam a casa, exaustor eólico funciona, calor em idosos, ar-condicionado na onda de calor (gasto), ventilador de teto sentido de rotação.
