@@ -74,5 +74,6 @@ Demanda encontrada e ainda não coberta: exaustor solar, ventilador com umidific
 Lote 3 (publicado): ventilador-quantas-pas-e-melhor, melhor-desumidificador, umidade-em-casa-o-que-fazer, calor-em-idosos, qual-telha-esquenta-menos, ventilador-electrolux-e-bom. Produtos v247–v253 (desumidificadores e Electrolux).
 Lote 4 (publicado, com links para o Guia de Piscinas): ventilador-para-area-externa, como-refrescar-area-externa, ventilador-para-camping, parede-quente-o-que-fazer, ventilador-de-pescoco-funciona. Piscinas recebeu links em 7 artigos (segurança elétrica, ombrelone, plantas, piso, guia do verão, praia, tenda).
 Lote 5 (publicado): ventilador-para-aquario, ventilador-para-gato, ventilador-para-academia, ventilador-para-igreja-e-salao, ventilador-para-galinheiro, ventilador-pode-pegar-fogo. Produtos v254–v255 (coolers de aquário). Link cachorro ↔ piscina-para-cachorro.
+Lote 6 (publicado): ventilador-com-timer, ventilador-inteligente-alexa, ventilador-da-dor-de-cabeca, exaustor-solar-funciona. Produtos v256–v259 (tomadas inteligentes e Xiaomi Smart Tower 2).
 
-Próximas ideias: exaustor solar, exaustor de janela, ventilador dá dor de cabeça/garganta/ouvido, ventilador quantos amperes / 127 ou 220, ventilador na janela para tirar ar quente, desumidificador no verão, quarto no último andar.
+Próximas ideias: exaustor de janela, ventilador barato e bom (cuidado com canibalizar custo-benefício), ventilador inverter de pé, ventilador quantos amperes / 127 ou 220, ventilador na janela para tirar ar quente, desumidificador no verão, quarto no último andar.
