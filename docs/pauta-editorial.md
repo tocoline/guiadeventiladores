@@ -69,4 +69,7 @@ Artigos-ponte: ventiladores conta-de-luz-no-verao e ventilador-para-cozinha; mic
 Produtos novos v222–v235 (película, cortina blackout, manta térmica, tinta térmica). O produto MLB72694014 (manta Bestfoil econômica) não é elegível no programa de afiliados.
 Lote calor 2 (publicado): exaustor-eolico-funciona, toldo-e-sombra-reduzem-calor (inclui plantas), quanto-gasta-ar-condicionado-na-onda-de-calor, ventilador-de-teto-sentido-de-rotacao. Produtos v236–v238 (exaustor eólico).
 
+Lote ventilação (publicado, pesquisa no autocomplete do Google): ventilacao-cruzada, ventilador-na-janela-para-dentro-ou-para-fora, quarto-sem-janela-como-ventilar, melhor-circulador-de-ar, exaustor-de-cozinha-depurador-ou-coifa, ventilador-de-lampada-funciona, ventilador-faz-mal-para-asma-e-sinusite. Produtos v239–v246 (circulador, depuradores, ventilador de lâmpada).
+Demanda encontrada e ainda não coberta: exaustor solar, ventilador com umidificador (é climatizador; evitar canibalizar), exaustor de janela, telha de zinco quente, como ventilar telhado.
+
 Próximas ideias: calor em idosos, ventilador na janela para tirar ar quente, desumidificador no verão, quarto no último andar.
