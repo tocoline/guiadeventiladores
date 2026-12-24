@@ -1,7 +1,7 @@
 import dados from '../data/produtos.json';
 import { VITRINES, VITRINE_POR_CATEGORIA, type Vitrine } from '../data/vitrines';
 
-export type TipoVentilador = 'coluna' | 'mesa' | 'parede' | 'teto' | 'torre' | 'circulador' | 'climatizador' | 'mini' | 'cortina' | 'exaustor' | 'ar-portatil' | 'ar-janela';
+export type TipoVentilador = 'coluna' | 'mesa' | 'parede' | 'teto' | 'torre' | 'circulador' | 'climatizador' | 'mini' | 'cortina' | 'exaustor' | 'ar-portatil' | 'ar-janela' | 'ar-split';
 
 export type ProdutoML = {
   id: string;
@@ -83,7 +83,7 @@ export const fmtAval = (n: number | null | undefined) => (n == null ? '' : n >= 
 export const fmtPreco = (n: number | null | undefined) => (n == null ? '' : n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }));
 export const fmtNum = (n: number | null | undefined, d = 1) => (n == null ? '—' : n.toLocaleString('pt-BR', { maximumFractionDigits: d }));
 export const fmtData = (iso?: string) => (iso ? new Date(iso + 'T12:00:00Z').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }) : '');
-export const NOMES_TIPO: Record<string, string> = { coluna: 'Coluna', mesa: 'Mesa', parede: 'Parede', teto: 'Teto', torre: 'Torre', circulador: 'Circulador', climatizador: 'Climatizador', mini: 'Mini / portátil', cortina: 'Cortina de ar', exaustor: 'Exaustor', 'ar-portatil': 'Ar-condicionado portátil', 'ar-janela': 'Ar-condicionado de janela' };
+export const NOMES_TIPO: Record<string, string> = { coluna: 'Coluna', mesa: 'Mesa', parede: 'Parede', teto: 'Teto', torre: 'Torre', circulador: 'Circulador', climatizador: 'Climatizador', mini: 'Mini / portátil', cortina: 'Cortina de ar', exaustor: 'Exaustor', 'ar-portatil': 'Ar-condicionado portátil', 'ar-janela': 'Ar-condicionado de janela', 'ar-split': 'Ar-condicionado split' };
 export const nomeTipo = (t?: string) => NOMES_TIPO[t ?? ''] ?? '';
 /** Recursos de destaque, para chips e tabelas. */
 export const recursos = (p: ProdutoML) => [p.industrial && p.tipo !== 'cortina' && p.tipo !== 'exaustor' ? 'Industrial' : '', p.controle ? 'Controle remoto' : '', p.oscilacao && p.tipo !== 'teto' ? 'Oscila' : '', p.agua ? `Reservatório ${fmtNum(p.agua)} L` : '', p.luz ? 'Luminária' : '', p.retratil ? 'Pás retráteis' : ''].filter(Boolean);
