@@ -82,5 +82,6 @@ Lote 10 (publicado): quanto-custa-instalar-ar-condicionado (fontes InfoMoney, La
 Lote 11 (publicado): ar-condicionado-faz-mal, ar-condicionado-para-bebe (fonte SBP), ar-condicionado-110-ou-220, ar-condicionado-ligado-a-noite-toda, multi-split-vale-a-pena.
 Lote 12 (publicado, marcas): ventilador-philco-e-bom, ventilador-cadence-e-bom, ventilador-arno-ou-britania, ventilador-wap-ou-mondial, ventilador-ventisol-ou-mondial. Produtos v274–v281 (Philco e Cadence).
 Lote 13 (publicado, marcas): ventilador-wap-ou-arno, ventilador-ventisol-ou-arno, ventilador-wap-ou-britania, ventilador-arno-ou-electrolux.
+Lote 14 (publicado): capacitor-do-ventilador-de-teto, climatizador-para-quarto, climatizador-ou-umidificador. Produtos v282–v283 (capacitores).
 
 Próximas ideias: ar-condicionado no carro (consumo de combustível — tema automotivo, avaliar), exaustor de janela, aquecedor no inverno (sazonal, junho), ventilador barato e bom (cuidado com canibalizar custo-benefício), ventilador inverter de pé, ventilador quantos amperes / 127 ou 220, ventilador na janela para tirar ar quente, desumidificador no verão, quarto no último andar.
