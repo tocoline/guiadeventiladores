@@ -19,7 +19,7 @@ resumo:
   - "<strong>Mondial:</strong> os mais avaliados do Brasil, linha 8 pás Turbo."
   - "<strong>Britânia:</strong> um pouco mais barata, 40 cm com mais potência na ficha."
   - "<strong>Notas:</strong> parecidas nas duas, de 4,6 a 4,9."
-  - "<strong>Decida pelo modelo:</strong> tamanho, pás e preço do dia."
+  - "<strong>Decida pelo modelo:</strong> tamanho, pás e preço."
 faq:
   - q: "Ventilador Britânia é bom?"
     a: "É uma das marcas mais vendidas e bem avaliadas. No levantamento, o Britânia Maxx Force BVT400 de 40 cm tem nota 4,8 com mais de 33 mil avaliações e o BVT450 de coluna, 4,8 com mais de 21 mil."
@@ -40,7 +40,7 @@ import Callout from '../../components/Callout.astro';
 import ProdutoRanking from '../../components/ProdutoRanking.astro';
 import TabelaComparativa from '../../components/TabelaComparativa.astro';
 
-Mondial e Britânia dominam a prateleira de ventiladores no Brasil e aparecem lado a lado em quase toda busca. As duas oferecem modelos de mesa, coluna e parede de 30 a 50 cm, com preços parecidos. A diferença está nos detalhes de cada linha. Abaixo, comparamos os modelos equivalentes das duas marcas com os dados do Mercado Livre em 23/12/2026: potência informada na ficha, número de pás, nota, avaliações e preço. Não testamos os aparelhos.
+Mondial e Britânia dominam a prateleira de ventiladores no Brasil e aparecem lado a lado em quase toda busca. As duas oferecem modelos de mesa, coluna e parede de 30 a 50 cm, com preços parecidos. A diferença está nos detalhes de cada linha. Abaixo, comparamos os modelos equivalentes das duas marcas com os dados do Mercado Livre: potência informada na ficha, número de pás, nota, avaliações e preço. Não testamos os aparelhos.
 
 ## Resumo da comparação
 
@@ -61,7 +61,7 @@ Mondial e Britânia dominam a prateleira de ventiladores no Brasil e aparecem la
 | Coluna 40 cm, 6 pás | VSP-40C: 140 W, nota 4,8 (34 mil), cerca de R$ 290 | BVT450: 160 W, nota 4,8 (21 mil), cerca de R$ 229 |
 | Coluna 40 cm, segunda opção | VTX-40C-8P Turbo (8 pás): 140 W, nota 4,8, cerca de R$ 309 | BVC41A: 6 pás, 160 W, nota 4,9, cerca de R$ 249 |
 
-Preços do levantamento de 23/12/2026; eles mudam todos os dias.
+Preços do nosso levantamento; eles mudam todos os dias.
 
 ## Quando escolher Mondial
 
@@ -99,7 +99,7 @@ Podemos receber comissão pelas compras, sem custo extra para você.
 
 <ProdutoRanking posicao={6} id="v163" resumo="Britânia BVC41A: coluna, 40 cm, 6 pás, 160 W e nota 4,9 com mais de 5 mil avaliações." pros={["Nota 4,9", "Preço baixo"]} contras={["Menos avaliações que o BVT450"]} paraQuem="Quem prioriza nota alta." />
 
-<TabelaComparativa filtro={(p) => (p.marca === 'Mondial' || p.marca === 'Britânia') && ['coluna', 'mesa'].includes(p.tipo) && p.diametro === 40} titulo="Mondial e Britânia de 40 cm no levantamento" legenda="Mercado Livre, dezembro de 2026. Preços mudam todos os dias." />
+<TabelaComparativa filtro={(p) => (p.marca === 'Mondial' || p.marca === 'Britânia') && ['coluna', 'mesa'].includes(p.tipo) && p.diametro === 40} titulo="Mondial e Britânia de 40 cm no levantamento" legenda="Mercado Livre. Preços mudam todos os dias." />
 
 ## E as outras marcas?
 

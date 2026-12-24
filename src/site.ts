@@ -26,7 +26,7 @@ export type AutorSlug = keyof typeof AUTORES;
 
 export const CATEGORIAS = {
   comparativos: {
-    meta: 'Comparativos de ventiladores: os mais vendidos e mais bem avaliados de coluna, mesa, parede, teto e torre, com tabela de especificações e preço do dia.',
+    meta: 'Comparativos de ventiladores: os mais vendidos e mais bem avaliados de coluna, mesa, parede, teto e torre, com tabela de especificações e preço.',
     nome: 'Comparativos',
     titulo: 'Comparativos de ventiladores',
     icone: '🏆',

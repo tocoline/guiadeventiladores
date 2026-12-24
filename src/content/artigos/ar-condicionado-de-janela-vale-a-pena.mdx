@@ -12,7 +12,7 @@ imagemAlt: "Ilustração de um ar-condicionado de janela encaixado na parede de 
 tipo: guia-de-compra
 popular: 86
 destaque: false
-respostaCurta: "Vale para quem quer o ar-condicionado mais barato e simples de instalar, num quarto ou escritório, e aceita mais barulho que um split. É uma peça só, encaixada num vão da parede ou da janela, sem unidade externa. No levantamento de 23/12/2026, os de 7.500 BTU custam cerca de R$ 1.700 a R$ 2.300 e o mais avaliado é o Consul de 7.500 BTU mecânico (cerca de R$ 2.230). Se o barulho incomoda ou o cômodo é grande, o split é melhor."
+respostaCurta: "Vale para quem quer o ar-condicionado mais barato e simples de instalar, num quarto ou escritório, e aceita mais barulho que um split. É uma peça só, encaixada num vão da parede ou da janela, sem unidade externa. No nosso levantamento, os de 7.500 BTU custam cerca de R$ 1.700 a R$ 2.300 e o mais avaliado é o Consul de 7.500 BTU mecânico (cerca de R$ 2.230). Se o barulho incomoda ou o cômodo é grande, o split é melhor."
 publicado: 2026-12-23
 atualizado: 2026-12-23
 resumo:
@@ -44,7 +44,7 @@ import TabelaComparativa from '../../components/TabelaComparativa.astro';
 import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
 export const linhas = ['coluna-40', 'climatizador', 'ar-9000', 'ar-janela', 'ar-portatil'].map((s) => CONSUMO.find((c) => c.slug === s));
 
-O ar-condicionado de janela é o "avô" dos aparelhos de ar no Brasil e continua vendendo muito por um motivo simples: é o ar-condicionado de verdade mais barato e mais fácil de instalar. Ele tem compressor e gás, como um split, mas tudo cabe numa caixa só, encaixada num vão da parede. Neste guia você vê se ele serve para o seu caso, quanto gasta, quanto barulho faz e quais são os modelos mais avaliados do Mercado Livre em 23/12/2026. Não testamos os aparelhos.
+O ar-condicionado de janela é o "avô" dos aparelhos de ar no Brasil e continua vendendo muito por um motivo simples: é o ar-condicionado de verdade mais barato e mais fácil de instalar. Ele tem compressor e gás, como um split, mas tudo cabe numa caixa só, encaixada num vão da parede. Neste guia você vê se ele serve para o seu caso, quanto gasta, quanto barulho faz e quais são os modelos mais avaliados do Mercado Livre. Não testamos os aparelhos.
 
 ## Como funciona
 
@@ -115,7 +115,7 @@ A conta completa, com pessoas, sol e eletrônicos, está em [quantos BTUs precis
 
 ## Os mais vendidos
 
-Ranking do levantamento no Mercado Livre em 23/12/2026, cruzando avaliações, nota e preço. Podemos receber comissão pelas compras, sem custo extra para você.
+Ranking do levantamento no Mercado Livre, cruzando avaliações, nota e preço. Podemos receber comissão pelas compras, sem custo extra para você.
 
 <ProdutoRanking posicao={1} id="v176" selo="Mais avaliado" resumo="Consul CCB07FB de 7.500 BTU, controle mecânico, só frio, 49 dB e selo A, segundo a ficha. Quase 4,9 mil avaliações, nota 4,8." pros={["O mais avaliado entre os de janela", "O menor ruído informado (49 dB)", "Simples de usar"]} contras={["Sem controle remoto nem timer", "Gás R-22, segundo a ficha"]} paraQuem="Quartos de até cerca de 12 m²." />
 
@@ -129,7 +129,7 @@ Ranking do levantamento no Mercado Livre em 23/12/2026, cruzando avaliações, n
 
 <ProdutoRanking posicao={6} id="v182" selo="12.000 BTU" resumo="Hisense de 12.000 BTU, 220 V, gás R-32, controle remoto, timer e função dormir, segundo a ficha." pros={["Mais BTU pelo preço", "Controle remoto"]} contras={["Só 220 V", "Poucas avaliações"]} paraQuem="Quartos com sol forte e salas pequenas." />
 
-<TabelaComparativa filtro={(p) => p.tipo === 'ar-janela'} titulo="Ar-condicionado de janela no levantamento" legenda="Mercado Livre, 23/12/2026. Preços mudam todos os dias." />
+<TabelaComparativa filtro={(p) => p.tipo === 'ar-janela'} titulo="Ar-condicionado de janela no levantamento" legenda="Mercado Livre. Preços mudam todos os dias." />
 
 ## Janela, split ou portátil?
 

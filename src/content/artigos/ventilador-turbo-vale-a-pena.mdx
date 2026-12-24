@@ -12,7 +12,7 @@ imagemAlt: "Ilustração de um ventilador de mesa com linhas de vento forte"
 tipo: guia-de-compra
 popular: 84
 destaque: false
-respostaCurta: "Turbo não é uma norma técnica: é o nome que as marcas dão às linhas de vento mais forte, em geral com mais pás (8 a 10), rotação maior e, às vezes, mais potência. Vale para salas, cozinhas e quartos muito quentes. No levantamento de 23/12/2026, o mais vendido é o Wap Flow Turbo de 50 cm (180 W, mais de 67 mil avaliações, cerca de R$ 220); entre os de 40 cm, o Mondial Turbo de 8 pás (140 W, cerca de R$ 309). No máximo, faz mais barulho que um comum."
+respostaCurta: "Turbo não é uma norma técnica: é o nome que as marcas dão às linhas de vento mais forte, em geral com mais pás (8 a 10), rotação maior e, às vezes, mais potência. Vale para salas, cozinhas e quartos muito quentes. No nosso levantamento, o mais vendido é o Wap Flow Turbo de 50 cm (180 W, mais de 67 mil avaliações, cerca de R$ 220); entre os de 40 cm, o Mondial Turbo de 8 pás (140 W, cerca de R$ 309). No máximo, faz mais barulho que um comum."
 publicado: 2026-12-23
 atualizado: 2026-12-23
 resumo:
@@ -41,7 +41,7 @@ import ProdutoRanking from '../../components/ProdutoRanking.astro';
 import TabelaComparativa from '../../components/TabelaComparativa.astro';
 import { kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
 
-"Turbo" está em todo lugar nas prateleiras de ventilador: Mondial Turbo, Super Turbo, Wap Flow Turbo, Ventisol Turbo 10 pás, Britânia Turbo. Mas o que exatamente muda? A palavra não segue nenhuma norma técnica; é um nome comercial para as linhas de vento mais forte. Abaixo explicamos o que costuma mudar de verdade, quanto gasta, quanto barulho faz e quais são os turbo mais vendidos no Mercado Livre em 23/12/2026. Não testamos os aparelhos.
+"Turbo" está em todo lugar nas prateleiras de ventilador: Mondial Turbo, Super Turbo, Wap Flow Turbo, Ventisol Turbo 10 pás, Britânia Turbo. Mas o que exatamente muda? A palavra não segue nenhuma norma técnica; é um nome comercial para as linhas de vento mais forte. Abaixo explicamos o que costuma mudar de verdade, quanto gasta, quanto barulho faz e quais são os turbo mais vendidos no Mercado Livre. Não testamos os aparelhos.
 
 ## O que costuma mudar num ventilador turbo
 
@@ -79,7 +79,7 @@ Valores na velocidade máxima. Compare outros tipos em [qual ventilador gasta me
 
 ## Os turbo mais vendidos
 
-Ranking do levantamento no Mercado Livre, preços reconferidos em 23/12/2026. Podemos receber comissão pelas compras, sem custo extra para você.
+Ranking do levantamento no Mercado Livre. Podemos receber comissão pelas compras, sem custo extra para você.
 
 <ProdutoRanking posicao={1} id="v100" selo="Mais vendido" resumo="Wap Flow Turbo: 50 cm, 8 pás e 180 W na ficha. Mais de 67 mil avaliações, nota 4,8." pros={["Vento muito forte", "Um dos ventiladores mais avaliados do Brasil", "Preço baixo para 50 cm"]} contras={["180 W", "Grande para quartos pequenos"]} paraQuem="Salas, cozinhas e cômodos grandes." />
 
@@ -93,7 +93,7 @@ Ranking do levantamento no Mercado Livre, preços reconferidos em 23/12/2026. Po
 
 <ProdutoRanking posicao={6} id="v207" resumo="Ventisol Turbo 10 pás de coluna: 40 cm, bivolt, controle remoto, oscilação e 50 dB, segundo a ficha." pros={["Controle remoto", "Bivolt"]} contras={["Eficiência C", "Nota 4,5"]} paraQuem="Quem quer coluna com controle barata." />
 
-<TabelaComparativa filtro={(p) => /turbo/i.test(p.titulo) && ['coluna', 'mesa', 'parede'].includes(p.tipo)} titulo="Ventiladores turbo no levantamento" legenda="Mercado Livre, dezembro de 2026. Preços mudam todos os dias." />
+<TabelaComparativa filtro={(p) => /turbo/i.test(p.titulo) && ['coluna', 'mesa', 'parede'].includes(p.tipo)} titulo="Ventiladores turbo no levantamento" legenda="Mercado Livre. Preços mudam todos os dias." />
 
 <Callout tipo="dica" titulo="Mais vento sem trocar de ventilador">
   <p>Antes de comprar um turbo, limpe a hélice e lubrifique o eixo do seu ventilador atual, se o manual permitir: hélice suja e eixo seco tiram muita força. Veja <a href="/problemas/ventilador-fraco-girando-devagar/">ventilador fraco, girando devagar</a>.</p>

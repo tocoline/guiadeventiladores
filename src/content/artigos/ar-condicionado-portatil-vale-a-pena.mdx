@@ -12,7 +12,7 @@ imagemAlt: "Ilustração de um ar-condicionado portátil com mangueira saindo pe
 tipo: guia-de-compra
 popular: 90
 destaque: false
-respostaCurta: "Vale para quem não pode instalar um split (aluguel, condomínio que não permite, cômodo sem parede externa) e precisa de frio de verdade. Ele resfria com compressor, mas precisa de uma janela ou abertura para a mangueira de ar quente, faz mais barulho e consome mais que um split de mesma capacidade. No levantamento de 22/12/2026, o mais avaliado é o Hisense de 12.000 BTU com Wi-Fi (cerca de R$ 2.170); os preços vão de cerca de R$ 2.000 a R$ 4.000."
+respostaCurta: "Vale para quem não pode instalar um split (aluguel, condomínio que não permite, cômodo sem parede externa) e precisa de frio de verdade. Ele resfria com compressor, mas precisa de uma janela ou abertura para a mangueira de ar quente, faz mais barulho e consome mais que um split de mesma capacidade. No nosso levantamento, o mais avaliado é o Hisense de 12.000 BTU com Wi-Fi (cerca de R$ 2.170); os preços vão de cerca de R$ 2.000 a R$ 4.000."
 publicado: 2026-12-22
 atualizado: 2026-12-23
 resumo:
@@ -42,7 +42,7 @@ import TabelaComparativa from '../../components/TabelaComparativa.astro';
 import { CONSUMO, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../../data/consumo';
 export const linhas = ['coluna-40', 'climatizador', 'ar-9000', 'ar-12000', 'ar-portatil'].map((s) => CONSUMO.find((c) => c.slug === s));
 
-O ar-condicionado portátil é um ar-condicionado de verdade, com **compressor e gás refrigerante**, montado numa caixa com rodinhas. Ele não precisa de obra nem de unidade externa: basta passar a **mangueira de ar quente** por uma janela. É a solução para quem mora de aluguel ou não pode instalar um split. Mas tem contras importantes. Veja se vale para você, com os modelos mais vendidos do Mercado Livre em 22/12/2026. Não testamos os aparelhos.
+O ar-condicionado portátil é um ar-condicionado de verdade, com **compressor e gás refrigerante**, montado numa caixa com rodinhas. Ele não precisa de obra nem de unidade externa: basta passar a **mangueira de ar quente** por uma janela. É a solução para quem mora de aluguel ou não pode instalar um split. Mas tem contras importantes. Veja se vale para você, com os modelos mais vendidos do Mercado Livre. Não testamos os aparelhos.
 
 ## Como funciona
 
@@ -106,7 +106,7 @@ A referência popular é de cerca de 600 BTU por m², somando para cada pessoa a
 
 <ProdutoRanking posicao={6} id="v173" selo="Quente e frio" resumo="KaBuM! Smart 700: 12.000 BTU, quente e frio, controle por app e assistentes de voz, segundo o título." pros={["Quente e frio", "App e assistentes de voz"]} contras={["Marca nova no segmento"]} paraQuem="Quem quer usar também no inverno." />
 
-<TabelaComparativa filtro={(p) => p.tipo === 'ar-portatil' && !p.indisponivel} titulo="Ar-condicionado portátil no levantamento" legenda="Mercado Livre, preços reconferidos em 23/12/2026." />
+<TabelaComparativa filtro={(p) => p.tipo === 'ar-portatil' && !p.indisponivel} titulo="Ar-condicionado portátil no levantamento" legenda="Mercado Livre." />
 
 ## Portátil, split, climatizador ou ventilador?
 

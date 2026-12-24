@@ -26,7 +26,7 @@ const texto = sugestao ? `${nome ? `Tipo indicado no guia: ${nome}. ` : ''}${des
       {(p.nota || p.preco) && (
         <p class="pc-dados">
           {p.nota && <span>★ {p.nota.toString().replace('.', ',')}{p.avaliacoes ? ` (${fmtAval(p.avaliacoes)} avaliações)` : ''}</span>}
-          {p.preco && <span><strong>{fmtPreco(p.preco)}</strong> em {fmtData(p.conferido)}</span>}
+          {p.preco && <span><strong>{fmtPreco(p.preco)}</strong> (preço de referência)</span>}
         </p>
       )}
       <a class="btn pc-comprar" href={p.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />{cta ?? 'Ver preço atual no Mercado Livre'}</a>

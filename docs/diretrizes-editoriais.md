@@ -20,7 +20,7 @@ Regras para todo conteúdo novo. Atualizado em 22/12/2026.
 ## Comparativos reais e produtos de afiliado
 - Todo produto citado precisa ser **conferido no dia** no Mercado Livre: disponibilidade, nota, número de avaliações e preço.
 - Produto **indisponível** sai do artigo e de `src/data/produtos.json`; procure substituto com estoque.
-- Comparativos mostram **preço no levantamento** com a data do levantamento. Preços mudam: sempre deixar claro que são do dia.
+- Comparativos mostram **preço no levantamento**, sempre como **preço de referência**. **Nunca escreva datas de preço no texto** ("Preço em 24/12", "conferido em dezembro de 2026", "no levantamento de..."): elas envelhecem o artigo. Use "Preço (referência)" nas specs e um aviso de que o preço muda e deve ser conferido no anúncio. A data real de atualização fica só no campo `atualizado`.
 - Links novos saem do **Gerador de links da Central de Afiliados** (barra "Afiliados" → Compartilhar), etiqueta **duckcwb**. Só links `meli.la` contam comissão.
 - Ao gerar um link novo, cadastre o produto em `src/data/produtos.json` (id, cat, título, marca, img, link, url, nota, avaliações, preço, conferido; nos ventiladores também tipo, modelo, diâmetro, potência, pás, velocidades, controle e reservatório).
 - Nunca invente especificações: use só o que está no anúncio ou na ficha do fabricante, citando "segundo o anúncio" quando for o caso.
