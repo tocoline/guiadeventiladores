@@ -233,14 +233,14 @@ export const VITRINES: Vitrine[] = [
     titulo: 'Ar-condicionado split inverter',
     icone: '❄️',
     cats: ['ar-split'],
-    meta: 'Ar-condicionado split inverter de 9.000 e 12.000 BTU mais vendidos no Mercado Livre: LG, Samsung, Midea, Daikin, Agratto e Aufit, com preço de referência e avaliações.',
+    meta: 'Ar-condicionado split inverter de 9.000 a 24.000 BTU mais vendidos no Mercado Livre: LG, Samsung, Midea, Daikin, Agratto e Aufit, com preço de referência e avaliações.',
     intro: 'O split inverter é o tipo de ar-condicionado mais vendido para casa: silencioso, econômico e com unidade externa separada.',
     dicas: [
       'Precisa de instalação por técnico, com tubulação, dreno e circuito elétrico próprio.',
       'Inverter gasta menos no uso contínuo; confira a classificação no selo do Inmetro.',
       'Escolha os BTU pelo tamanho e pela insolação do cômodo.',
     ],
-    artigos: ['/comparativos/melhor-ar-condicionado-split-inverter/', '/climatizadores/ar-condicionado-9000-ou-12000-btus/'],
+    artigos: ['/comparativos/melhor-ar-condicionado-split-inverter/', '/comparativos/melhor-ar-condicionado-18000-e-24000-btus/', '/climatizadores/ar-condicionado-9000-ou-12000-btus/', '/climatizadores/quanto-custa-instalar-ar-condicionado/'],
   },
   {
     slug: 'ar-condicionado-de-janela',
