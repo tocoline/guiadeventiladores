@@ -71,5 +71,6 @@ Lote calor 2 (publicado): exaustor-eolico-funciona, toldo-e-sombra-reduzem-calor
 
 Lote ventilação (publicado, pesquisa no autocomplete do Google): ventilacao-cruzada, ventilador-na-janela-para-dentro-ou-para-fora, quarto-sem-janela-como-ventilar, melhor-circulador-de-ar, exaustor-de-cozinha-depurador-ou-coifa, ventilador-de-lampada-funciona, ventilador-faz-mal-para-asma-e-sinusite. Produtos v239–v246 (circulador, depuradores, ventilador de lâmpada).
 Demanda encontrada e ainda não coberta: exaustor solar, ventilador com umidificador (é climatizador; evitar canibalizar), exaustor de janela, telha de zinco quente, como ventilar telhado.
+Lote 3 (publicado): ventilador-quantas-pas-e-melhor, melhor-desumidificador, umidade-em-casa-o-que-fazer, calor-em-idosos, qual-telha-esquenta-menos, ventilador-electrolux-e-bom. Produtos v247–v253 (desumidificadores e Electrolux).
 
-Próximas ideias: calor em idosos, ventilador na janela para tirar ar quente, desumidificador no verão, quarto no último andar.
+Próximas ideias: ventilador para barraca de camping, exaustor solar, exaustor de janela, como resfriar parede quente por dentro, ventilador quantos amperes / 127 ou 220, ventilador na janela para tirar ar quente, desumidificador no verão, quarto no último andar.
