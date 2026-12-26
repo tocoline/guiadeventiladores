@@ -75,7 +75,7 @@ const jsonld = [{
           <a href={p!.link} rel="sponsored nofollow noopener" target="_blank"><img src={p!.img} alt={p!.titulo} loading="eager" referrerpolicy="no-referrer" /></a>
           <h3>{nomeCurto(p!)}</h3>
           <p>★ {p!.nota?.toString().replace('.', ',')} ({fmtAval(p!.avaliacoes)} avaliações){p!.diametro ? ` · ${fmtNum(p!.diametro)} cm` : ''}</p>
-          <p><strong>{fmtPreco(p!.preco)}</strong> no levantamento · <a href={href}>ver alternativas</a></p>
+          <p><strong>{fmtPreco(p!.preco)}</strong> (preço de referência) · <a href={href}>ver alternativas</a></p>
           <a class="cp-btn" href={p!.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />Ver preço atual</a>
         </article>
       ))}</div>

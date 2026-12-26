@@ -13,7 +13,7 @@ export type ProdutoML = {
   url: string; // página do produto no Mercado Livre
   nota: number | null;
   avaliacoes: number | null;
-  preco?: number | null; // preço no dia do levantamento
+  preco?: number | null; // preço como referência
   conferido?: string; // data do levantamento (AAAA-MM-DD)
   analise?: string; // página de análise no site
   modelo?: string;

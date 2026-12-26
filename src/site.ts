@@ -30,7 +30,7 @@ export const CATEGORIAS = {
     nome: 'Comparativos',
     titulo: 'Comparativos de ventiladores',
     icone: '🏆',
-    descricao: 'Melhores ventiladores por tipo, preço e uso, com tabela de especificações, notas e preços do levantamento.',
+    descricao: 'Melhores ventiladores por tipo, preço e uso, com tabela de especificações, notas e preços de referência.',
     intro: 'Rankings montados com dados reais do Mercado Livre (vendas, nota e número de avaliações) e com as especificações dos fabricantes: diâmetro, potência, pás, velocidades e funções. Não inventamos testes nem notas.',
   },
   'marcas-e-modelos': {

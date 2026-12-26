@@ -35,7 +35,7 @@ const jsonld = [
       <div><label for="f-preco">Preço até</label><select id="f-preco"><option value="99999">Qualquer</option><option value="150">R$ 150</option><option value="250">R$ 250</option><option value="350">R$ 350</option><option value="500">R$ 500</option><option value="800">R$ 800</option><option value="1500">R$ 1.500</option><option value="3000">R$ 3.000</option><option value="5000">R$ 5.000</option></select></div>
       <div><label for="f-ord">Ordenar por</label><select id="f-ord"><option value="pop">Mais populares</option><option value="nota">Nota</option><option value="preco">Menor preço</option><option value="cap">Maior diâmetro</option><option value="pot">Menor potência</option></select></div>
     </form>
-    <p class="cmp-cont" aria-live="polite"><strong id="cmp-n">{lista.length}</strong> aparelhos encontrados · preços de {fmtPreco(Math.min(...precos))} a {fmtPreco(Math.max(...precos))} no levantamento</p>
+    <p class="cmp-cont" aria-live="polite"><strong id="cmp-n">{lista.length}</strong> aparelhos encontrados · preços de {fmtPreco(Math.min(...precos))} a {fmtPreco(Math.max(...precos))} (referência)</p>
 
     <h2 class="visually-hidden">Resultados</h2>
     <div class="cmp-grid" id="cmp-grid">

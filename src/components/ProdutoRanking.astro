@@ -30,7 +30,7 @@ const specs: [string, string][] = [
   ...(p.eficiencia ? [['Eficiência (Inmetro)', p.eficiencia] as [string, string]] : []),
   ...extras,
   ...(p.nota ? [['Nota no Mercado Livre', `${p.nota.toString().replace('.', ',')} (${fmtAval(p.avaliacoes)} avaliações)`] as [string, string]] : []),
-  ...(p.preco ? [['Preço no levantamento', fmtPreco(p.preco)] as [string, string]] : []),
+  ...(p.preco ? [['Preço (referência)', fmtPreco(p.preco)] as [string, string]] : []),
 ];
 ---
 <article class="rank-card" id={`produto-${posicao}`}>

@@ -21,7 +21,7 @@ const specs = p.tipo ? [nomeTipo(p.tipo), p.diametro ? `${fmtNum(p.diametro)} cm
         {p.avaliacoes && <span class="cp-qtd">({fmtAval(p.avaliacoes)})</span>}
       </p>
     )}
-    {p.preco && <p class="cp-preco"><strong>{fmtPreco(p.preco)}</strong><span>no levantamento</span></p>}
+    {p.preco && <p class="cp-preco"><strong>{fmtPreco(p.preco)}</strong><span>preço de referência</span></p>}
     {p.analise && <a class="cp-ana" href={p.analise}>Ler análise completa →</a>}
     <a class="cp-btn" href={p.link} rel="sponsored nofollow noopener" target="_blank"><SeloML />Ver preço atual</a>
     <span class="ml-confia">Compra feita no site do Mercado Livre</span>
