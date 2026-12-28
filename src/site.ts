@@ -42,12 +42,12 @@ export const CATEGORIAS = {
     intro: 'Cada marca tem linhas para públicos diferentes: do ventilador de mesa de entrada ao de teto inverter com controle. Aqui comparamos marca contra marca e modelo contra modelo.',
   },
   'tipos-de-ventilador': {
-    meta: 'Tipos de ventilador: coluna, mesa, parede, teto, torre e circulador. Qual escolher para quarto, sala, cozinha e escritório.',
+    meta: 'Tipos de ventilador: mesa, coluna, parede, teto, torre, circulador, mini e industrial. Diferenças, consumo e qual escolher para cada cômodo.',
     nome: 'Tipos de ventilador',
     titulo: 'Tipos de ventilador e qual escolher',
     icone: '🌀',
     descricao: 'Coluna, mesa, parede, teto, torre e circulador: vantagens, limites e para qual cômodo cada um serve.',
-    intro: 'Cada formato resolve um problema diferente: espaço no chão, alcance do vento, ruído para dormir ou circulação do ar no ambiente inteiro. Compare antes de escolher.',
+    intro: 'Cada tipo de ventilador resolve um problema diferente: espaço no chão, alcance do vento, ruído para dormir ou circulação do ar no ambiente inteiro. Veja abaixo os tipos lado a lado, quanto cada um consome e qual escolher para cada cômodo.',
   },
   climatizadores: {
     meta: 'Climatizador de ar: como funciona, se vale a pena, quanto gasta, diferença para ventilador e ar-condicionado e os mais vendidos.',

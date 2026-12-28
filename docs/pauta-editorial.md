@@ -85,3 +85,4 @@ Lote 13 (publicado, marcas): ventilador-wap-ou-arno, ventilador-ventisol-ou-arno
 Lote 14 (publicado): capacitor-do-ventilador-de-teto, climatizador-para-quarto, climatizador-ou-umidificador. Produtos v282–v283 (capacitores).
 
 Próximas ideias: ar-condicionado no carro (consumo de combustível — tema automotivo, avaliar), exaustor de janela, aquecedor no inverno (sazonal, junho), ventilador barato e bom (cuidado com canibalizar custo-benefício), ventilador inverter de pé, ventilador quantos amperes / 127 ou 220, ventilador na janela para tirar ar quente, desumidificador no verão, quarto no último andar.
+- 28/12/2026: página /tipos-de-ventilador/ virou guia completo (componente GuiaTiposVentilador + FAQ em src/data/faq-tipos.ts), em vez de artigo separado, porque a própria página já ranqueia para 'tipos de ventilador' (271 impressões, posição 7,7).

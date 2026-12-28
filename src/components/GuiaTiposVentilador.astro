@@ -1,0 +1,144 @@
+---
+// Guia completo de tipos de ventilador, exibido na página da categoria /tipos-de-ventilador/.
+// Consumo sempre de src/data/consumo.ts. FAQ exportada para o JSON-LD da página.
+import Callout from './Callout.astro';
+import Produto from './Produto.astro';
+import { CONSUMO, fmtW, kwhMes, fmtKwh, fmtReais, TARIFA_EXEMPLO } from '../data/consumo';
+import { getPublicados, urlArtigo } from '../lib/conteudo';
+import { FAQ_TIPOS } from '../data/faq-tipos';
+
+const todos = await getPublicados();
+const u = (slug: string) => { const a = todos.find((x) => x.id === slug); return a ? urlArtigo(a) : undefined; };
+const c = (slug: string) => CONSUMO.find((x) => x.slug === slug)!;
+const custo = (slug: string, horas = 8) => fmtReais(kwhMes(c(slug).ref, horas) * TARIFA_EXEMPLO);
+
+
+---
+<section class="prose guia-tipos" style="max-width:780px">
+  <h2 id="tipos">Os tipos de ventilador, lado a lado</h2>
+  <p>
+    Existem <strong>oito tipos de ventilador doméstico</strong>, mais os <strong>industriais</strong> para comércio e galpões. Eles se dividem pelo lugar onde ficam (mesa, chão, parede ou teto) e pelo jeito de mover o ar (hélice aberta, turbina de torre ou jato concentrado). A tabela resume; logo abaixo, cada tipo em detalhe, com consumo de referência da nossa tabela de energia.
+  </p>
+
+  <table>
+    <thead><tr><th>Tipo</th><th>Tamanho típico</th><th>Consumo de referência</th><th>Melhor para</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#mesa">De mesa</a></td><td>30 a 40 cm</td><td>{fmtW(c('mesa-30').watts)} (30 cm) · {fmtW(c('coluna-40').watts)} (40 cm)</td><td>Escritório, cabeceira, cômodo pequeno</td></tr>
+      <tr><td><a href="#coluna">De coluna (de pé)</a></td><td>30 a 50 cm</td><td>{fmtW(c('coluna-40').watts)} (40 cm)</td><td>Quarto e sala, vento na altura do corpo</td></tr>
+      <tr><td><a href="#parede">De parede</a></td><td>40 a 60 cm</td><td>{fmtW(c('parede-60').watts)} (50 a 60 cm)</td><td>Cozinha, área de serviço, comércio pequeno</td></tr>
+      <tr><td><a href="#teto">De teto comum</a></td><td>90 a 130 cm (pás)</td><td>{fmtW(c('teto-comum').watts)}</td><td>Quarto e sala com pé-direito de 2,5 m ou mais</td></tr>
+      <tr><td><a href="#teto">De teto inverter</a></td><td>90 a 130 cm (pás)</td><td>{fmtW(c('teto-inverter').watts)}</td><td>Quarto: silêncio e economia</td></tr>
+      <tr><td><a href="#torre">De torre</a></td><td>70 a 110 cm de altura</td><td>{fmtW(c('torre').watts)}</td><td>Quarto e sala, pouco espaço, vento suave</td></tr>
+      <tr><td><a href="#circulador">Circulador de ar</a></td><td>20 a 50 cm</td><td>Conforme o modelo (veja a ficha)</td><td>Renovar o ar do cômodo, ajudar o ar-condicionado</td></tr>
+      <tr><td><a href="#mini">Mini portátil (USB)</a></td><td>10 a 20 cm</td><td>{fmtW(c('mini').watts)}</td><td>Uso pessoal, mesa, viagem, falta de luz</td></tr>
+      <tr><td><a href="#bocal">De teto de bocal (com lâmpada)</a></td><td>30 a 50 cm</td><td>Conforme o modelo (veja a ficha)</td><td>Cômodo pequeno sem instalação elétrica nova</td></tr>
+      <tr><td><a href="#industrial">Industrial</a></td><td>50 cm a 1 m</td><td>{fmtW(c('industrial').watts)} (50 a 70 cm)</td><td>Galpão, igreja, academia, comércio</td></tr>
+    </tbody>
+  </table>
+  <p><small>Consumo de referência: faixas típicas das fichas de modelos vendidos no Brasil (tabela <code>consumo</code> do site). Para calcular o seu, use a <a href="/calculadoras/consumo-de-energia/">calculadora de consumo</a>.</small></p>
+
+  <h3 id="mesa">1. Ventilador de mesa</h3>
+  <p>O mais simples e barato. Fica sobre um móvel, joga o vento num ângulo de até cerca de 90° quando oscila e tem 3 velocidades. O de <strong>30 cm</strong> serve para uso pessoal e cômodos pequenos; o de <strong>40 cm</strong> é o tamanho mais vendido e dá conta de um quarto ou de uma sala média. Muitos modelos também podem ser fixados na parede.</p>
+  <p><strong>Prós:</strong> preço, leveza, fácil de mudar de lugar. <strong>Contras:</strong> precisa de apoio na altura certa; os modelos turbo fazem barulho na velocidade máxima.</p>
+  {u('melhor-ventilador-de-mesa') && <p>Ranking completo: <a href={u('melhor-ventilador-de-mesa')}>melhor ventilador de mesa</a>.</p>}
+  <Produto id="v95" descricao="Ventilador de mesa de 30 cm e 60 W, segundo o anúncio: o ventilador com mais avaliações do Mercado Livre. Para uso pessoal e cômodos pequenos." selo="Mais avaliado" />
+
+  <h3 id="coluna">2. Ventilador de coluna (de pé)</h3>
+  <p>É o ventilador de mesa sobre um pedestal com altura regulável, geralmente de 1 a 1,3 m. A vantagem é jogar o vento <strong>na altura de quem está no sofá ou na cama</strong>, sem precisar de um móvel. É o tipo mais versátil para quarto e sala. Os de 40 cm consomem por volta de {c('coluna-40').ref} W na velocidade máxima: ligado 8 horas por dia, cerca de {fmtKwh(kwhMes(c('coluna-40').ref, 8))} e {custo('coluna-40')} por mês, com tarifa de exemplo de R$ 0,90/kWh.</p>
+  <p><strong>Prós:</strong> altura regulável, bom alcance, muitos com controle remoto. <strong>Contras:</strong> ocupa espaço no chão; base pode tombar com criança ou pet.</p>
+  {u('melhor-ventilador-de-coluna') && <p>Veja <a href={u('melhor-ventilador-de-coluna')}>melhor ventilador de coluna</a>{u('ventilador-de-coluna-ou-de-mesa') && <> e <a href={u('ventilador-de-coluna-ou-de-mesa')}>coluna ou mesa</a></>}.</p>}
+  <Produto id="v0" descricao="Ventilador de coluna de 40 cm com 6 pás e 3 velocidades, segundo o anúncio: um dos mais vendidos da categoria." />
+
+  <h3 id="parede">3. Ventilador de parede</h3>
+  <p>Fixado no alto da parede, oscila e joga o vento de cima para baixo. <strong>Não ocupa espaço no chão nem em móveis</strong>, por isso é o preferido em cozinhas, áreas de serviço, salões, consultórios e comércios. Os de 40 cm servem para cômodos de casa; os de 50 a 60 cm já são para ambientes grandes, com consumo de {fmtW(c('parede-60').watts)}.</p>
+  <p><strong>Prós:</strong> fora do alcance de crianças e pets, cobre o ambiente de cima. <strong>Contras:</strong> exige furar a parede e ter tomada perto; limpar dá mais trabalho.</p>
+  {u('melhor-ventilador-de-parede') && <p>Veja <a href={u('melhor-ventilador-de-parede')}>melhor ventilador de parede</a>{u('ventilador-de-coluna-ou-parede') && <> e <a href={u('ventilador-de-coluna-ou-parede')}>coluna ou parede</a></>}.</p>}
+  <Produto id="v20" descricao="Ventilador de parede de 40 cm com 8 pás, segundo o anúncio: bom para cozinha, área de serviço e cômodos onde não há espaço no chão." />
+
+  <h3 id="teto">4. Ventilador de teto (comum e inverter)</h3>
+  <p>Instalado no teto, movimenta o ar do cômodo inteiro com pás grandes e girando devagar. Precisa de <strong>pé-direito de pelo menos 2,5 m</strong> para as pás ficarem a uma altura segura. Há dois tipos de motor:</p>
+  <ul>
+    <li><strong>Comum:</strong> {fmtW(c('teto-comum').watts)} na ficha, valor que pode incluir as lâmpadas.</li>
+    <li><strong>Inverter (motor DC):</strong> {fmtW(c('teto-inverter').watts)}, mais silencioso e com mais velocidades. Ligado 8 horas por dia, gasta cerca de {custo('teto-inverter')} por mês, contra {custo('teto-comum')} de um comum, com a tarifa de exemplo.</li>
+  </ul>
+  <p><strong>Prós:</strong> não ocupa espaço, cobre o cômodo todo, muitos têm luminária e controle. <strong>Contras:</strong> exige instalação elétrica e eletricista; vento mais difuso, menos "na cara".</p>
+  <p>
+    {u('melhor-ventilador-de-teto') && <>Veja <a href={u('melhor-ventilador-de-teto')}>melhor ventilador de teto</a></>}
+    {u('ventilador-de-teto-inverter-vale-a-pena') && <>, <a href={u('ventilador-de-teto-inverter-vale-a-pena')}>teto inverter vale a pena</a></>}
+    {u('ventilador-de-teto-ou-coluna') && <> e <a href={u('ventilador-de-teto-ou-coluna')}>teto ou coluna</a></>}.
+  </p>
+  <Produto id="v112" descricao="Ventilador de teto inverter com controle remoto, segundo o anúncio: motor econômico e silencioso para quarto." selo="Inverter" />
+  <Produto id="v102" descricao="Ventilador de teto com luminária para lâmpada E-27, segundo o anúncio: o modelo de teto com mais avaliações do Mercado Livre." />
+
+  <h3 id="torre">5. Ventilador de torre</h3>
+  <p>Alto e fino, usa uma turbina vertical (em vez de hélice aberta) que solta o ar por uma fenda. O vento é <strong>mais suave e uniforme</strong>, o aparelho ocupa pouco espaço no chão e costuma ser silencioso. Consome {fmtW(c('torre').watts)}, menos que um de coluna.</p>
+  <p><strong>Prós:</strong> design, pouco espaço, silêncio, sem hélice exposta. <strong>Contras:</strong> vento mais fraco que o de coluna do mesmo preço; limpeza interna mais difícil.</p>
+  {u('ventilador-de-torre-vale-a-pena') && <p>Veja <a href={u('ventilador-de-torre-vale-a-pena')}>ventilador de torre vale a pena</a>{u('melhor-ventilador-de-torre') && <> e <a href={u('melhor-ventilador-de-torre')}>melhor ventilador de torre</a></>}.</p>}
+  <Produto id="v31" descricao="Ventilador de torre silencioso e oscilante, segundo o anúncio: o modelo de torre com mais avaliações do Mercado Livre." />
+
+  <h3 id="circulador">6. Circulador de ar</h3>
+  <p>Parece um ventilador de mesa, mas a grade e a hélice formam um <strong>jato de ar concentrado</strong> que alcança o fundo do cômodo e faz o ar girar no ambiente inteiro. Serve para renovar o ar, secar ambientes úmidos e espalhar o frio do ar-condicionado, que pode ficar numa temperatura mais alta.</p>
+  <p><strong>Prós:</strong> movimenta o ar do cômodo todo, compacto. <strong>Contras:</strong> o jato direto no corpo pode incomodar; alguns são barulhentos no máximo.</p>
+  {u('ventilador-ou-circulador-de-ar') && <p>Veja <a href={u('ventilador-ou-circulador-de-ar')}>ventilador ou circulador de ar</a>{u('melhor-circulador-de-ar') && <> e <a href={u('melhor-circulador-de-ar')}>melhor circulador de ar</a></>}.</p>}
+  <Produto id="v36" descricao="Circulador de ar Britânia C50 com oscilação, segundo o anúncio: movimenta o ar do cômodo inteiro." />
+
+  <h3 id="mini">7. Mini ventilador portátil</h3>
+  <p>Pequeno, de mesa, de mão ou de prender, ligado em USB ou com bateria recarregável. Consome só {fmtW(c('mini').watts)}. É para <strong>uso pessoal</strong>: na mesa do escritório, no carrinho do bebê (com cuidado), em viagens e na falta de luz. Não refresca um cômodo.</p>
+  {u('melhor-mini-ventilador-portatil') && <p>Veja <a href={u('melhor-mini-ventilador-portatil')}>melhor mini ventilador portátil</a>{u('ventilador-de-pescoco-funciona') && <> e <a href={u('ventilador-de-pescoco-funciona')}>ventilador de pescoço funciona</a></>}.</p>}
+  <Produto id="v44" descricao="Mini ventilador portátil recarregável de mesa, segundo o anúncio: para uso pessoal, no trabalho ou na falta de energia." />
+
+  <h3 id="bocal">8. Ventilador de teto de bocal (com lâmpada)</h3>
+  <p>Encaixa no <strong>bocal de lâmpada E-27</strong> e traz uma lâmpada LED junto, ligado pelo próprio interruptor e com controle remoto. Não exige fiação nova, mas é pequeno e ventila pouco: serve para banheiro, lavabo, closet ou quarto pequeno. Confira se o bocal e o teto aguentam o peso.</p>
+  {u('ventilador-de-lampada-funciona') && <p>Veja <a href={u('ventilador-de-lampada-funciona')}>ventilador de lâmpada funciona</a>.</p>}
+
+  <h3 id="industrial">9. Ventilador industrial</h3>
+  <p>Versões maiores e mais fortes de coluna, parede ou chão, de <strong>50 cm a 1 m</strong>, com motor e grade reforçados. Consomem {fmtW(c('industrial').watts)} nos tamanhos de 50 a 70 cm, e os de 1 m passam de 350 W. São para galpões, oficinas, igrejas, academias e comércio; em casa, só para áreas externas grandes, porque fazem barulho.</p>
+  {u('melhor-ventilador-industrial') && <p>Veja <a href={u('melhor-ventilador-industrial')}>melhor ventilador industrial</a>.</p>}
+  <Produto id="v56" descricao="Ventilador de coluna de 60 cm com grade de aço e altura regulável, segundo o anúncio: industrial de entrada para comércio e áreas grandes." />
+
+  <h3 id="sem-helice">E o ventilador sem hélice?</h3>
+  <p>Ele tem uma turbina escondida na base que puxa o ar e solta por um anel. É mais seguro para crianças e fácil de limpar, mas costuma custar muito mais e ventilar menos que um de coluna do mesmo preço. {u('ventilador-sem-helice-e-bom') && <>Veja <a href={u('ventilador-sem-helice-e-bom')}>ventilador sem hélice é bom</a>.</>}</p>
+
+  <h2 id="parecidos">Aparelhos parecidos que não são ventiladores</h2>
+  <table>
+    <thead><tr><th>Aparelho</th><th>O que faz</th><th>Consumo de referência</th></tr></thead>
+    <tbody>
+      <tr><td>Climatizador</td><td>Ventilador com reservatório de água que resfria o ar por evaporação; funciona melhor em clima seco</td><td>{fmtW(c('climatizador').watts)}</td></tr>
+      <tr><td>Exaustor</td><td>Tira o ar quente, a fumaça e o vapor do ambiente</td><td>{fmtW(c('exaustor').watts)}</td></tr>
+      <tr><td>Cortina de ar</td><td>Cria uma barreira de ar na porta para segurar o frio do ar-condicionado e afastar insetos</td><td>{fmtW(c('cortina').watts)}</td></tr>
+    </tbody>
+  </table>
+  <p>
+    {u('climatizador-vale-a-pena') && <>Veja <a href={u('climatizador-vale-a-pena')}>climatizador vale a pena</a></>}
+    {u('exaustor-para-banheiro') && <>, <a href={u('exaustor-para-banheiro')}>exaustor para banheiro</a></>}
+    {u('cortina-de-ar-para-que-serve') && <> e <a href={u('cortina-de-ar-para-que-serve')}>cortina de ar: para que serve</a></>}.
+  </p>
+
+  <h2 id="qual-escolher">Qual tipo escolher para cada lugar</h2>
+  <table>
+    <thead><tr><th>Lugar</th><th>Primeira opção</th><th>Alternativa</th></tr></thead>
+    <tbody>
+      <tr><td>Quarto (dormir)</td><td>Teto inverter</td><td>Torre ou coluna silenciosa</td></tr>
+      <tr><td>Quarto de bebê</td><td>Teto, fora do alcance</td><td>Parede, apontado para o ambiente, não para o berço</td></tr>
+      <tr><td>Sala</td><td>Teto ou coluna de 40 a 50 cm</td><td>Circulador, se tiver ar-condicionado</td></tr>
+      <tr><td>Cozinha e área de serviço</td><td>Parede</td><td>Teto, longe do fogão</td></tr>
+      <tr><td>Escritório (mesa)</td><td>Mesa de 30 cm</td><td>Mini USB</td></tr>
+      <tr><td>Varanda e área externa</td><td>Parede ou coluna de 50 a 60 cm</td><td>Industrial, em áreas grandes</td></tr>
+      <tr><td>Comércio, igreja, galpão</td><td>Industrial de parede</td><td>Industrial de coluna ou climatizador industrial</td></tr>
+    </tbody>
+  </table>
+  <p>
+    {u('tamanho-ideal-de-ventilador') && <>Para o tamanho certo, veja <a href={u('tamanho-ideal-de-ventilador')}>tamanho ideal de ventilador</a></>}
+    {u('melhor-ventilador-silencioso-para-dormir') && <>; para dormir, <a href={u('melhor-ventilador-silencioso-para-dormir')}>ventilador silencioso para dormir</a></>}
+    {u('qual-ventilador-gasta-menos-energia') && <>; e para economizar, <a href={u('qual-ventilador-gasta-menos-energia')}>qual ventilador gasta menos energia</a></>}.
+  </p>
+
+  <Callout tipo="perigo" titulo="⛔ Segurança com qualquer tipo">
+    <p>Ventilador de teto precisa ser instalado por eletricista, preso na laje ou em suporte próprio, com as pás a pelo menos 2,3 m do chão. Mantenha ventiladores de chão longe do alcance de crianças e pets, nunca use com fio emendado ou extensão sobrecarregada e desligue da tomada para limpar.</p>
+  </Callout>
+
+  <h2 id="perguntas">Perguntas frequentes sobre tipos de ventilador</h2>
+  {FAQ_TIPOS.map((f) => (<><h3>{f.q}</h3><p>{f.a}</p></>))}
+
+  <p><small>Preços e notas das caixas de produto são de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você. Consumo: tabela de referência do Guia de Ventiladores, com tarifa de exemplo de R$ {TARIFA_EXEMPLO.toFixed(2).replace('.', ',')}/kWh; a tarifa real varia por distribuidora.</small></p>
+</section>
