@@ -88,3 +88,10 @@ Próximas ideias: ar-condicionado no carro (consumo de combustível — tema aut
 - 28/12/2026: página /tipos-de-ventilador/ virou guia completo (componente GuiaTiposVentilador + FAQ em src/data/faq-tipos.ts), em vez de artigo separado, porque a própria página já ranqueia para 'tipos de ventilador' (271 impressões, posição 7,7).
 
 Lote 15 (publicado, 30/12): como-escolher-ventilador, quantos-watts-ventilador, exaustor-de-janela, ar-condicionado-sem-controle-como-ligar, como-usar-climatizador. Produtos v284 (exaustor Ventisol 25 cm), v285 (controle universal EOS), v286 (controle inteligente Ekaza). Preços reconferidos: v0, v31, v38, v39, v95, v100, v112, v124, v125, v131, v185 (v39 Midea AKAF1 subiu para ~R$ 1.998: rever nos rankings de climatizador).
+
+## Lote intenção de compra (30/12/2026)
+Comparativos: melhor-ar-condicionado-12000-btus, melhor-ar-condicionado-9000-btus, ar-condicionado-barato-e-bom, climatizador-barato-e-bom, melhor-ventilador-40-cm, melhor-ventilador-50-cm. Marcas: ar-condicionado-midea-e-bom, ar-condicionado-lg-dual-inverter-vale-a-pena, melhor-marca-de-ar-condicionado. Tipos: ventilador-com-umidificador-vale-a-pena.
+Dados: produtos v287–v301 (splits Midea, Elgin, Electrolux, LG, Daikin, Samsung, Philco, Agratto, TCL; mini climatizador e mini ventilador com umidificador). 50+ preços reconferidos (preço lido de meta itemprop=price, mais confiável que o primeiro "price" do HTML).
+Indisponíveis marcados (indisponivel: true) e trocados nos artigos: v13 Mondial NVT-40 mesa, v150 Rheem portátil, v174 Springer Midea portátil, v175 Gallant, v181 e v182 Hisense janela, v190 Symphony, v269 Aufit.
+Pendente: conferir v135 Gree, v167 Philco, v173 KaBuM!, v192–v194 portáteis (o Mercado Livre bloqueou a consulta em sequência); textos antigos com "cerca de R$" no corpo (ex.: melhor-ventilador-de-mesa) podem estar defasados.
+Próximos (compra): ar-condicionado Elgin/Gree/Samsung é bom, ventilador Arno X-Treme é bom, melhor ventilador de teto com luz, climatizador Ventisol é bom, ventilador de 30 cm.
