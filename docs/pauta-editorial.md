@@ -86,3 +86,5 @@ Lote 14 (publicado): capacitor-do-ventilador-de-teto, climatizador-para-quarto, 
 
 Próximas ideias: ar-condicionado no carro (consumo de combustível — tema automotivo, avaliar), exaustor de janela, aquecedor no inverno (sazonal, junho), ventilador barato e bom (cuidado com canibalizar custo-benefício), ventilador inverter de pé, ventilador quantos amperes / 127 ou 220, ventilador na janela para tirar ar quente, desumidificador no verão, quarto no último andar.
 - 28/12/2026: página /tipos-de-ventilador/ virou guia completo (componente GuiaTiposVentilador + FAQ em src/data/faq-tipos.ts), em vez de artigo separado, porque a própria página já ranqueia para 'tipos de ventilador' (271 impressões, posição 7,7).
+
+Lote 15 (publicado, 30/12): como-escolher-ventilador, quantos-watts-ventilador, exaustor-de-janela, ar-condicionado-sem-controle-como-ligar, como-usar-climatizador. Produtos v284 (exaustor Ventisol 25 cm), v285 (controle universal EOS), v286 (controle inteligente Ekaza). Preços reconferidos: v0, v31, v38, v39, v95, v100, v112, v124, v125, v131, v185 (v39 Midea AKAF1 subiu para ~R$ 1.998: rever nos rankings de climatizador).

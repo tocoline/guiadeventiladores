@@ -1,0 +1,113 @@
+---
+title: "Quantos watts deve ter um ventilador? Mais watts é mais vento?"
+seoTitle: "Quantos watts deve ter um ventilador? Mais watts é mais forte?"
+description: "Quantos watts tem um ventilador bom: faixas por tipo (mesa, coluna, teto, torre, parede), por que mais watts não é mais vento, vazão, Inmetro e consumo."
+categoria: energia
+subcategoria: "Potência"
+palavraChave: "quantos watts tem um ventilador"
+palavrasSecundarias: ["ventilador quanto mais watts mais forte", "quantos watts é um bom ventilador", "ventilador 140w é bom", "ventilador 180w gasta muito", "potência do ventilador", "ventilador de teto quantos watts"]
+tags: ["watts", "potência", "vazão", "consumo", "Inmetro"]
+imagem: "/img/capas/quantos-watts-ventilador.webp"
+imagemAlt: "Ilustração de ventilador de coluna ao lado de um medidor de potência em watts"
+tipo: guia
+popular: 78
+respostaCurta: "Um ventilador doméstico consome, em geral, de 50 a 80 W (mesa ou coluna de 30 cm), de 120 a 160 W (40 cm, o tamanho mais vendido), de 150 a 210 W (parede de 50 a 60 cm), de 35 a 70 W (torre), de 100 a 150 W (teto comum) e de 25 a 40 W (teto inverter). Mais watts não significa mais vento: watts são o consumo, e a força do vento depende da vazão de ar. O Inmetro mede a eficiência pela vazão dividida pela potência, então o melhor ventilador é o que move mais ar por watt."
+publicado: 2026-12-30
+atualizado: 2026-12-30
+resumo:
+  - "Watts = <strong>consumo</strong>, não força do vento."
+  - "40 cm: <strong>120 a 160 W</strong>; 30 cm: <strong>50 a 80 W</strong>."
+  - "Teto inverter: <strong>25 a 40 W</strong>."
+  - "Força do vento: olhe a <strong>vazão</strong>."
+  - "Eficiência (Inmetro): <strong>vazão ÷ potência</strong>."
+faq:
+  - q: "Ventilador com mais watts é mais forte?"
+    a: "Não necessariamente. Um motor pode gastar mais energia e mover menos ar se as pás e o projeto forem piores. O que indica a força do vento é a vazão (quanto ar ele move). Compare a vazão e a eficiência na etiqueta do Inmetro."
+  - q: "Quantos watts é um bom ventilador de 40 cm?"
+    a: "A maioria dos ventiladores de 40 cm fica entre 120 e 160 W na ficha. Dentro dessa faixa, prefira o que informa maior vazão ou melhor classe de eficiência."
+  - q: "Ventilador de 180 W gasta muito?"
+    a: "Gasta mais que um de 140 W, mas ainda é pouco perto de um ar-condicionado. Ligado 8 horas por dia, 180 W dão cerca de 43 kWh por mês, uns R$ 39 com tarifa de R$ 0,90/kWh. Na velocidade 1, o consumo é menor."
+  - q: "Quantos watts tem um ventilador de teto?"
+    a: "Os de teto comuns ficam entre 100 e 150 W, mas a potência da ficha pode incluir as lâmpadas. Os de teto inverter ficam entre 25 e 40 W."
+  - q: "A potência muda na velocidade 1?"
+    a: "Sim. A potência da ficha é a máxima; nas velocidades mais baixas o ventilador consome menos."
+relacionados:
+  - quanto-gasta-um-ventilador
+  - qual-ventilador-gasta-menos-energia
+  - como-escolher-ventilador
+---
+import Callout from '../../components/Callout.astro';
+import TabelaComparativa from '../../components/TabelaComparativa.astro';
+import { CONSUMO, kwhMes, fmtKwh, fmtReais, fmtW, TARIFA_EXEMPLO } from '../../data/consumo';
+export const vent = CONSUMO.filter((x) => x.grupo === 'Ventiladores');
+
+"Esse tem 180 W, então é mais forte que o de 140 W", certo? Nem sempre. Os watts da caixa mostram **quanto o ventilador consome de energia**, não quanto vento ele faz. Veja as faixas normais de cada tipo, como comparar a força de verdade e quanto cada potência pesa na conta.
+
+## Quantos watts tem cada tipo de ventilador
+
+Faixas típicas das fichas de modelos vendidos no Brasil, com o consumo de 8 horas por dia durante um mês na potência de referência (tarifa de exemplo de R$ 0,90/kWh, que varia por distribuidora):
+
+<table>
+  <thead><tr><th>Tipo</th><th>Potência típica</th><th>8 h/dia por mês</th><th>Custo no mês</th></tr></thead>
+  <tbody>{vent.map((x) => <tr><td>{x.nome}</td><td>{fmtW(x.watts)}</td><td>{fmtKwh(kwhMes(x.ref, 8))}</td><td>{fmtReais(kwhMes(x.ref, 8) * TARIFA_EXEMPLO)}</td></tr>)}</tbody>
+</table>
+
+Os mesmos valores aparecem na [calculadora de consumo](/calculadoras/) e em [quanto gasta um ventilador](/energia/quanto-gasta-um-ventilador/).
+
+## Watts não são força do vento
+
+A força do vento depende de **quanto ar o ventilador move**, a **vazão**, medida em m³/min ou m³/h. Ela vem do conjunto: tamanho e formato das pás, rotação, grade e motor. Dois ventiladores de 40 cm podem ter a mesma potência e vazões bem diferentes.
+
+Por isso o **Inmetro** avalia a eficiência dos ventiladores de mesa, parede, pedestal e circuladores de ar pela **razão entre a vazão de ar e a potência consumida**, levando em conta o diâmetro da hélice. Para os de teto, o indicador também é a vazão dividida pela potência.
+
+| O que você quer saber | Olhe |
+|---|---|
+| Quanto vai gastar de energia | **Watts** (potência) |
+| Quanto vento faz | **Vazão** (m³/min ou m³/h) |
+| Se é econômico para o vento que faz | **Eficiência** na etiqueta do Inmetro |
+
+## Como comparar dois ventiladores
+
+1. **Mesmo tamanho**: compare 40 cm com 40 cm.
+2. **Vazão**: se o anúncio informar, a maior vazão faz mais vento.
+3. **Etiqueta**: a classe de eficiência mostra quem move mais ar por watt.
+4. **Watts**: entre dois com vento parecido, o de menos watts gasta menos.
+5. **Avaliações**: comentários sobre "vento forte" ou "fraco" ajudam quando não há vazão na ficha.
+
+## E os ventiladores "turbo" de 180 W?
+
+Ventiladores maiores (50 cm) e "turbo" costumam ter motor mais potente e, sim, mais vento. Mas um 40 cm bem projetado pode ventilar um quarto tão bem quanto. Antes de pagar por mais watts, veja se o seu cômodo precisa. Veja [ventilador turbo vale a pena?](/tipos-de-ventilador/ventilador-turbo-vale-a-pena/) e [melhor ventilador potente](/comparativos/melhor-ventilador-potente/).
+
+## Exemplos de potência na ficha
+
+<TabelaComparativa ids={["v95", "v0", "v100", "v112", "v31"]} titulo="Potência na ficha de ventiladores muito vendidos" legenda="Mercado Livre. Potência informada na ficha; preços de referência." />
+
+## Velocidade e potência
+
+A potência da ficha é a **máxima**. Na velocidade 1, o motor consome menos. Para dormir, usar a velocidade baixa e o timer reduz o gasto. Veja [ventilador com timer](/comparativos/ventilador-com-timer/).
+
+## Mitos
+
+| Mito | Verdade |
+|---|---|
+| "Mais watts, mais vento" | Vento depende da vazão; watts são consumo |
+| "Ventilador gasta muito" | Um de 40 cm gasta uma fração de um ar-condicionado. Veja [ventilador ou ar-condicionado: qual gasta mais](/energia/ventilador-ou-ar-condicionado-qual-gasta-mais/) |
+| "Mais pás, mais força" | Pás mudam o tipo de vento; veja [quantas pás é melhor](/dicas/ventilador-quantas-pas-e-melhor/) |
+| "Teto sempre gasta mais" | O teto inverter é o que menos gasta entre os de cômodo inteiro |
+
+<Callout tipo="perigo" titulo="Tomada e motor">
+  <p>Não ligue ventilador em voltagem diferente da indicada nem em benjamim com outros aparelhos. Motor muito quente, cheiro de queimado ou barulho de raspagem são sinais para desligar da tomada. Veja <a href="/problemas/ventilador-esquentando-o-motor/">ventilador esquentando o motor</a>.</p>
+</Callout>
+
+## Resumo
+
+Ventilador de 40 cm costuma ter **120 a 160 W**; de 30 cm, **50 a 80 W**; teto inverter, **25 a 40 W**. **Mais watts não é mais vento**: compare a **vazão** e a **eficiência** na etiqueta do Inmetro. Para escolher o modelo certo, veja [como escolher ventilador](/dicas/como-escolher-ventilador/).
+
+Preços e notas de referência do Mercado Livre: confira o valor atual no anúncio. Podemos receber comissão pelas compras, sem custo extra para você.
+
+## Fontes
+
+- Inmetro: tabelas de eficiência do PBE para ventiladores de mesa, parede, pedestal e circuladores (eficiência normalizada pela vazão, potência e diâmetro da hélice).
+- Portaria Interministerial MME/MCTIC/MDIC nº 2/2017: indicador de eficiência de ventiladores de teto (vazão por watt).
+- Catraca Livre e Canaltech: potência x vazão na escolha do ventilador.
+- Faixas de potência: fichas de modelos vendidos no Brasil (base de dados do site).
