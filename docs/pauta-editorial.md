@@ -103,3 +103,10 @@ Achado: o Samsung WindFree AI 12.000 (v302) tem mais de 19 mil avaliações e n�
 Garantias divulgadas (conferir de tempos em tempos): Gree 5 anos + 10 compressor; Elgin 3 + 10 (só credenciado, senão 1 ano); LG 2 + 10; Samsung 1 + até 10.
 Dados: v302–v313; 17 splits reconferidos.
 Próximos (compra): TCL é bom, Agratto é bom, Hisense é bom, Daikin é bom, Philco é bom; Gree ou Midea, Gree ou LG, LG ou Midea, TCL ou Elgin.
+
+## Lote intenção de compra 3 (31/12/2026)
+Marcas: ar-condicionado-tcl-e-bom, ar-condicionado-agratto-e-bom, ar-condicionado-philco-e-bom, ar-condicionado-lg-ou-midea, ar-condicionado-gree-ou-lg.
+Alertas de compra: Midea Airvolution Lite com classe D (9.000 e 18.000); TCL TAC-09CSA1 não é inverter (classe E); Philco 24.000 Q/F com classe F na ficha.
+Garantias divulgadas: TCL até 2 anos + 10 (credenciado e manutenção anual); Midea 2 + 10 (credenciado); Philco 1 + 10 (PAC9FTW: 2 + 10); Agratto 12 meses com credenciado, 90 dias sem.
+Dados: v314–v334. TabelaComparativa: listas só com ar-condicionado mostram BTUs, ciclo e classe.
+Próximos (compra): Hisense é bom, Daikin é bom, Electrolux é bom; Gree ou Midea, TCL ou Midea, TCL ou Elgin, Elgin ou Agratto; ar-condicionado 18.000 quente e frio.
