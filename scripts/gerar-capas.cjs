@@ -78,7 +78,8 @@ function arte(slug, cat) {
   if (s === 'melhor-ar-condicionado-12000-btus') return splitAC(1130, 220) + condensadora(1060, 640, 0.75) + selo(1400, 620, '12.000') + trofeu(1480, 420);
   if (s === 'melhor-ar-condicionado-9000-btus') return splitAC(1130, 220) + `<g transform="translate(1110 700)"><rect x="-260" y="-40" width="520" height="110" rx="20" fill="#1E5B57"/><rect x="-250" y="-90" width="160" height="70" rx="24" fill="#D8E6E4"/></g>` + selo(1420, 470, '9.000') + lua(1480, 640);
   if (s === 'ar-condicionado-barato-e-bom') return splitAC(1130, 220) + condensadora(1060, 640, 0.75) + etiqueta(1420, 600);
-  if (s === 'ar-condicionado-midea-e-bom') return splitAC(1130, 220) + condensadora(1060, 640, 0.75) + placa(1450, 600, true);
+  if (['ar-condicionado-samsung-ou-lg', 'ar-condicionado-elgin-ou-midea'].includes(s)) return splitAC(1130, 170, 0.8) + splitAC(1130, 560, 0.8) + `<g transform="translate(1190 480)"><circle r="62" fill="#FACC15"/><text y="20" text-anchor="middle" font-family="Inter,Arial" font-size="54" font-weight="900" fill="#0E1620">ou</text></g>`;
+  if (['ar-condicionado-midea-e-bom', 'ar-condicionado-elgin-e-bom', 'ar-condicionado-gree-e-bom', 'ar-condicionado-samsung-e-bom'].includes(s)) return splitAC(1130, 220) + condensadora(1060, 640, 0.75) + placa(1450, 600, true);
   if (s === 'ar-condicionado-lg-dual-inverter-vale-a-pena') return splitAC(1130, 220) + `<g transform="translate(1180 620)"><circle cx="-90" r="110" fill="#0E3B38" stroke="#2DD4BF" stroke-width="12"/><circle cx="90" r="110" fill="#0E3B38" stroke="#2DD4BF" stroke-width="12"/>${[-90,90].map(c=>`<g transform="translate(${c} 0)">${helice(0.28)}</g>`).join('')}</g>` + placa(1490, 470, true);
   if (s === 'melhor-marca-de-ar-condicionado') return splitAC(1020, 170, 0.62) + splitAC(1180, 400, 0.62) + splitAC(1020, 630, 0.62) + trofeu(1460, 560);
   if (s === 'climatizador-barato-e-bom') return climatizador(1050) + etiqueta(1420, 300);

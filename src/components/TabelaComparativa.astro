@@ -5,6 +5,9 @@ import { SITE } from '../site';
 interface Props { ids?: string[]; filtro?: (p: ProdutoML) => boolean; limite?: number; titulo?: string; legenda?: string }
 const { ids, filtro, limite = 12, titulo, legenda } = Astro.props;
 const lista = (ids ? ids.map(produto).filter(Boolean) as ProdutoML[] : VENTILADORES.filter(filtro ?? (() => true)).sort(porPopularidade)).slice(0, limite);
+// Só ar-condicionado na lista: troca as colunas de ventilador por capacidade, ciclo e classe do selo.
+const soAr = lista.length > 0 && lista.every((p) => p.btu);
+const ciclo = (p: ProdutoML) => (p.quenteFrio || /quente (e|\/) ?frio|quente\/frio/i.test(p.titulo) ? 'Quente e frio' : p.quenteFrio === false || /\bfrio\b/i.test(p.titulo) ? 'Só frio' : 'Confira no anúncio');
 const tid = 'tc-' + Math.abs([...lista.map((p) => p.id).join()].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).toString(36);
 ---
 {lista.length > 0 && (
@@ -16,10 +19,20 @@ const tid = 'tc-' + Math.abs([...lista.map((p) => p.id).join()].reduce((h, c) =>
           <tr>
             <th scope="col">Modelo</th>
             <th scope="col">Tipo</th>
-            <th scope="col" data-sort="num">Tamanho</th>
-            <th scope="col" data-sort="num">Potência*</th>
-            <th scope="col" data-sort="num">Velocidades</th>
-            <th scope="col">Recursos</th>
+            {soAr ? (
+              <Fragment>
+                <th scope="col" data-sort="num">Capacidade</th>
+                <th scope="col">Ciclo</th>
+                <th scope="col">Classe (ficha)</th>
+              </Fragment>
+            ) : (
+              <Fragment>
+                <th scope="col" data-sort="num">Tamanho</th>
+                <th scope="col" data-sort="num">Potência*</th>
+                <th scope="col" data-sort="num">Velocidades</th>
+                <th scope="col">Recursos</th>
+              </Fragment>
+            )}
             <th scope="col" data-sort="num">Nota</th>
             <th scope="col" data-sort="num">Avaliações</th>
             <th scope="col" data-sort="num">Preço*</th>
@@ -32,10 +45,20 @@ const tid = 'tc-' + Math.abs([...lista.map((p) => p.id).join()].reduce((h, c) =>
               <tr>
                 <th scope="row"><a class="tc-prod" href={p.link} rel="sponsored nofollow noopener" target="_blank"><img src={p.img} alt="" width="48" height="48" loading="lazy" referrerpolicy="no-referrer" /><span>{nomeCurto(p)}</span></a></th>
                 <td>{nomeTipo(p.tipo)}</td>
-                <td data-v={p.diametro ?? p.agua ?? 0}>{p.diametro ? `${fmtNum(p.diametro)} cm` : p.agua ? `${fmtNum(p.agua)} L` : '—'}</td>
-                <td data-v={p.potencia ?? 0}>{p.potencia ? `${fmtNum(p.potencia)} W` : '—'}</td>
-                <td data-v={p.velocidades ?? 0}>{p.velocidades ?? '—'}</td>
-                <td>{recursos(p).join(', ') || '—'}</td>
+                {soAr ? (
+                  <Fragment>
+                    <td data-v={p.btu ?? 0}>{`${(p.btu ?? 0).toLocaleString('pt-BR')} BTUs`}</td>
+                    <td>{ciclo(p)}</td>
+                    <td>{p.eficiencia ?? '—'}</td>
+                  </Fragment>
+                ) : (
+                  <Fragment>
+                    <td data-v={p.diametro ?? p.agua ?? 0}>{p.diametro ? `${fmtNum(p.diametro)} cm` : p.agua ? `${fmtNum(p.agua)} L` : '—'}</td>
+                    <td data-v={p.potencia ?? 0}>{p.potencia ? `${fmtNum(p.potencia)} W` : '—'}</td>
+                    <td data-v={p.velocidades ?? 0}>{p.velocidades ?? '—'}</td>
+                    <td>{recursos(p).join(', ') || '—'}</td>
+                  </Fragment>
+                )}
                 <td data-v={p.nota ?? 0}>{p.nota ? `★ ${p.nota.toString().replace('.', ',')}` : '—'}</td>
                 <td data-v={p.avaliacoes ?? 0}>{fmtAval(p.avaliacoes)}</td>
                 <td data-v={p.preco ?? 0}>{fmtPreco(p.preco)}</td>
@@ -46,7 +69,7 @@ const tid = 'tc-' + Math.abs([...lista.map((p) => p.id).join()].reduce((h, c) =>
         </tbody>
       </table>
     </div>
-    <p class="tc-nota">{legenda ?? ''} *Potência como aparece na ficha do anúncio; em ventiladores de teto com lâmpada, pode incluir a iluminação. Tamanho: diâmetro da hélice ou reservatório (climatizador). Preços de referência do Mercado Livre; podem mudar, confira no anúncio. Toque no cabeçalho para ordenar. Links de afiliado: podemos receber comissão, sem custo extra para você.</p>
+    <p class="tc-nota">{legenda ?? ''} {soAr ? 'Classe de eficiência como aparece na ficha do anúncio; confirme no selo do Inmetro. O preço não inclui instalação.' : '*Potência como aparece na ficha do anúncio; em ventiladores de teto com lâmpada, pode incluir a iluminação. Tamanho: diâmetro da hélice ou reservatório (climatizador).'} Preços de referência do Mercado Livre; podem mudar, confira no anúncio. Toque no cabeçalho para ordenar. Links de afiliado: podemos receber comissão, sem custo extra para você.</p>
   </figure>
 )}
 <script is:inline>

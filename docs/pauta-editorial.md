@@ -95,3 +95,11 @@ Dados: produtos v287–v301 (splits Midea, Elgin, Electrolux, LG, Daikin, Samsun
 Indisponíveis marcados (indisponivel: true) e trocados nos artigos: v13 Mondial NVT-40 mesa, v150 Rheem portátil, v174 Springer Midea portátil, v175 Gallant, v181 e v182 Hisense janela, v190 Symphony, v269 Aufit.
 Pendente: conferir v135 Gree, v167 Philco, v173 KaBuM!, v192–v194 portáteis (o Mercado Livre bloqueou a consulta em sequência); textos antigos com "cerca de R$" no corpo (ex.: melhor-ventilador-de-mesa) podem estar defasados.
 Próximos (compra): ar-condicionado Elgin/Gree/Samsung é bom, ventilador Arno X-Treme é bom, melhor ventilador de teto com luz, climatizador Ventisol é bom, ventilador de 30 cm.
+
+## Lote intenção de compra 2 (31/12/2026)
+Marcas: ar-condicionado-elgin-e-bom, ar-condicionado-gree-e-bom, ar-condicionado-samsung-e-bom, ar-condicionado-samsung-ou-lg, ar-condicionado-elgin-ou-midea.
+Demanda (autocomplete): "elgin/gree/samsung é bom (ou ruim)", "samsung ou lg qual o melhor", "elgin ou midea qual o melhor".
+Achado: o Samsung WindFree AI 12.000 (v302) tem mais de 19 mil avaliações e não estava no levantamento. Corrigidos: melhor-marca-de-ar-condicionado, 12000, 9000, 18000/24000, split-inverter, barato-e-bom, lg-dual-inverter, midea-e-bom.
+Garantias divulgadas (conferir de tempos em tempos): Gree 5 anos + 10 compressor; Elgin 3 + 10 (só credenciado, senão 1 ano); LG 2 + 10; Samsung 1 + até 10.
+Dados: v302–v313; 17 splits reconferidos.
+Próximos (compra): TCL é bom, Agratto é bom, Hisense é bom, Daikin é bom, Philco é bom; Gree ou Midea, Gree ou LG, LG ou Midea, TCL ou Elgin.
